@@ -1,0 +1,17 @@
+### Skupinové (50 bodů)
+- Projekt
+  - Úvodní studie (analýza) (10b) do 20.11.
+    - idea
+    - informační architektura
+    - wireframe
+    - klíčová slova
+    - tvorba obsahu / copywriting
+    - návrh 2 stránek k A/B testování
+  - Realizace (20b) - do 11.12.
+    - front end
+    - ošetření chybových hlášení
+    - zpracování A/B testování - od 20.11. do 11.12.
+  - Testování a analýzy (10b)
+    - použitelnost
+    - přístupnost
+  - Dokumentace a prezentace na (před)posledním / blokovém cvičení (10b)

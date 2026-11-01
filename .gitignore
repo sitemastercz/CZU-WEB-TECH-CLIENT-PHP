@@ -1,0 +1,32 @@
+# Konfigurace a citlivá data (DB hesla, API klíče k boxům a platební bráně)
+.env
+.env.*
+!.env.example
+config.local.php
+db_config.php
+
+# Závislosti (pokud použijete Composer nebo NPM)
+/vendor/
+/node_modules/
+
+# Uživatelská data a logy (testovací fotky skript, logy A/B testů, lokální DB)
+/uploads/*
+!/uploads/.gitkeep
+/logs/*
+!/logs/.gitkeep
+*.log
+*.sqlite
+*.db
+
+# Vývojová prostředí (VS Code, PhpStorm)
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Systémové soubory (macOS, Windows, Linux)
+.DS_Store
+Thumbs.db
+Desktop.ini

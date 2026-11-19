@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframy: Studentský bazar učebnic ČZU</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1e1e1e;--g1:#f3f3f3;--g2:#e2e2e2;--g3:#bdbdbd;--dk:#3a3a3a;--err:#b00020}
+body{font:13px/1.4 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;padding:40px}
+
+.doc-h{font-size:28px;font-weight:800;margin-bottom:4px}
+.doc-p{color:#666;margin-bottom:28px;max-width:900px}
+.legend{display:flex;gap:20px;margin-bottom:36px;font-size:12px;color:#555}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:4px;display:inline-block}
+section.page{margin-bottom:64px}
+section.page>h2{font-size:20px;font-weight:800;margin-bottom:2px}
+section.page>p{color:#666;margin-bottom:14px}
+.row{display:flex;gap:36px;align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:28px}
+.wrap-row{display:flex;flex-wrap:wrap;gap:28px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cap{font-size:11px;color:#888;margin:0 0 6px 2px}
+
+.frame{background:#fff;border:1.5px solid #999;border-radius:6px;overflow:hidden;flex:none}
+.frame.d{width:1200px}.frame.m{width:360px}.frame.s{width:580px}.ab .frame{width:auto}
+.wrap{padding:0 32px 32px}
+.m .wrap{padding:0 14px 16px}
+
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:2px solid var(--ink)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}
+.nav{display:flex;gap:22px;align-items:center;font-weight:700;font-size:13px;text-transform:uppercase}
+.ic{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:6px}
+.ic.o{border-radius:50%}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:2px solid var(--ink)}
+.mh .logo{font-size:18px}.mh .nav{gap:10px;font-size:9px}
+.ab .hdr{padding:12px 20px}.ab .logo{font-size:18px}.ab .nav{font-size:10px;gap:12px}
+.ftr{background:var(--dk);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:22px 32px}
+.ftr .logo{font-size:30px}
+.ftr nav{display:flex;gap:16px;font-size:11px;font-weight:600}
+.m .ftr{flex-direction:column;gap:10px;padding:18px}.m .ftr nav{flex-wrap:wrap;justify-content:center}
+
+.pill{border-radius:999px;padding:10px 20px;font-weight:700;font-size:12px;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);white-space:nowrap}
+.pill.k{background:var(--dk);border-color:var(--dk);color:#fff}
+.pill.ink{background:var(--ink);color:#fff}
+.pill.lg{padding:16px 28px;font-size:15px}
+.pill.sm{padding:6px 10px;font-size:9px}
+.pill.ico{padding:6px 10px}
+.pill.full{display:flex;width:100%;justify-content:space-between}
+.pills{display:flex;gap:10px}.pills>*{flex:1}
+
+.crumb{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#555;padding:20px 0 8px}
+.crumb b{color:var(--ink);font-weight:400;text-decoration:underline}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:24px;margin-bottom:28px}
+.ph h1{font-size:64px;font-weight:900;text-transform:uppercase;letter-spacing:-2px;line-height:.95}
+.ph.sm{padding-bottom:18px;margin-bottom:18px}.ph.sm h1{font-size:44px}
+.m .ph{padding-bottom:14px;margin-bottom:16px}.m .ph h1{font-size:32px;letter-spacing:-1px}
+.steps{display:flex;gap:8px}
+.step{border:2px solid var(--ink);border-radius:12px;padding:8px 14px;min-width:96px;font-size:10px;font-weight:700;text-transform:uppercase;line-height:1.3}
+.step b{display:block;font-size:18px}
+.step.on{background:var(--dk);color:#fff;border-color:var(--dk);box-shadow:4px 4px 0 var(--ink)}
+.m .steps{margin-bottom:14px}.m .step{min-width:0;flex:1}
+
+.display{font-size:48px;font-weight:900;line-height:.95;letter-spacing:-1.5px}
+.display .dim{color:#777}
+.h2{font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:-1px}
+.h3{font-size:18px;font-weight:900;text-transform:uppercase}
+.big{font-size:52px;font-weight:900;line-height:1}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.sec{border-top:2px solid var(--ink);padding-top:28px;margin-top:28px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.more{font-weight:700;font-size:13px}
+.tl{font-size:12px;color:#666}
+.lead{font-size:14px;margin:16px 0 20px}
+.on-dark .tl,.on-dark .bm{color:#ccc}
+
+.card-k,.card-l,.card-o{border-radius:18px;padding:20px}
+.card-k{background:var(--dk);color:#fff;box-shadow:8px 8px 0 var(--ink)}
+.card-k.flat{box-shadow:none}
+.card-l{background:var(--g1)}
+.card-o{border:2px solid var(--ink);background:#fff}
+.card-o.shadow{box-shadow:8px 8px 0 var(--ink)}
+.card-l.edge{border:2px solid var(--ink)}
+.p-s{padding:14px}.p-xs{padding:10px}
+.card-head{background:var(--ink);color:#fff;padding:12px 20px;border-radius:15px 15px 0 0;font-weight:800;display:flex;justify-content:space-between}
+.card-head.dk{background:var(--dk);padding:14px 22px}
+.card-body{padding:6px 20px 18px}
+.card-o.flush{padding:0}
+
+.search{display:flex;align-items:center;border:2.5px solid var(--ink);border-radius:999px;padding:5px 5px 5px 20px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.search.flat{box-shadow:4px 4px 0 var(--ink)}
+.search.thin{box-shadow:none;border-width:2px;padding:3px 3px 3px 16px}
+.search>span:first-child{flex:1;color:#888;font-size:14px;text-align:left}
+.search>span:first-child::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid #444;border-radius:50%;margin-right:10px;vertical-align:-1px}
+.m .search>span:first-child,.search.thin>span:first-child{font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;background:#fff}
+.chip.bad{border-color:var(--err);color:var(--err)}
+
+.g{display:grid;gap:16px}
+.g.tight{gap:10px}.g.top{align-content:start}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c6{grid-template-columns:repeat(6,1fr)}
+.main-aside{display:grid;grid-template-columns:1fr 380px;gap:40px}
+.side-main{display:grid;grid-template-columns:230px 1fr;gap:28px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+
+.book{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.cover{width:100%;aspect-ratio:3/4.3;border:2px solid var(--ink);border-radius:10px;background:var(--g1);position:relative;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px}
+.cover::after{content:"";position:absolute;left:8%;right:8%;bottom:10%;height:4px;background:var(--g3)}
+.cover.thumb{width:54px;flex:none}
+.cover.white{background:#fff}
+.q{position:absolute;top:8px;left:8px;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800;color:var(--ink)}
+.q.inline{position:static}
+.grade{background:var(--ink);color:#fff;font-weight:900;font-size:22px;border-radius:10px;padding:8px 14px}
+.bt{font-weight:600;font-size:13px}.bm{font-size:11px;color:#777;letter-spacing:.5px}.bp{font-weight:900;font-size:20px}
+
+.stage{background:var(--g1);display:flex;align-items:center;justify-content:center;height:470px}
+.stage .cover{width:58%;background:#fff}
+.m .stage{height:250px}.m .stage .cover{width:55%}
+.ab .stage{height:300px}.ab .stage.short{height:220px}
+.stage.short .cover{width:auto;height:85%}
+.box{background:var(--g2);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;text-align:center;padding:10px;height:70px}
+.box.sel{border:2px solid var(--ink)}
+.box.slot{background:#fff;border:2px dashed #999;height:110px}
+.box.slot.sel{background:var(--g2);border-style:solid;border-color:var(--ink)}
+.box.map{height:150px;border:2px solid var(--ink);margin-bottom:12px}
+.dots{text-align:center;margin:8px 0;letter-spacing:4px}
+.line{height:8px;background:var(--g2);border-radius:4px;margin:6px 0}
+
+.lr{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px dotted #aaa;font-size:13px}
+.lr b{font-weight:800}
+.lr.first{border-top:2px solid var(--ink)}
+.lr.end{border:none;padding-top:16px}
+.on-dark .lr{border-color:#888}
+.item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:2px solid var(--ink)}
+.item.first{border-top:2px solid var(--ink)}
+.item>span{display:flex;gap:14px;align-items:center}
+.item .bp{font-size:18px}
+.total{background:#222;border-radius:12px;padding:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:flex-end}
+.total b:last-child{font-size:38px}
+
+.err{border:2px dashed var(--err);background:#fff5f6;color:var(--err);border-radius:12px;padding:10px 14px;font-size:12px}
+.field{border:2px solid var(--ink);border-radius:12px;padding:10px 14px;color:#888;font-size:13px;background:#fff}
+.field.bad{border-color:var(--err)}
+.field.price{font-size:22px;color:var(--ink);font-weight:900}
+.field.sm{padding:8px 14px}
+.lbl{font-size:10px;font-weight:800;text-transform:uppercase;margin:0 0 5px 4px}
+.hint{font-size:11px;color:#777;margin:4px 0 0 4px}
+.check{display:flex;gap:10px;align-items:center}
+.check i{width:18px;height:18px;border:2px solid var(--ink);border-radius:4px}
+
+.side .it{padding:9px 14px;font-weight:800;font-size:12px;text-transform:uppercase;border-radius:10px;display:flex;justify-content:space-between}
+.side .it.on{background:#fff;color:var(--ink)}
+.side .ttl{font-weight:900;font-size:20px;margin:14px 0 6px}
+.side .ttl:first-of-type{margin-top:0}
+.range{height:4px;background:#fff;border-radius:2px;margin:10px 4px}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:10px;font-weight:800;text-transform:uppercase}
+.prog i{display:block;height:6px;border-radius:3px;background:var(--g3);margin-bottom:6px}
+.prog .on i{background:var(--dk)}
+.on-dark .prog .on i{background:#fff}
+.phone{background:var(--g2);padding:3px 8px;border-radius:6px}
+
+.hero{background:var(--g2);display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:56px 32px 0}
+.hero-main{padding-bottom:48px}
+.hero-title{font-size:62px;font-weight:900;line-height:.95;letter-spacing:-2px;margin-bottom:28px;text-align:center}
+.hero .chips{margin-top:22px}
+.m .hero,.ab .hero{display:block;padding:26px 14px 0;text-align:center}
+.m .hero-title{font-size:32px;margin-bottom:16px;letter-spacing:-1px}
+.m .hero .chips{margin:14px 0}
+.ab .hero{padding:36px 24px}.ab .hero-title{font-size:38px;margin-bottom:18px}.ab .hero .chips{margin-top:14px}
+.spines{display:flex;align-items:flex-end;gap:12px;justify-content:center}
+.spine{width:60px;height:calc(var(--h)*1px);border:2px solid var(--ink);border-radius:12px 12px 0 0;background:#fff;writing-mode:vertical-rl;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px}
+.spine.dk{background:var(--dk);border-color:var(--dk);color:#fff}
+.m .spines{gap:6px;height:120px}.m .spine{width:34px;height:calc(var(--h)*.4px);font-size:0}
+.step-card{min-height:190px}
+.step-card .big{margin:2px 0 8px}
+.m .step-card{min-height:0;padding:14px}.m .step-card .big{font-size:28px;margin:0}.m .step-card .h3{font-size:14px}
+.evro{background:var(--ink);border-radius:18px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.evro i{height:52px;border-radius:10px;background:#fff}
+.evro i.a{background:#ccc}.evro i.b{background:#777}
+.qr{background:#fff;border:2px solid var(--ink);border-radius:14px;width:240px;height:240px;background-image:repeating-linear-gradient(90deg,#222 0 8px,#fff 8px 16px),repeating-linear-gradient(0deg,#222 0 8px,#fff 8px 16px);background-blend-mode:difference}
+.m .qr{width:200px;height:200px;margin:14px auto}
+.timer{text-align:center}.timer .mono{font-size:56px;font-weight:900}
+.grade-pick{padding:12px}.grade-pick b{font-size:20px}
+.ab-pick{padding:22px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.tbl th{padding:10px 6px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tbl td{padding:10px 6px;border-bottom:1px dotted #999}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:3px 8px;text-transform:uppercase;margin-left:8px;vertical-align:4px}
+.code404{font-size:120px;font-weight:900;line-height:1;margin-top:10px}
+
+.frame *{border-radius:0!important;box-shadow:none!important;letter-spacing:0!important;text-transform:none!important}
+.frame .card-k,.frame .step.on,.frame .pill.k,.frame .pill.ink,.frame .card-head,.frame .ftr,.frame .grade,.frame .tag,.frame .chip.on{background:#8f8f8f!important;border-color:#8f8f8f!important;color:#fff!important}
+.frame .hero{background:#ededed}
+.frame .cover::after,.frame .search>span:first-child::before{display:none}
+.frame .cover,.frame .box,.frame .qr,.frame .viz{color:#777;background:linear-gradient(to top right,transparent calc(50% - 1px),#c4c4c4 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#c4c4c4 50%,transparent calc(50% + 1px)),#f2f2f2!important;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px}
+.frame .viz{width:100%;height:100%;border:2px solid #1e1e1e;font-size:14px}
+.frame .spines{height:310px;align-self:end}
+.m .frame .spines,.frame.m .spines{height:120px}
+.frame .err{background:#fff}
+.frame .display .dim{color:inherit}
+.frame,.frame *{font-weight:inherit}
+.frame b,.frame .h2,.frame .h3,.frame .hero-title,.frame .ph h1,.frame .display,.frame .big,.frame .bp,.frame .logo,.frame .pill,.frame .nav,.frame .step b,.frame .ttl,.frame .code404,.frame th{font-weight:700}
+.frame .total{background:#6f6f6f}
+.frame .evro{background:none;padding:0}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);margin-bottom:24px}
+.stepper div{padding:12px 16px;font-weight:700;border-right:2px solid var(--ink)}
+.stepper div:last-child{border-right:none}
+.stepper .on{background:#8f8f8f;color:#fff}
+.tbl.cart td{vertical-align:middle;font-size:13px}
+.cart-foot{display:grid;grid-template-columns:1fr 420px;gap:40px;margin-top:20px;align-items:start}
+</style>
+</head>
+<body>
+
+
+
+
+
+
+
+<div class="doc-h">Wireframy: Studentský bazar učebnic ČZU</div>
+<p class="doc-p">Lo-fi wireframy klíčových stránek. Ukazují rozložení a velikosti prvků, obsah je nahrazený zástupnými popisky. Desktop 1200 px, mobil 360 px.</p>
+<div class="legend"><span><i class="sw" style="background:#8f8f8f"></i>hlavní prvek / hlavní akce</span><span><i class="sw" style="background:#f2f2f2;border:1px solid #ccc"></i>obrázek / vizualizace</span><span><i class="sw" style="border:2px dashed #b00020"></i>chybový stav</span></div>
+
+<section class="page">
+<h2>1. Úvod</h2>
+<p>Hero se dvěma sloupci (nadpis a hledání / hřbety skript), čerstvě přidané knihy, 3 kroky, blok prodeje s kalkulačkou, EVROBOX.</p>
+<div class="row" data-shot="">
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="hero">
+<div class="hero-main"><div class="hero-title">Nadpis 1</div><div class="search"><span>Vyhledávací pole</span><span class="pill ink">Tlačítko</span></div><div class="chips"><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span></div></div>
+<div class="spines"><div class="viz">Vizualizace knih</div></div>
+</div>
+<div class="wrap">
+<div class="sec" style="border:none"><div class="sh"><div class="h2">Nadpis 2</div><div class="more">Text</div></div>
+<div class="g c6">
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+</div></div>
+<div class="sec"><div class="sh"><div class="h2">Nadpis 2</div><div class="tl">Text</div></div>
+<div class="g c3">
+<div class="card-o step-card"><div class="tl">Text</div><div class="big">01</div><div class="h3">Nadpis 3</div><div class="tl">Text</div></div>
+<div class="card-l edge step-card"><div class="tl">Text</div><div class="big">02</div><div class="h3">Nadpis 3</div><div class="tl">Text</div></div>
+<div class="card-k flat on-dark step-card"><div class="tl">Text</div><div class="big">03</div><div class="h3">Nadpis 3</div><div class="tl">Text</div></div>
+</div></div>
+<div class="sec split">
+<div><div class="display">Nadpis 1</div><p class="tl lead">Text</p><span class="pill k lg">Tlačítko</span></div>
+<div class="card-o flush shadow"><div class="card-head"><span>Nadpis karty</span></div><div class="card-body"><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr end"><span>Popisek</span><b>Hodnota</b></div></div></div>
+</div>
+<div class="sec split">
+<div><div class="display">Nadpis 1</div><p class="tl lead">Text</p><span class="more">Text</span></div>
+<div class="evro"><div class="viz" style="grid-column:1/-1;height:172px">Vizualizace EVROBOXu</div></div>
+</div>
+</div>
+<div class="ftr"><div class="logo">Logo</div><nav><span>Odkaz 1</span><span>Odkaz 2</span><span>Odkaz 3</span><span>Odkaz 4</span></nav></div>
+</div>
+
+<div class="frame m">
+<div class="mh"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k sm">Tlačítko</span></div></div>
+<div class="hero">
+<div class="hero-title">Nadpis 1</div><div class="search flat"><span>Vyhledávací pole</span><span class="pill ink">Tlačítko</span></div><div class="chips"><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span><span class="chip">Štítek</span></div>
+<div class="spines"><div class="viz">Vizualizace knih</div></div>
+</div>
+<div class="wrap" style="padding-top:16px">
+<div class="g c2"><div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bp">Cena</div></div><div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bp">Cena</div></div></div>
+<div class="h2" style="text-align:center;margin:24px 0 12px">Nadpis 2</div>
+<div class="g tight"><div class="card-o step-card"><div class="big">01</div><div class="h3">Nadpis 3</div></div><div class="card-l edge step-card"><div class="big">02</div><div class="h3">Nadpis 3</div></div><div class="card-k flat step-card"><div class="big">03</div><div class="h3">Nadpis 3</div></div></div>
+<div class="display" style="font-size:28px;text-align:center;margin:24px 0 12px">Nadpis 1</div>
+<span class="pill k full lg">Tlačítko</span>
+<div class="card-o p-s" style="margin-top:16px">Text</div>
+</div>
+<div class="ftr"><div class="logo">Logo</div><nav><span>Odkaz 1</span><span>Odkaz 2</span><span>Odkaz 3</span><span>Odkaz 4</span></nav></div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<h2>2. Katalog</h2>
+<p>Velký nadpis s drobečky, filtr v tmavé kartě vlevo (fakulta s počty, kvalita A až D, cena), hledání a řazení nad mřížkou 4 knih, „Zobrazit další“.</p>
+<div class="row" data-shot="">
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1></div>
+<div class="side-main">
+<div class="card-k on-dark side" style="align-self:start">
+<div class="tl">Text</div><div class="ttl">Nadpis 3</div>
+<div class="it on">Položka menu <span>0</span></div><div class="it">Položka menu <span>0</span></div><div class="it">Položka menu <span>0</span></div><div class="it">Položka menu <span>0</span></div><div class="it">Položka menu <span>0</span></div><div class="it">Položka menu <span>0</span></div>
+<div class="ttl">Nadpis 3</div>
+<div class="it">Položka menu</div><div class="it">Položka menu</div><div class="it">Položka menu</div><div class="it">Položka menu</div>
+<div class="ttl">Nadpis 3</div>
+<div class="range"></div><div class="tl" style="display:flex;justify-content:space-between"><span>Text</span><span>Text</span></div>
+</div>
+<div>
+<div class="sh" style="align-items:center;margin-bottom:22px"><div class="search flat" style="width:420px"><span>Vyhledávací pole</span><span class="pill ink">Tlačítko</span></div><div style="display:flex;gap:16px"><b style="text-decoration:underline">Titulek</b><span>Text</span><span>Text</span></div></div>
+<div class="g c4" style="row-gap:24px">
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bm">Doplňující údaje</div><div class="bp">Cena</div></div>
+</div>
+<div style="text-align:center;margin-top:26px"><div class="tl" style="margin-bottom:8px">Text</div><span class="pill">Tlačítko</span></div>
+<div class="err" style="margin-top:22px">Chybová hláška</div>
+</div>
+</div>
+</div>
+<div class="ftr"><div class="logo">Logo</div><nav><span>Odkaz 1</span><span>Odkaz 2</span><span>Odkaz 3</span><span>Odkaz 4</span></nav></div>
+</div>
+
+<div class="frame m">
+<div class="mh"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k sm">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1></div>
+<div class="search flat" style="margin-bottom:16px"><span>Vyhledávací pole</span><span class="pill ink">Tlačítko</span></div>
+<div class="pills" style="margin-bottom:14px"><span class="pill k">Tlačítko</span><span class="pill">Tlačítko</span></div>
+<div class="g c2">
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bp">Cena</div></div>
+<div class="book"><div class="cover"><span class="q">Štítek</span></div><div class="bt">Název knihy</div><div class="bp">Cena</div></div>
+</div>
+<div style="text-align:center;margin-top:18px"><span class="pill">Tlačítko</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<h2>3. Detail knihy</h2>
+<p>Galerie fotek vlevo; vpravo tmavá karta s názvem, karta s kvalitou a cenou, tlačítko „Do košíku“ a 3 výhody. Pod tím údaje o knize a další skripta k předmětu.</p>
+<div class="row" data-shot="">
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="g c2" style="gap:36px;margin-top:10px">
+<div><div class="card-o stage"><div class="cover"></div></div>
+<div class="g c4 tight" style="margin-top:12px"><div class="box sel"></div><div class="box"></div><div class="box"></div><div class="box"></div></div></div>
+<div class="g top">
+<div class="card-k flat on-dark"><div class="bm">Doplňující údaje</div><div style="font-size:44px;font-weight:900;letter-spacing:-1px">Text</div><div class="tl">Text</div></div>
+<div class="card-l" style="display:flex;gap:14px;align-items:center"><span class="grade">Štítek</span><div><b>Titulek</b><div class="tl">Text</div></div></div>
+<div class="card-l"><div class="tl">Text</div><div class="big" style="margin-bottom:16px">Cena</div><span class="pill ink lg full">Tlačítko</span><div class="tl" style="margin-top:10px">Text</div></div>
+<div class="g c3 tight"><div class="card-l p-s"><b>Titulek</b><div class="tl">Text</div></div><div class="card-l p-s"><b>Titulek</b><div class="tl">Text</div></div><div class="card-l p-s"><b>Titulek</b><div class="tl">Text</div></div></div>
+</div>
+</div>
+<div class="sec"><div class="h3" style="margin-bottom:10px">Nadpis 3</div><div class="line" style="width:80%"></div><div class="line" style="width:65%"></div>
+<div class="g c3" style="margin-top:16px;gap:28px"><div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div></div><div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div></div><div><div class="lr"><span>Popisek</span><b>Hodnota</b></div></div></div></div>
+<div class="sec"><div class="sh"><div class="h3">Nadpis 3</div><div class="tl">Text</div></div><div class="item first"><span><b>Titulek</b><span class="bm">Doplňující údaje</span></span><span style="display:flex;gap:16px;align-items:center"><b class="bp">Cena</b><span class="pill ico">›</span></span></div></div>
+</div>
+<div class="ftr"><div class="logo">Logo</div><nav><span>Odkaz 1</span><span>Odkaz 2</span><span>Odkaz 3</span><span>Odkaz 4</span></nav></div>
+</div>
+
+<div class="frame m">
+<div class="mh"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k sm">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb" style="font-size:11px">Drobečková navigace › Aktuální stránka</div>
+<div class="card-o stage"><div class="cover"></div></div>
+<div class="dots">● ○ ○ ○</div>
+<div class="card-k flat on-dark p-s"><div class="bm">Doplňující údaje</div><div style="font-size:26px;font-weight:900">Text</div></div>
+<div class="card-l p-s" style="margin-top:10px"><b>Titulek</b><div class="tl">Text</div></div>
+<div class="card-l p-s" style="margin-top:10px"><div class="big" style="font-size:36px">Cena</div><span class="pill ink full" style="margin-top:10px">Tlačítko</span></div>
+<div class="tl" style="margin-top:10px">Text</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<h2>4. Košík → Pokladna → Platba</h2>
+<p>Tři kroky nákupu, které spojují krokové štítky vpravo nahoře. Vlevo obsah, vpravo tmavá karta se shrnutím.</p>
+<div class="stack">
+<div class="frame d" data-shot="">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div class="steps"><div class="step">Zpět</div><div class="step on"><b>01</b>Krok</div><div class="step"><b>02</b>Krok</div><div class="step"><b>03</b>Krok</div></div></div>
+<div class="main-aside">
+<div><div class="sh"><div class="h3">Nadpis 3</div><div class="tl">Text</div></div>
+<div class="tl" style="margin-bottom:6px">Text</div>
+<div class="item"><span><span class="cover thumb"></span><span><b>Titulek</b><br><span class="bm">Doplňující údaje</span></span></span><span><b class="bp">Cena</b> ✕</span></div>
+<div class="item"><span><span class="cover thumb"></span><span><b>Titulek</b><br><span class="bm">Doplňující údaje</span></span></span><span><b class="bp">Cena</b> ✕</span></div>
+<p class="tl" style="margin-top:16px">Text</p></div>
+<div class="card-k on-dark"><div class="ttl" style="font-weight:900;font-size:22px;margin-bottom:8px">Nadpis 3</div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="total"><b>Titulek</b><b>Titulek</b></div><span class="pill full lg">Tlačítko</span><div class="tl" style="margin-top:10px">Text</div></div>
+</div>
+</div>
+</div>
+
+<div class="frame d" data-shot="">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div class="steps"><div class="step">Zpět</div><div class="step"><b>01</b>Krok</div><div class="step on"><b>02</b>Krok</div><div class="step"><b>03</b>Krok</div></div></div>
+<div class="main-aside">
+<div class="g top">
+<div class="pills"><span class="pill ink">Tlačítko</span><span class="pill">Tlačítko</span></div>
+<div><div class="lbl">Popisek pole</div><div class="field">Pole formuláře</div><div class="hint">Nápověda</div></div>
+<div><div class="lbl">Popisek pole</div><div class="field bad">Pole formuláře</div><div class="err" style="margin-top:6px">Chybová hláška</div></div>
+<div class="check"><i></i>Text</div>
+</div>
+<div class="card-k on-dark"><div style="font-weight:900;font-size:22px;margin-bottom:8px">Text</div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="total"><b>Titulek</b><b>Titulek</b></div><span class="pill full lg">Tlačítko</span><div class="tl" style="margin-top:10px">Text</div></div>
+</div>
+</div>
+</div>
+
+<div class="row" data-shot="">
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div class="steps"><div class="step"><b>01</b>Krok</div><div class="step"><b>02</b>Krok</div><div class="step on"><b>03</b>Krok</div></div></div>
+<div class="main-aside">
+<div class="card-o shadow" style="display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center">
+<div class="qr"></div>
+<div><div class="h3" style="margin-bottom:10px">Nadpis 3</div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><p class="tl" style="margin-top:12px">Text</p></div>
+</div>
+<div class="g top">
+<div class="card-k on-dark timer"><div class="tl">Text</div><div class="mono">Hodnota</div><div class="prog" style="margin-top:10px"><div class="on"><i></i>Stav</div><div><i></i>Stav</div><div><i></i>Stav</div><div><i></i>Stav</div><div><i></i>Stav</div></div></div>
+<div class="err">Chybová hláška</div>
+<div class="err">Chybová hláška</div>
+</div>
+</div>
+</div>
+</div>
+<div class="frame m">
+<div class="mh"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k sm">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb" style="font-size:11px">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1></div>
+<div class="steps"><div class="step"><b>01</b>Krok</div><div class="step"><b>02</b>Krok</div><div class="step on"><b>03</b>Krok</div></div>
+<div class="card-k flat on-dark p-s timer"><span class="tl">Text</span> <b class="mono" style="font-size:28px">Hodnota</b></div>
+<div class="qr"></div>
+<div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div>
+<span class="pill ink full" style="margin-top:14px">Tlačítko</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<h2>5. Prodat knihu</h2>
+<p>Tři kroky (Najdi knihu → Údaje a cena → Hotovo). Krok 2: kvalita A až D, fotky 2 až 5, cena a částka po provizi.</p>
+<div class="stack">
+<div class="frame d" data-shot="">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div class="steps"><div class="step">Zpět</div><div class="step on"><b>01</b>Krok</div><div class="step"><b>02</b>Krok</div><div class="step"><b>03</b>Krok</div></div></div>
+<div class="g" style="grid-template-columns:1.1fr 1fr;gap:28px;align-items:end">
+<div><div class="lbl">Popisek pole</div><div class="search"><span>Vyhledávací pole</span><span class="pill ink lg">Tlačítko</span></div></div>
+<div class="card-o sh" style="align-items:center;margin:0"><div><b>Titulek</b><div class="tl">Text</div></div><span class="pill k ico">›</span></div>
+</div>
+<div class="h3" style="margin:30px 0 10px">Nadpis 3</div>
+<div class="item first"><span><span class="cover thumb"></span><span><b>Titulek</b><br><span class="tl">Text</span></span></span><span class="bm">Doplňující údaje</span><span class="pill ico">›</span></div>
+<div class="item"><span><span class="cover thumb"></span><span><b>Titulek</b><br><span class="tl">Text</span></span></span><span class="bm">Doplňující údaje</span><span class="pill ico">›</span></div>
+</div>
+</div>
+
+<div class="frame d" data-shot="">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div class="steps"><div class="step">Zpět</div><div class="step"><b>01</b>Krok</div><div class="step on"><b>02</b>Krok</div><div class="step"><b>03</b>Krok</div></div></div>
+<div class="main-aside">
+<div class="g top">
+<div class="card-l" style="display:flex;gap:14px;align-items:center"><span class="cover thumb"></span><div><b>Titulek</b><div class="bm">Doplňující údaje</div></div></div>
+<div><div class="lbl">Popisek pole</div><div class="g c4 tight"><div class="card-o grade-pick"><b>Titulek</b><div class="tl">Text</div></div><div class="card-k on-dark grade-pick" style="box-shadow:4px 4px 0 var(--ink)"><b>Titulek</b><div class="tl">Text</div></div><div class="card-o grade-pick"><b>Titulek</b><div class="tl">Text</div></div><div class="card-o grade-pick"><b>Titulek</b><div class="tl">Text</div></div></div></div>
+<div><div class="lbl">Popisek pole</div><div class="g c4 tight"><div class="box slot sel"></div><div class="box slot"></div><div class="box slot"></div><div class="box slot"></div></div><div class="err" style="margin-top:8px">Chybová hláška</div></div>
+</div>
+<div class="card-o flush shadow" style="align-self:start"><div class="card-head"><span>Nadpis karty</span></div><div class="card-body"><div class="field price" style="margin-top:12px">Pole formuláře</div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr end"><span>Popisek</span><b>Hodnota</b></div><span class="pill k full lg" style="margin-top:8px">Tlačítko</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<h2>6. Můj účet, Prodeje</h2>
+<p>Postranní menu v tmavé kartě (Prodeje · Nákupy · Moje knihy · Nastavení). Aktivní objednávka s ukazatelem stavu, telefonem kupujícího a tlačítky Vloženo / Prodloužit / Nestihnu.</p>
+<div class="row" data-shot="">
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div style="text-align:right"><b>Titulek</b><div class="tl">Text</div></div></div>
+<div class="side-main" style="grid-template-columns:250px 1fr;gap:36px">
+<div class="card-k on-dark side" style="align-self:start"><div class="ttl" style="font-size:22px;margin-bottom:10px">Nadpis 3</div><div class="it on">Položka menu <span>0</span></div><div class="it">Položka menu <span>0</span></div><div class="it">Položka menu</div><div class="it">Položka menu</div><div class="tl" style="margin:14px 0 8px">Text</div><u class="tl">Text</u></div>
+<div>
+<div class="h3" style="margin-bottom:14px">Nadpis 3</div>
+<div class="card-o flush shadow">
+<div class="card-head dk"><span>Nadpis karty</span></div>
+<div class="item" style="padding:16px 22px"><span><span class="cover thumb"></span><span><b style="font-size:16px">Titulek</b><br><span class="tl">Text</span></span></span><span style="text-align:right"><span class="tl">Text</span><br><b style="font-size:28px">Titulek</b></span></div>
+<div style="padding:16px 22px;border-bottom:2px solid var(--ink)"><div class="prog"><div class="on"><i></i>Stav</div><div class="on"><i></i>Stav</div><div><i></i>Stav</div><div><i></i>Stav</div><div><i></i>Stav</div></div></div>
+<div style="padding:8px 22px 20px"><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr" style="border:none"><span>Popisek</span><b>Hodnota</b></div>
+<div style="display:flex;gap:10px;margin-top:8px"><span class="pill k lg">Tlačítko</span><span class="pill">Tlačítko</span><span class="pill">Tlačítko</span></div></div>
+</div>
+<div class="sh" style="margin-top:30px"><div class="h3">Nadpis 3</div><div class="tl">Text</div></div>
+<div class="lr first"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<h2>7. Další stránky</h2>
+<p>Přihlášení / registrace, Výdejní místa EVROBOX, Jak to funguje, 404, Admin, Objednávky. Všechny mají stejnou hlavičku, drobečky a velký nadpis.</p>
+<div class="wrap-row">
+<div class="frame s" data-shot=""><div class="wrap"><div class="crumb">Drobečková navigace › Aktuální stránka</div><div class="ph sm"><h1>Nadpis 1</h1></div>
+<div class="pills" style="margin-bottom:14px"><span class="pill ink">Tlačítko</span><span class="pill">Tlačítko</span></div>
+<div class="lbl">Popisek pole</div><div class="field" style="margin-bottom:10px">Pole formuláře</div><div class="lbl">Popisek pole</div><div class="field" style="margin-bottom:14px">Pole formuláře</div><span class="pill k full lg">Tlačítko</span><div class="tl sh" style="margin:10px 0 0"><u>Text</u><span>Text</span></div></div></div>
+<div class="frame s" data-shot=""><div class="wrap"><div class="crumb">Drobečková navigace › Aktuální stránka</div><div class="ph sm"><h1>Nadpis 1</h1></div>
+<div class="box map"></div>
+<div class="lr first"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div></div></div>
+<div class="frame s" data-shot=""><div class="wrap"><div class="crumb">Drobečková navigace › Aktuální stránka</div><div class="ph sm"><h1>Nadpis 1</h1></div>
+<div class="pills" style="margin-bottom:14px"><span class="pill ink">Tlačítko</span><span class="pill">Tlačítko</span></div>
+<div class="g c3 tight"><div class="card-o p-s"><b class="bp">01</b><div class="tl">Text</div></div><div class="card-l edge p-s"><b class="bp">02</b><div class="tl">Text</div></div><div class="card-k flat on-dark p-s"><b class="bp">03</b><div class="tl">Text</div></div></div>
+<div class="h3" style="margin:16px 0 6px;font-size:14px">Nadpis 3</div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div></div></div>
+<div class="frame s" data-shot=""><div class="wrap"><div class="crumb">Drobečková navigace › Aktuální stránka</div><div class="code404">Nadpis 1</div><div class="h3" style="margin:6px 0">Nadpis 3</div><p class="tl" style="margin-bottom:16px">Text</p><div class="search" style="margin-bottom:14px"><span>Vyhledávací pole</span><span class="pill ink">Tlačítko</span></div><span class="pill k">Tlačítko</span></div></div>
+<div class="frame d" data-shot=""><div class="hdr"><div class="logo">Logo</div><div class="nav"><span style="text-decoration:underline">Menu 1</span><span>Menu 2</span><span>Menu 3</span><span>Menu 4</span></div></div>
+<div class="wrap"><div class="ph sm" style="margin-top:22px"><h1>Nadpis 1</h1><div style="display:flex;gap:10px"><span class="field sm">Pole formuláře</span><span class="field sm" style="width:240px">Pole formuláře</span></div></div>
+<table class="tbl"><tbody><tr><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th></tr>
+<tr><td>Hodnota</td><td>Hodnota</td><td>Hodnota</td><td>Hodnota</td><td><span class="chip">Štítek</span></td><td>Hodnota</td><td>Hodnota</td></tr>
+<tr><td>Hodnota</td><td>Hodnota</td><td>Hodnota</td><td>Hodnota</td><td><span class="chip bad">Štítek</span></td><td>Hodnota</td><td>Hodnota</td></tr>
+</tbody></table></div></div>
+</div>
+</section>
+
+<section class="page" data-chapter="ab">
+<h2>A/B test: Košík</h2>
+<p>Varianta A: dvousloupcové rozložení se souhrnem v boční kartě. Varianta B: zavedený vzor českých e-shopů s postupovým pruhem, tabulkou knih a souhrnem s tlačítkem pod ní.</p>
+<div class="stack">
+<div data-shot=""><div class="cap">Varianta A (kontrolní)</div>
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1><div class="steps"><div class="step">Zpět</div><div class="step on"><b>01</b>Krok</div><div class="step"><b>02</b>Krok</div><div class="step"><b>03</b>Krok</div></div></div>
+<div class="main-aside">
+<div><div class="sh"><div class="h3">Nadpis 3</div><div class="tl">Text</div></div>
+<div class="tl" style="margin-bottom:6px">Text</div>
+<div class="item"><span><span class="cover thumb"></span><span><b>Titulek</b><br><span class="bm">Doplňující údaje</span></span></span><span><b class="bp">Cena</b> ✕</span></div>
+<div class="item"><span><span class="cover thumb"></span><span><b>Titulek</b><br><span class="bm">Doplňující údaje</span></span></span><span><b class="bp">Cena</b> ✕</span></div>
+<p class="tl" style="margin-top:16px">Text</p></div>
+<div class="card-k on-dark"><div class="ttl" style="font-weight:900;font-size:22px;margin-bottom:8px">Nadpis 3</div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="total"><b>Titulek</b><b>Titulek</b></div><span class="pill full lg">Tlačítko</span><div class="tl" style="margin-top:10px">Text</div></div>
+</div>
+</div>
+</div>
+</div>
+<div data-shot=""><div class="cap">Varianta B</div>
+<div class="frame d">
+<div class="hdr"><div class="logo">Logo</div><div class="nav"><span>Menu 1</span><span>Menu 2</span><span>Menu 3</span><span class="pill k">Tlačítko</span></div></div>
+<div class="wrap">
+<div class="crumb">Drobečková navigace › Aktuální stránka</div>
+<div class="ph"><h1>Nadpis 1</h1></div>
+<div class="stepper"><div class="on">1 Krok</div><div>2 Krok</div><div>3 Krok</div></div>
+<table class="tbl cart"><tr><th></th><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th><th>Sloupec</th><th></th></tr><tr><td><span class="cover thumb"></span></td><td><b>Název knihy</b></td><td><span class="chip">Štítek</span></td><td>Text</td><td><b>Cena</b></td><td>✕</td></tr><tr><td><span class="cover thumb"></span></td><td><b>Název knihy</b></td><td><span class="chip">Štítek</span></td><td>Text</td><td><b>Cena</b></td><td>✕</td></tr></table>
+<div class="cart-foot"><div class="more">‹ Odkaz zpět</div><div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr"><span>Popisek</span><b>Hodnota</b></div><div class="lr end"><span class="h3">Nadpis 3</span><b class="big" style="font-size:38px">Cena</b></div><span class="pill k full lg">Tlačítko</span></div></div>
+<div class="g c3 tight" style="margin-top:24px"><div class="card-l p-s"><b>Titulek</b><div class="tl">Text</div></div><div class="card-l p-s"><b>Titulek</b><div class="tl">Text</div></div><div class="card-l p-s"><b>Titulek</b><div class="tl">Text</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+
+</body></html>

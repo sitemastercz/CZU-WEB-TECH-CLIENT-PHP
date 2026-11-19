@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" font-family="system-ui, sans-serif" font-size="13">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker>
+<marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b00"/></marker>
+</defs>
+<style>
+.st{fill:#fff;stroke:#222;stroke-width:1.5}
+.end{fill:#333;stroke:#222}
+.ex{fill:#fff3f3;stroke:#b00;stroke-width:1.5;stroke-dasharray:5 4}
+.ar{stroke:#333;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.ae{stroke:#b00;stroke-width:1.3;fill:none;stroke-dasharray:4 3;marker-end:url(#e)}
+.t{text-anchor:middle;dominant-baseline:middle;fill:#222}
+.b{font-weight:700}
+.w{fill:#fff;font-weight:700}
+.sm{font-size:11.5px;fill:#555}
+.re{font-size:11.5px;fill:#b00}
+</style>
+<rect class="st" x="20" y="44" width="150" height="56" rx="8"/><text class="t b" x="95" y="64">1 Objednáno</text><text class="t sm" x="95" y="84">čeká na platbu</text>
+<rect class="st" x="225" y="44" width="150" height="56" rx="8"/><text class="t b" x="300" y="64">2 Zaplaceno</text><text class="t sm" x="300" y="84">čeká na vložení</text>
+<rect class="st" x="430" y="44" width="150" height="56" rx="8"/><text class="t b" x="505" y="64">3 Vloženo</text><text class="t sm" x="505" y="84">v EVROBOXu</text>
+<rect class="st" x="635" y="44" width="150" height="56" rx="8"/><text class="t b" x="710" y="64">4 Vyzvednuto</text><text class="t sm" x="710" y="84">kupující má knihu</text>
+<rect class="end" x="840" y="44" width="140" height="56" rx="8"/><text class="t w" x="910" y="64">5 Vyplaceno</text><text class="t" x="910" y="84" style="fill:#ddd;font-size:11.5px">cena − 5 %</text>
+<path class="ar" d="M170 72 H223"/><text class="t sm" x="197" y="18">QR platba</text><text class="t sm" x="197" y="32">do 60 min</text>
+<path class="ar" d="M375 72 H428"/><text class="t sm" x="402" y="18">„Vloženo“</text><text class="t sm" x="402" y="32">24 h / 48 až 72 h</text>
+<path class="ar" d="M580 72 H633"/><text class="t sm" x="607" y="18">„Vyzvednuto“</text><text class="t sm" x="607" y="32">do 3 dnů</text>
+<path class="ar" d="M785 72 H838"/><text class="t sm" x="811" y="18">převod</text><text class="t sm" x="811" y="32">na účet</text>
+<path class="ae" d="M95 100 V228"/><text class="re" x="103" y="140">nezaplaceno</text><text class="re" x="103" y="154">do 60 min</text>
+<path class="ae" d="M260 100 V228"/><text class="re" x="268" y="196">nevloženo / „Nestihnu“,</text><text class="re" x="268" y="210">jediný prodávající</text>
+<path class="ae" d="M350 100 V160 H490 V228"/><text class="re" x="360" y="150">nevloženo / „Nestihnu“, více prodávajících</text>
+<rect class="ex" x="20" y="230" width="300" height="60" rx="8"/><text class="t b" x="170" y="250" style="fill:#900">Zrušeno</text><text class="t re" x="170" y="272">kniha zpět v nabídce, peníze vráceny</text>
+<rect class="ex" x="380" y="230" width="260" height="60" rx="8"/><text class="t b" x="510" y="250" style="fill:#900">Přeřazeno</text><text class="t re" x="510" y="272">jinému prodávajícímu → znovu stav 2</text>
+<text class="sm" x="670" y="244">Nevyzvednuto do 3 dnů:</text>
+<text class="sm" x="670" y="260">prodávající vezme knihu zpět,</text>
+<text class="sm" x="670" y="276">kupujícímu se vrátí cena − storno 20 %.</text>
+</svg>

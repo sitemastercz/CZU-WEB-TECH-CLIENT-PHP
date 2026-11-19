@@ -1,10 +1,8 @@
-# Informační architektura – Studentský bazar učebnic ČZU
-
-Oct 8, 2026 · @S
+# Informační architektura: Studentský bazar učebnic ČZU
 
 ## Mapa webu
 
-&#91;embedded content: mapa webu · 6 sekcí, 17 stránek\]
+![Mapa webu: 6 sekcí, 17 stránek](mapa-webu.svg)
 
 Každá stránka je nejvýše 2 kliknutí od úvodu. Přihlášení, registrace a chybové stránky stojí mimo strom a jsou dostupné odkudkoli.
 
@@ -15,24 +13,24 @@ Web má 3 úrovně přístupu: návštěvník (nepřihlášený), přihlášený
 | Stránka | Obsah | Kdo ji vidí |
 | --- | --- | --- |
 | Úvod | Vyhledávání podle názvu nebo kódu předmětu, nejnovější knihy, 3 kroky „Jak to funguje“ | Všichni |
-| Katalog | Seznam knih, filtry: fakulta, předmět, cena, kvalita A–D, řazení; karta knihy ukazuje první fotku a štítek kvality | Všichni |
-| Detail knihy | Galerie fotek od prodávajícího, název, autor, předmět, kvalita A–D s vysvětlením, cena, tlačítko „Koupit“ | Všichni |
+| Katalog | Seznam knih, filtry: fakulta, předmět, cena, kvalita A až D, řazení; karta knihy ukazuje první fotku a štítek kvality | Všichni |
+| Detail knihy | Galerie fotek od prodávajícího, název, autor, předmět, kvalita A až D s vysvětlením, cena, tlačítko „Koupit“ | Všichni |
 | Košík | Vybrané knihy rozdělené podle prodávajícího, celková cena | Všichni |
 | Pokladna | Shrnutí objednávky, kontakt kupujícího (e-mail, telefon pro SMS z EVROBOXu), souhlas s podmínkami, potvrzení; možnost nákupu bez registrace | Všichni |
 | Platba | QR kód, číslo účtu, variabilní symbol, částka, odpočet 60 minut od závazné objednávky | Všichni |
-| Přidat knihu | Formulář: název, autor, ISBN, předmět, výběr kvality A–D (prodávající volí sám podle popisu kategorií), cena (volí ji prodávající), nahrání fotek (2–5, povinné); ukazuje částku po provizi 5 % | Přihlášený |
-| Můj účet – Nákupy | Objednávky kupujícího se stavem, tlačítko „Vyzvednuto“ | Přihlášený |
-| Můj účet – Prodeje | Objednávky k předání, telefon kupujícího, tlačítka „Vloženo“, „Nestihnu“, „Prodloužit“, u nevyzvednuté knihy „Vyzvednuto zpět“ | Přihlášený |
-| Můj účet – Moje knihy | Vlastní inzeráty: upravit, skrýt, smazat | Přihlášený |
-| Můj účet – Nastavení | Jméno, telefon, číslo účtu pro výplaty | Přihlášený |
+| Přidat knihu | Formulář: název, autor, ISBN, předmět, výběr kvality A až D (prodávající volí sám podle popisu kategorií), cena (volí ji prodávající), nahrání fotek (2 až 5, povinné); ukazuje částku po provizi 5 % | Přihlášený |
+| Můj účet, Nákupy | Objednávky kupujícího se stavem, tlačítko „Vyzvednuto“ | Přihlášený |
+| Můj účet, Prodeje | Objednávky k předání, telefon kupujícího, tlačítka „Vloženo“, „Nestihnu“, „Prodloužit“, u nevyzvednuté knihy „Vyzvednuto zpět“ | Přihlášený |
+| Můj účet, Moje knihy | Vlastní inzeráty: upravit, skrýt, smazat | Přihlášený |
+| Můj účet, Nastavení | Jméno, telefon, číslo účtu pro výplaty | Přihlášený |
 | Výdejní místa EVROBOX | Seznam kolejí s EVROBOXem, adresa, otevírací doba | Všichni |
 | Jak to funguje | Postup nákupu a prodeje, lhůty, provize | Všichni |
 | Obchodní podmínky a GDPR | Pravidla, ochrana osobních údajů | Všichni |
 | Kontakt | Formulář a e-mail | Všichni |
 | Přihlášení / Registrace | Registrace s jakýmkoli e-mailem (ověření jen odkazem v e-mailu, telefon se neověřuje), obnova hesla | Nepřihlášený |
-| Admin – Objednávky | Přehled všech objednávek a stavů, ruční zásah | Administrátor |
-| Admin – Platby a výplaty | Spárované a nespárované platby, výplaty prodávajícím na bankovní účet, vratky a storno poplatky | Administrátor |
-| Admin – Uživatelé a knihy | Blokace uživatelů, moderace inzerátů | Administrátor |
+| Admin, Objednávky | Přehled všech objednávek a stavů, ruční zásah | Administrátor |
+| Admin, Platby a výplaty | Spárované a nespárované platby, výplaty prodávajícím na bankovní účet, vratky a storno poplatky | Administrátor |
+| Admin, Uživatelé a knihy | Blokace uživatelů, moderace inzerátů | Administrátor |
 | Chybové stránky | 404, chyba platby, vypršená objednávka | Všichni |
 
 ## Kvalita knih a fotky
@@ -76,16 +74,22 @@ Na mobilu se hlavní menu sbalí do hamburgeru, vyhledávání a košík zůstan
 2. Katalog → filtry → Detail knihy
 3. „Koupit“ → Košík → Pokladna (přihlášení, nebo jen e-mail a telefon bez registrace)
 4. Platba → QR kód, do 60 minut
-5. Stav objednávky: Můj účet – Nákupy, u nákupu bez registrace odkaz z potvrzovacího e-mailu
+5. Stav objednávky: Můj účet, Nákupy, u nákupu bez registrace odkaz z potvrzovacího e-mailu
 6. SMS s kódem z EVROBOXu → vyzvednutí → „Vyzvednuto“ (v účtu nebo přes odkaz v e-mailu)
 
 ### Prodej knihy (prodávající)
 
-1. „Prodat knihu“ → formulář Přidat knihu (výběr kvality A–D, nahrání fotek) → kniha v katalogu
+1. „Prodat knihu“ → formulář Přidat knihu (výběr kvality A až D, nahrání fotek) → kniha v katalogu
 2. E-mail a odznak: „Kniha je zaplacená“
-3. Můj účet – Prodeje → telefon kupujícího
+3. Můj účet, Prodeje → telefon kupujícího
 4. Vložení do EVROBOXu na koleji → „Vloženo“ (výběr koleje)
 5. Po vyzvednutí přijde výplata na účet z Nastavení
+
+### Stavy objednávky
+
+![Stavy objednávky: 5 hlavních stavů, 2 výjimky](stavy-objednavky.svg)
+
+Hlavní cesta vede zleva doprava; když prodávající knihu nevloží včas, objednávka se přeřadí jinému, nebo zruší s vrácením peněz.
 
 ### Výjimky
 

@@ -1,0 +1,13 @@
+{
+  "name": "uvodni-studie",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "docx": "9.5.1",
+    "marked": "15.0.12",
+    "playwright": "1.65.0"
+  }
+}

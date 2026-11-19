@@ -1,6 +1,4 @@
-# Úvodní studie – Studentský bazar učebnic ČZU
-
-Oct 8, 2026 · @S
+# Úvodní studie: Studentský bazar učebnic ČZU
 
 ## 1. Idea
 
@@ -14,14 +12,14 @@ Studentský bazar je e-shop typu marketplace, kde studenti ČZU prodávají pou�
 
 ### Řešení
 
-- **Katalog podle studia:** hledání podle názvu, autora, kódu předmětu, fakulty a kvality knihy (A–D).
+- **Katalog podle studia:** hledání podle názvu, autora, kódu předmětu, fakulty a kvality knihy (A až D).
 - **Platba předem do úschovy:** kupující platí na účet webu, prodávající dostane peníze až po předání.
 - **Předání přes EVROBOX:** schránka na koleji ČZU, kde odesílatel zadá telefon příjemce a vloží věc. Příjemci přijde SMS s kódem pro vyzvednutí.
 - **Stav objednávky na webu:** obě strany vidí, v jaké fázi objednávka je.
 
 ### Kvalita knih a fotky
 
-Každý inzerát má kategorii kvality A–D a vlastní fotky, takže kupující ví, co dostane. Kategorii vybírá prodávající sám při přidání knihy podle popisu níže.
+Každý inzerát má kategorii kvality A až D a vlastní fotky, takže kupující ví, co dostane. Kategorii vybírá prodávající sám při přidání knihy podle popisu níže.
 
 | Kategorie | Název | Popis |
 | --- | --- | --- |
@@ -39,7 +37,7 @@ Prodávající nahraje 2 až 5 fotek: povinně obálku a ukázku vnitřních str
 | Kupující | Student nižšího ročníku, hledá skripta na začátku semestru, často z mobilu | Najít knihu rychle podle předmětu, ušetřit, neplatit naslepo |
 | Prodávající | Student vyššího ročníku, má doma skripta z minulých semestrů | Prodat s minimem práce, bez schůzek, s jistotou, že dostane peníze |
 
-Student přichází s jedním ze dvou cílů: prodat své knihy, nebo něco koupit. **Prodej vyžaduje účet (**kvůli číslu účtu pro výplatu, registrace jde s jakýmkoli e-mailem, ověřuje se jen e-mail odkazem, telefon ne), **nákup jde i bez účtu jako host**.
+Student přichází s jedním ze dvou cílů: prodat své knihy, nebo něco koupit. **Prodej vyžaduje účet** (kvůli číslu účtu pro výplatu, registrace jde s jakýmkoli e-mailem, ověřuje se jen e-mail odkazem, telefon ne), **nákup jde i bez účtu jako host**.
 
 ### Konkurence a odlišení
 
@@ -73,10 +71,6 @@ Prodávající vidí částku k výplatě už při vkládání inzerátu.
 5. Prodávající vloží knihu do EVROBOXu, zadá telefon kupujícího a na webu klikne **„Vloženo“** (vybere, na které koleji).
 6. Kupujícímu přijde z EVROBOXu SMS s kódem. Knihu vyzvedne **do 3 dnů** a na webu klikne **„Vyzvednuto“**.
 7. Web vyplatí prodávajícímu cenu po odečtení provize převodem na jeho bankovní účet (zadává ho v nastavení účtu).
-
-&#91;embedded content: stavy objednávky · 5 hlavních stavů, 2 výjimky\]
-
-Hlavní cesta vede zleva doprava; když prodávající knihu nevloží včas, objednávka se přeřadí jinému, nebo zruší s vrácením peněz.
 
 ### Lhůty a výjimky
 

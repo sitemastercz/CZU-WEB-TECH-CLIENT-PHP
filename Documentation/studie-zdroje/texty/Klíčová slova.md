@@ -1,4 +1,4 @@
-# Analýza klíčových slov – Studentský bazar učebnic ČZU (SEO & PPC)
+# Analýza klíčových slov: Studentský bazar učebnic ČZU (SEO & PPC)
 
 Tento dokument slouží jako podklad pro návrh struktury vstupních stránek (SEO), nastavení vyhledávacích kampaní (PPC) a interního vyhledávání v projektu **Studentský bazar učebnic ČZU**. Vychází z informační architektury webu a úvodní studie projektu.
 
@@ -30,7 +30,7 @@ Rozdělení výrazů podle nákupního a prodejního záměru studentů s přiř
 | **Akvizice kupujících (Nákup skript)** | koupit skripta ČZU, levné učebnice ČZU, hledání skript podle kódu předmětu, učebnice podle fakulty ČZU, použité učebnice pro prváky ČZU, nákup skript bez registrace | Student nižšího ročníku potřebuje na začátku semestru (často z mobilu) rychle najít knihu podle předmětu, ušetřit a neplatit naslepo. | **SEO:** Optimalizace kategorií a filtrů katalogu.<br>**PPC:** Kampaně spouštěné na začátku semestru, cílené primárně na mobilní zařízení. | Úvod, Katalog, Detail knihy |
 | **Akvizice prodávajících (Náběr knih)** | prodat knihu ČZU, prodat skripta ČZU, prodej skript po zkoušce, kam se skripty z minulých semestrů, prodej knih ČZU bez schůzek, přidat knihu podle ISBN | Student vyššího ročníku se chce zbavit nepotřebných učebnic s minimem práce, bez osobních schůzek a s jistotou výplaty peněz. | **SEO:** Vstupní stránka vysvětlující nízkou provizi (5 %) a jednoduchost prodeje.<br>**PPC:** Akviziční kampaň na konci zkouškového období pro naplnění katalogu. | Přidat knihu (Prodat knihu), Jak to funguje |
 | **Předání a logistika (EVROBOX)** | předání skript EVROBOX ČZU, předání knihy na koleji ČZU, výdejní místa EVROBOX koleje, bazar knih ČZU bez poštovného, vyzvednutí knihy přes SMS kód | Kupující a prodávající se kvůli rozvrhům nemusí potkat. Kniha se vloží do schránky na koleji a příjemci přijde SMS s kódem pro vyzvednutí do 3 dnů. | **SEO:** Lokální a informační podstránky.<br>**PPC:** Rozšíření inzerátů (odkazy na podstránky, popisky) zdůrazňující předání v areálu ČZU zdarma. | Výdejní místa EVROBOX, Jak to funguje |
-| **Platba, úschova a bezpečnost** | bezpečný nákup skript ČZU, ochrana platby při nákupu učebnic, platba předem do úschovy, okamžitá platba přes QR kód, registrace školním e-mailem ČZU | Kupující nechce platit naslepo a prodávající má jistotu, že peníze drží web v úschově až do vyzvednutí knihy. | **SEO:** Budování důvěryhodnosti (FAQ, pravidla).<br>**PPC:** Hlavní konkurenční výhoda (USP) komunikovaná přímo v textech reklam. | Jak to funguje, Pokladna, Obchodní podmínky a GDPR |
+| **Platba, úschova a bezpečnost** | bezpečný nákup skript ČZU, ochrana platby při nákupu učebnic, platba předem do úschovy, okamžitá platba přes QR kód | Kupující nechce platit naslepo a prodávající má jistotu, že peníze drží web v úschově až do vyzvednutí knihy. | **SEO:** Budování důvěryhodnosti (FAQ, pravidla).<br>**PPC:** Hlavní konkurenční výhoda (USP) komunikovaná přímo v textech reklam. | Jak to funguje, Pokladna, Obchodní podmínky a GDPR |
 
 ---
 
@@ -57,8 +57,8 @@ Pro zamezení prokliků od uživatelů, kteří nehledají nákup či prodej fyz
 ## 5. Praktická doporučení k implementaci
 
 1. **Sezónní řízení rozpočtu v PPC:**
-   * *Konec semestru a zkouškové období (leden–únor, květen–červen):* Fokus na **prodávající** (studenti vyšších ročníků po zkoušce), cílem je naplnit katalog knihami.
-   * *Začátek semestru (září–říjen, únor–březen):* Fokus na **kupující** (studenti nižších ročníků), maximální podpora katalogu a konkrétních předmětů.
+   * *Konec semestru a zkouškové období (leden až únor, květen až červen):* Fokus na **prodávající** (studenti vyšších ročníků po zkoušce), cílem je naplnit katalog knihami.
+   * *Začátek semestru (září až říjen, únor až březen):* Fokus na **kupující** (studenti nižších ročníků), maximální podpora katalogu a konkrétních předmětů.
 2. **Struktura URL adres pro SEO:**
    * Kombinace fakult a předmětů v katalogu by měly mít statické, čitelné a indexovatelné URL adresy (např. `/katalog/pef/ekonomie`), nikoliv pouze dynamické parametry za otazníkem.
 3. **Mobilní optimalizace (Mobile-First):**

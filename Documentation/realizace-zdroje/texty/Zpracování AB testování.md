@@ -69,6 +69,8 @@ Návštěvník tak vidí při každé návštěvě stejnou variantu, dokud nesma
 
 Vyhodnocení jsme neprováděli, protože chybí data z provozu. Hypotéza ze studie (známé rozložení e-shopu zvýší podíl košíků, ze kterých student pokračuje do pokladny) proto zůstává neověřená. Kdyby se web nasadil, stačí k měření zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
 
+Co jde o obou vzhledech zjistit bez návštěvníků, jsme změřili v rámci testování použitelnosti: polohu hlavního tlačítka a celkové ceny na počítači a na mobilu, délku stránky a ovládání klávesnicí. Výsledky a scénář srovnávací úlohy pro test s lidmi jsou v dokumentu Testování a analýzy, část Použitelnost.
+
 ## Ověření funkčnosti
 
 Obě varianty kontroluje automatický průchod webem (`Documentation/realizace-zdroje/check.mjs`). 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.

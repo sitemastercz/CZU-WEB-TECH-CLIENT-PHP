@@ -1,7 +1,7 @@
 {
  "label": "po",
  "date": "2026-11-20",
- "commit": "d996294",
+ "commit": "d058b87",
  "axeVersion": "4.10.3",
  "tags": [
   "wcag2a",
@@ -260,7 +260,7 @@
   {
    "page": "pokladna",
    "width": 1440,
-   "title": "Košík – inzertio",
+   "title": "Pokladna – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -288,7 +288,7 @@
   {
    "page": "ucet-prodeje",
    "width": 1440,
-   "title": "Můj účet – inzertio",
+   "title": "Prodeje – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -302,7 +302,7 @@
   {
    "page": "ucet-nakupy",
    "width": 1440,
-   "title": "Můj účet – inzertio",
+   "title": "Nákupy – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -316,7 +316,7 @@
   {
    "page": "ucet-knihy",
    "width": 1440,
-   "title": "Můj účet – inzertio",
+   "title": "Moje knihy – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -330,7 +330,7 @@
   {
    "page": "ucet-nastaveni",
    "width": 1440,
-   "title": "Můj účet – inzertio",
+   "title": "Nastavení – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -524,7 +524,7 @@
   {
    "page": "pokladna",
    "width": 390,
-   "title": "Košík – inzertio",
+   "title": "Pokladna – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -552,7 +552,7 @@
   {
    "page": "ucet-prodeje",
    "width": 390,
-   "title": "Můj účet – inzertio",
+   "title": "Prodeje – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -566,7 +566,7 @@
   {
    "page": "ucet-nakupy",
    "width": 390,
-   "title": "Můj účet – inzertio",
+   "title": "Nákupy – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -580,7 +580,7 @@
   {
    "page": "ucet-knihy",
    "width": 390,
-   "title": "Můj účet – inzertio",
+   "title": "Moje knihy – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -594,7 +594,7 @@
   {
    "page": "ucet-nastaveni",
    "width": 390,
-   "title": "Můj účet – inzertio",
+   "title": "Nastavení – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -788,7 +788,7 @@
   {
    "page": "pokladna",
    "width": 320,
-   "title": "Košík – inzertio",
+   "title": "Pokladna – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -816,7 +816,7 @@
   {
    "page": "ucet-prodeje",
    "width": 320,
-   "title": "Můj účet – inzertio",
+   "title": "Prodeje – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -830,7 +830,7 @@
   {
    "page": "ucet-nakupy",
    "width": 320,
-   "title": "Můj účet – inzertio",
+   "title": "Nákupy – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -844,7 +844,7 @@
   {
    "page": "ucet-knihy",
    "width": 320,
-   "title": "Můj účet – inzertio",
+   "title": "Moje knihy – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,
@@ -858,7 +858,7 @@
   {
    "page": "ucet-nastaveni",
    "width": 320,
-   "title": "Můj účet – inzertio",
+   "title": "Nastavení – Můj účet – inzertio",
    "lang": "cs",
    "h1": 1,
    "headingSkips": 0,

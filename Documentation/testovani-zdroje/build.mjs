@@ -25,6 +25,7 @@ const hits = (list) => list.reduce((sum, item) => sum + item.violations.reduce((
 const lowContrast = (report) => report.focus.flatMap((p) => p.stops).filter((s) => !s.ring || s.ringContrast < 3).length;
 const stops = (report) => report.focus.reduce((n, p) => n + p.stops.length, 0);
 const yes = (value) => (value ? "ano" : "ne");
+const ROUNDS = ["Před opravami", "Po opravách"];
 
 const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "testovani-"));
 
@@ -36,10 +37,12 @@ const focusSheet = async (browser, web, file) => {
   for (const [label, htmlFile, selector, clip] of FOCUS_TARGETS) {
     await page.goto(pathToFileURL(path.join(web, htmlFile)).href);
     await page.waitForTimeout(500);
-    for (let i = 0; i < 80; i++) {
+    let reached = false;
+    for (let i = 0; i < 80 && !reached; i++) {
       await page.keyboard.press("Tab");
-      if (await page.evaluate((sel) => document.activeElement.matches(sel), selector)) break;
+      reached = await page.evaluate((sel) => document.activeElement.matches(sel), selector);
     }
+    if (!reached) throw new Error(`Snímek fokusu: klávesou Tab se nepodařilo dojít na ${label}.`);
     const shot = await page.locator(clip).first().screenshot();
     tiles.push({ label, src: `data:image/png;base64,${shot.toString("base64")}` });
   }
@@ -75,11 +78,21 @@ await browser.close();
 const before = load("pristupnost-pred");
 const after = load("pristupnost-po");
 const usability = load("pouzitelnost");
+const webCommit = execFileSync("git", ["log", "-1", "--format=%h", "--", "Realizace (20b) - do 11.12/front end/web"], { cwd: REPO }).toString().trim();
+if (before.commit !== BEFORE_FIXES) throw new Error(`Výsledek „před“ je z commitu ${before.commit}, čeká se ${BEFORE_FIXES}.`);
+for (const [name, result] of [["pristupnost-po", after], ["pouzitelnost", usability]]) {
+  try {
+    execFileSync("git", ["merge-base", "--is-ancestor", webCommit, result.commit], { cwd: REPO, stdio: "ignore" });
+  } catch {
+    throw new Error(`Výsledek ${name} (commit ${result.commit}) je starší než poslední změna webu (${webCommit}). Spusť měření znovu.`);
+  }
+}
+if (after.keyboard.some((k) => !k.ok) || usability.tasks.some((t) => !t.done)) throw new Error("Měření obsahuje nedokončený průchod, tabulky by nebyly pravdivé.");
 
 const smallTargets = new Map();
 for (const p of after.pages) {
   for (const t of p.smallTargets) {
-    const kind = t.cls === "range" ? "Posuvník ceny v katalogu" : t.cls === "calc-input" ? "Pole ceny v kalkulačce na úvodu" : t.cls === "row-title" ? "Název knihy v košíku (odkaz)" : "Odkazy v drobečkové navigaci detailu";
+    const kind = { range: "Posuvník ceny v katalogu", "calc-input": "Pole ceny v kalkulačce na úvodu", "row-title": "Název knihy v košíku (odkaz)" }[t.cls] || (p.page === "detail" && !t.cls ? "Odkazy v drobečkové navigaci detailu" : `${t.name} (${p.page})`);
     const entry = smallTargets.get(kind) || { heights: new Set() };
     entry.heights.add(t.h);
     smallTargets.set(kind, entry);
@@ -88,15 +101,24 @@ for (const p of after.pages) {
 
 const inserts = {
   "axe-souhrn": table(
-    ["Kolo", "Stavy průchodu", "Stránky × šířky", "Výskyty chyb ve stavech", "Výskyty chyb na stránkách"],
-    [
-      ["Před opravami", before.states.length, before.pages.length, hits(before.states), hits(before.pages)],
-      ["Po opravách", after.states.length, after.pages.length, hits(after.states), hits(after.pages)],
-    ],
+    ["Kolo", "Stavy průchodu", "Stránky × šířky", "Chyby nalezené nástrojem", "Jiná pravidla k ruční kontrole"],
+    [before, after].map((r, i) => [ROUNDS[i], r.states.length, r.pages.length, hits(r.states) + hits(r.pages), new Set([...r.states, ...r.pages].flatMap((x) => x.incomplete.map((text) => text.split(" ")[0]))).size]),
+  ),
+  kontrast: table(
+    ["Kolo", "Prvky, u kterých nástroj kontrast nevyhodnotil", "Z nich dopočteno skriptem", "Pod limitem", "Nejnižší naměřený kontrast"],
+    [before, after].map((r, i) => {
+      const all = [...r.states, ...r.pages];
+      const sum = (pick) => all.reduce((n, x) => n + pick(x), 0);
+      const min = Math.min(...all.map((x) => x.contrastReviewed.min).filter((v) => v !== null));
+      return [ROUNDS[i], sum((x) => x.contrastToReview), sum((x) => x.contrastReviewed.checked), sum((x) => x.contrastReviewed.failing.length), `${String(min).replace(".", ",")} : 1`];
+    }),
   ),
   fokus: table(
-    ["Kolo", "Prvků dosažitelných klávesou Tab", "Bez viditelného rámečku nebo s kontrastem pod 3 : 1", "Prvků schovaných pod lištou cookies"],
-    [before, after].map((r, i) => [i === 0 ? "Před opravami" : "Po opravách", stops(r), lowContrast(r), r.focusWithBanner.flatMap((p) => p.stops).filter((s) => s.covered).length]),
+    ["Kolo", "Zastávek klávesy Tab", "Bez viditelného rámečku nebo s kontrastem pod 3 : 1", "Zcela pod lištou cookies", "Zčásti pod lištou cookies"],
+    [before, after].map((r, i) => {
+      const withBanner = r.focusWithBanner.flatMap((p) => p.stops);
+      return [ROUNDS[i], stops(r), lowContrast(r), withBanner.filter((s) => s.covered === "celý").length, withBanner.filter((s) => s.covered === "zčásti").length];
+    }),
   ),
   klavesnice: table(
     ["Vzhled košíku", "Nákup dokončen jen klávesnicí", "Stisků klávesy Tab celkem", "Z toho k tlačítku do pokladny"],
@@ -111,8 +133,8 @@ const inserts = {
     usability.tasks.map((t) => [t.name, yes(t.done), t.steps, t.clicks, t.fields]),
   ),
   "kosik-ab": table(
-    ["Zařízení", "Knih v košíku", "Vzhled", "Hlavní tlačítko vidět bez posunu", "Celková cena vidět bez posunu", "Řádků textu tlačítka", "Výška stránky v px", "Slov na stránce"],
-    usability.cart.map((c) => [c.device, c.books, c.variant.toUpperCase(), yes(c.buttonVisible), yes(c.totalVisible), c.buttonLines, c.pageHeight, c.words]),
+    ["Zařízení", "Knih v košíku", "Vzhled", "Kolik z hlavního tlačítka je vidět bez posunu", "Celková cena vidět bez posunu", "Řádků textu tlačítka", "Výška stránky v px", "Slov na stránce"],
+    usability.cart.map((c) => [c.device, c.books, c.variant.toUpperCase(), `${c.buttonVisiblePart} %`, yes(c.totalVisible), c.buttonLines, c.pageHeight, c.words]),
   ),
 };
 
@@ -131,7 +153,7 @@ await writeDocs({
 
 fs.mkdirSync(AI_DIR, { recursive: true });
 const forAgent = [...shots].filter(([name]) => !name.startsWith("fokus-"));
-forAgent.forEach(([name, shot], i) => fs.copyFileSync(shot.file, path.join(AI_DIR, `${String(i + 1).padStart(2, "0")}-${name}.png`)));
+forAgent.forEach(([name, shot]) => fs.copyFileSync(shot.file, path.join(AI_DIR, `${name}.png`)));
 
 const scenario = fs.readFileSync(path.join(TEXTS, "Scénář testu použitelnosti.md"), "utf8");
 const prompt = scenario.slice(scenario.indexOf("Jsi tester použitelnosti."));

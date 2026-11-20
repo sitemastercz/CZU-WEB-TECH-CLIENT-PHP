@@ -7,7 +7,10 @@ import { ENGINES, WEB, run } from "../realizace-zdroje/pruchod.mjs";
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const AXE = fs.readFileSync(path.join(SRC, "node_modules", "axe-core", "axe.min.js"), "utf8");
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-const label = process.argv[2] || "pred";
+const label = process.argv[2];
+if (!["pred", "po"].includes(label)) throw new Error("Použití: node audit.mjs pred|po");
+const EXPECTED_STATES = 29;
+const AXE_TIMEOUT_MS = 30000;
 const CART = ["biochemie", "agrochemie"];
 const WIDTHS = [1440, 390, 320];
 const PAGES = [
@@ -33,22 +36,69 @@ const progress = (text) => process.stderr.write(`${text}\n`);
 const url = (file, query = "") => pathToFileURL(path.join(WEB, file)).href + query;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-const axe = async (page) => {
+const contrastOf = (targets) => {
+  const parse = (color) => (color.match(/[\d.]+/g) || []).map(Number);
+  const luminance = ([r, g, b]) => [r, g, b].map((c) => c / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const background = (node) => {
+    for (let n = node; n; n = n.parentElement) {
+      const style = getComputedStyle(n);
+      if (style.backgroundImage !== "none") return null;
+      const c = parse(style.backgroundColor);
+      if (c.length >= 3 && (c.length === 3 || c[3] === 1)) return c;
+      if (c.length === 4 && c[3] > 0) return null;
+    }
+    return [255, 255, 255];
+  };
+  const out = { checked: 0, unresolved: 0, failing: [], min: null };
+  for (const target of targets) {
+    const el = document.querySelector(target);
+    const style = el && getComputedStyle(el);
+    const bg = el && background(el);
+    const fg = style && parse(style.color);
+    if (!el || !bg || fg.length !== 3 || parseFloat(style.opacity) < 1) {
+      out.unresolved += 1;
+      continue;
+    }
+    const size = parseFloat(style.fontSize);
+    const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+    const value = Math.round(ratio(fg, bg) * 100) / 100;
+    out.checked += 1;
+    out.min = out.min === null ? value : Math.min(out.min, value);
+    if (value < (large ? 3 : 4.5)) out.failing.push(`${target} ${value}`);
+  }
+  return out;
+};
+
+const axe = async (page, where) => {
   await page.evaluate(AXE);
   let settled = false;
   const result = page
     .evaluate(async (tags) => {
-      const report = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] });
-      return report.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => n.target.join(" ")) }));
+      const report = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations", "incomplete"] });
+      const pick = (list) => list.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => n.target.join(" ")) }));
+      return { violations: pick(report.violations), incomplete: pick(report.incomplete) };
     }, TAGS)
     .finally(() => {
       settled = true;
     });
-  for (let i = 0; i < 100 && !settled; i++) {
+  const started = Date.now();
+  while (!settled) {
+    if (Date.now() - started > AXE_TIMEOUT_MS) throw new Error(`axe se nedokončil: ${where}`);
     await wait(50);
     if (!settled) await page.clock.runFor(20).catch(() => {});
   }
-  return result;
+  const { violations, incomplete } = await result;
+  const unsure = incomplete.filter((v) => v.id === "color-contrast").flatMap((v) => v.nodes);
+  return {
+    violations,
+    incomplete: incomplete.filter((v) => v.id !== "color-contrast").map((v) => `${v.id} (${v.nodes.length})`),
+    contrastToReview: unsure.length,
+    contrastReviewed: await page.evaluate(contrastOf, unsure),
+  };
 };
 
 const structure = () => {
@@ -98,11 +148,13 @@ const focusState = () => {
   const ringEl = outlined(el) ? el : el.matches(".check-input") ? el.nextElementSibling : wrapper;
   const hasRing = outlined(ringEl);
   const ring = hasRing ? getComputedStyle(ringEl) : null;
-  const surface = hasRing ? (parseFloat(ring.outlineOffset) > 0 ? background(ringEl.parentElement) : background(ringEl)) : [255, 255, 255];
+  const surface = hasRing ? (parseFloat(ring.outlineOffset) >= 0 ? background(ringEl.parentElement) : background(ringEl)) : [255, 255, 255];
   const shared = hasRing && ringEl === wrapper && wrapper.querySelectorAll("input, button").length > 1;
   const rect = el.getBoundingClientRect();
   const banner = document.querySelector(".cookie-banner");
-  const covered = banner ? rect.top >= banner.getBoundingClientRect().top && rect.bottom > banner.getBoundingClientRect().top && !banner.contains(el) : false;
+  const bar = banner && banner.getBoundingClientRect();
+  const hiddenPx = bar && !banner.contains(el) ? Math.max(0, Math.min(rect.bottom, bar.bottom) - Math.max(rect.top, bar.top)) : 0;
+  const covered = hiddenPx > 0 ? (hiddenPx >= rect.height ? "celý" : "zčásti") : "";
   return {
     name: (el.getAttribute("aria-label") || el.textContent || el.id || el.tagName).trim().replace(/\s+/g, " ").slice(0, 40),
     tag: el.tagName.toLowerCase(),
@@ -114,7 +166,7 @@ const focusState = () => {
   };
 };
 
-const tabThrough = async (page, limit = 150) => {
+const tabThrough = async (page, where, limit = 150) => {
   const seen = [];
   for (let i = 0; i < limit; i++) {
     await page.keyboard.press("Tab");
@@ -122,6 +174,7 @@ const tabThrough = async (page, limit = 150) => {
     if (!state) break;
     seen.push(state);
   }
+  if (seen.length === 0 || seen.length === limit) throw new Error(`Průchod klávesou Tab na stránce ${where} skončil po ${seen.length} prvcích.`);
   return seen;
 };
 
@@ -162,7 +215,7 @@ const keyboardPurchase = async (browser, variant) => {
     const title = (await page.locator("h1").innerText()).toLowerCase();
     return { variant, ok: title === "zaplaceno", tabs, total: Object.values(tabs).reduce((a, b) => a + b, 0) };
   } catch (e) {
-    return { variant, ok: false, tabs, error: e.message.split("\n")[0] };
+    return { variant, ok: false, tabs, error: e.message.split("\n")[0].replace(/file:\/\/\S+/g, "(soubor)") };
   } finally {
     await context.close();
   }
@@ -172,7 +225,8 @@ const browser = await ENGINES.chromium.launch();
 const report = {
   label,
   date: new Date().toISOString().slice(0, 10),
-  commit: execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: SRC }).toString().trim(),
+  commit: process.env.WEB_COMMIT || execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: SRC }).toString().trim(),
+  skippedStates: ["bez-js"],
   axeVersion: JSON.parse(fs.readFileSync(path.join(SRC, "node_modules", "axe-core", "package.json"), "utf8")).version,
   tags: TAGS,
   states: [],
@@ -184,15 +238,17 @@ const report = {
   tableRoles: "",
 };
 
-await run({
+const walked = await run({
   engine: "chromium",
   onShot: async (page, name) => {
     if (name === "bez-js") return progress("stav bez-js: axe bez JavaScriptu nejde spustit, přeskočeno");
     await wait(500);
-    report.states.push({ state: name, violations: await axe(page) });
+    report.states.push({ state: name, ...(await axe(page, name)) });
     progress(`stav ${name}`);
   },
 });
+const crashed = walked.problems.filter((p) => p.includes("scénář spadl"));
+if (crashed.length || report.states.length !== EXPECTED_STATES) throw new Error(`Průchod nedal ${EXPECTED_STATES} stavů (má ${report.states.length}). ${crashed.join(" ")}`);
 
 for (const width of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
@@ -201,11 +257,16 @@ for (const width of WIDTHS) {
     if (!localStorage.getItem("inzertio-cart")) localStorage.setItem("inzertio-cart", JSON.stringify(ids));
   }, CART);
   const page = await context.newPage();
+  page.on("pageerror", (e) => {
+    throw new Error(`Chyba skriptu na stránce při auditu: ${e.message}`);
+  });
   for (const [name, file, query] of PAGES) {
     await page.goto(url(file, query));
     await page.waitForTimeout(450);
-    report.pages.push({ page: name, width, ...(await page.evaluate(structure)), smallTargets: await page.evaluate(smallTargets), violations: await axe(page) });
-    if (width === 1440) report.focus.push({ page: name, stops: await tabThrough(page) });
+    const shape = await page.evaluate(structure);
+    if (shape.h1 !== 1 || !shape.title) throw new Error(`Stránka ${name} na šířce ${width} se nevykreslila (h1: ${shape.h1}).`);
+    report.pages.push({ page: name, width, ...shape, smallTargets: await page.evaluate(smallTargets), ...(await axe(page, `${name}@${width}`)) });
+    if (width === 1440) report.focus.push({ page: name, stops: await tabThrough(page, name) });
     progress(`stránka ${name} @ ${width}`);
   }
   if (width === 390) report.tableRoles = await (await page.goto(url("kosik.html", "?varianta=b")), page.locator(".ab-table").ariaSnapshot());
@@ -215,10 +276,11 @@ for (const width of WIDTHS) {
 {
   const context = await browser.newContext({ viewport: { width: 1440, height: 700 } });
   const page = await context.newPage();
-  for (const [name, file, query] of PAGES.slice(0, 3)) {
+  for (const [name, file, query] of PAGES) {
     await page.goto(url(file, query));
     await page.waitForTimeout(300);
-    report.focusWithBanner.push({ page: name, stops: await tabThrough(page) });
+    if ((await page.locator(".cookie-banner").count()) !== 1) throw new Error(`Na stránce ${name} chybí lišta cookies, zakrytí fokusu nejde změřit.`);
+    report.focusWithBanner.push({ page: name, stops: await tabThrough(page, name) });
   }
   await context.close();
 }

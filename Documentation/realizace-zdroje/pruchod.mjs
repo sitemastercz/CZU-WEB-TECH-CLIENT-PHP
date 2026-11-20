@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
-export const WEB = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
+export const WEB = process.env.WEB_DIR ? path.resolve(process.env.WEB_DIR) : path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
 export const ENGINES = { chromium, firefox, webkit };
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
@@ -153,7 +153,7 @@ async function walk({ browser, engine, outDir, only, onShot }) {
     expect((await count(page, ".cart-list > li")) === 2, "košík A: nejsou 2 knihy");
     expect((await count(page, ".ab-table")) === 0, "košík A: zobrazila se tabulka varianty B");
     expect((await text(page, ".sum-total-val")).toLowerCase() === "425 kč", "košík A: celkem nesedí");
-    await shot(page, "kosik-a");
+    await shot(page, "kosik-a", { full: true });
     await page.evaluate(() => {
       document.getElementById("remove-biochemie").closest("li").marked = true;
     });
@@ -167,6 +167,7 @@ async function walk({ browser, engine, outDir, only, onShot }) {
     await page.click("#cart-next");
     expect(await page.evaluate(() => document.querySelector(".flow-main > *").marked !== true), "košík A: obsah kroku se po přechodu nevyměnil za nový prvek");
     expect(page.url().includes("krok=pokladna"), "košík A: krok pokladna není v adrese");
+    expect((await page.title()) === "Pokladna – Košík – inzertio", "košík A: titulek stránky nesleduje krok nákupu");
     expect((await focusedId(page)) === "page-title", "pokladna: fokus není na nadpisu");
     await shot(page, "pokladna");
     await page.fill("#co-email", "abc");
@@ -434,6 +435,7 @@ async function walk({ browser, engine, outDir, only, onShot }) {
     expect((await count(page, ".ab-table tbody tr")) === 1, "košík B: odebrání nefunguje");
     await page.click("#cart-next");
     expect((await text(page, "h1")).toLowerCase() === "kontakt", "košík B: druhý krok se nejmenuje Kontakt");
+    expect((await page.title()) === "Kontakt – Košík – inzertio", "košík B: titulek kroku koliduje se stránkou Kontakt");
     expect((await count(page, ".ab-stepper")) === 1, "košík B: postupový pruh zmizel ve druhém kroku");
     await shot(page, "kosik-b-kontakt");
     await page.click('.ab-stepper [data-go-step="0"]');
@@ -509,6 +511,7 @@ async function walk({ browser, engine, outDir, only, onShot }) {
     await page.fill("#sell-q", "agrochemie");
     await page.locator("[data-pick]").first().click();
     expect((await text(page, "h1")).toLowerCase() === "údaje a cena", "prodej: druhý krok se nejmenuje Údaje a cena");
+    expect((await page.title()) === "Údaje a cena – Prodat knihu – inzertio", "prodej: titulek stránky nesleduje krok");
     await shot(page, "prodat-2");
     await page.click(".steps-wrap .step-chip-back");
     await page.fill("#sell-q", "");
@@ -531,6 +534,24 @@ async function walk({ browser, engine, outDir, only, onShot }) {
     await shot(page, "prodat-3");
   });
 
+  scenario("fokus-ramecky", async () => {
+    const ring = async (page, selector) => {
+      await page.focus(selector);
+      return page.locator(selector).first().evaluate((el) => ({ color: getComputedStyle(el).outlineColor, offset: getComputedStyle(el).outlineOffset }));
+    };
+    const WHITE = "rgb(255, 255, 255)";
+    let page = await open();
+    await page.goto(url("katalog.html"));
+    expect((await ring(page, '.fac-btn[aria-pressed="true"]')).color !== WHITE, "fokus: vybraná fakulta má bílý rámeček na bílém tlačítku");
+    expect((await ring(page, ".range")).offset === "4px", "fokus: posuvník ceny má rámeček uvnitř bílé dráhy");
+    page = await open();
+    await page.goto(url("index.html"));
+    expect((await ring(page, ".hero .search-btn")).color !== WHITE, "fokus: tlačítko Hledat na úvodu má bílý rámeček na bílém poli");
+    page = await open();
+    await page.goto(url("ucet.html"));
+    expect((await ring(page, '.tab[aria-current="page"]')).color !== WHITE, "fokus: aktivní záložka účtu má bílý rámeček na bílé záložce");
+  });
+
   scenario("ucet", async () => {
     const page = await open();
     await page.goto(url("ucet.html"));
@@ -542,6 +563,7 @@ async function walk({ browser, engine, outDir, only, onShot }) {
     await page.click('[data-act="pickup"]');
     expect((await text(page, "#purchase-title")).toLowerCase() === "vyzvednuto, děkujeme", "účet: Vyzvednuto nepřepnulo stav nákupu");
     await page.click('[data-tab="knihy"]');
+    expect((await page.title()) === "Moje knihy – Můj účet – inzertio", "účet: titulek stránky nesleduje záložku");
     await page.locator('[data-act="delete"]').first().click();
     expect((await count(page, ".undo-bar")) === 1 && (await focusedId(page)) === "undo-delete", "účet: chybí lišta Vrátit zpět s fokusem");
     await shot(page, "ucet-smazano");

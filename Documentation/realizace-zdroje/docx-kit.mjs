@@ -22,6 +22,7 @@ function inlineRuns(tokens, style = {}) {
       case "codespan": return [textRun(decode(t.text), { ...style, font: "Courier New" })];
       case "br": return [new TextRun({ break: 1 })];
       case "html": return /<br\s*\/?>/i.test(t.text) ? [new TextRun({ break: 1 })] : [];
+      case "image": throw new Error(`Obrázek ${t.href} musí stát na samostatném řádku.`);
       case "link": return inlineRuns(t.tokens, style);
       case "text": return t.tokens ? inlineRuns(t.tokens, style) : [textRun(decode(t.text), style)];
       default: return [textRun(decode(t.text ?? t.raw ?? ""), style)];
@@ -119,11 +120,16 @@ async function save(children, file) {
 }
 
 export async function writeDocs({ root, texts, chapters, complete, shots = new Map(), inserts = {} }) {
-  const read = (chapter) =>
-    fs.readFileSync(path.join(texts, `${chapter.text}.md`), "utf8").replace(/^\{\{([a-z0-9-]+)\}\}$/gm, (_, name) => {
+  const used = new Set();
+  const read = (chapter) => {
+    const markdown = fs.readFileSync(path.join(texts, `${chapter.text}.md`), "utf8").replace(/^\{\{([a-z0-9-]+)\}\}\r?$/gm, (_, name) => {
       if (!(name in inserts)) throw new Error(`${chapter.text}.md: chybí vkládaný blok ${name}`);
+      used.add(name);
       return inserts[name];
     });
+    if (markdown.includes("{{")) throw new Error(`${chapter.text}.md: vkládaný blok musí být na samostatném řádku a malými písmeny.`);
+    return markdown;
+  };
   const state = { lists: 1 };
   const files = chapters.map((chapter) => {
     const markdown = read(chapter);
@@ -146,5 +152,7 @@ export async function writeDocs({ root, texts, chapters, complete, shots = new M
       ]),
     ],
   });
+  const unused = Object.keys(inserts).filter((name) => !used.has(name));
+  if (unused.length) throw new Error(`Nepoužité vkládané bloky: ${unused.join(", ")}`);
   for (const { file, children } of files) await save(children, file);
 }

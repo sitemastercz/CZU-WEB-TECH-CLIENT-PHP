@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -62,8 +63,9 @@ const TASKS = {
     await s.click('.header a[href="prodat.html"]', "Prodat knihu v menu");
     await s.type("#sell-q", "agrochemie", "název knihy do hledání");
     await s.click("[data-pick] >> nth=0", "nalezená kniha");
+    await s.type("#sell-price", "200", "vlastní cena místo předvyplněné");
     await s.click("#sell-publish", "Přidat do katalogu");
-    return (await heading(s.page)) === "hotovo";
+    return (await heading(s.page)) === "hotovo" && (await s.page.locator(".sell-text").innerText()).includes("za 200 Kč");
   },
   "Nabídnout k prodeji knihu, která v katalogu není": async (s) => {
     await s.page.goto(url("index.html"));
@@ -90,7 +92,13 @@ const TASKS = {
   },
 };
 
-const report = { date: new Date().toISOString().slice(0, 10), tasks: [], cart: [], checks: {} };
+const report = {
+  date: new Date().toISOString().slice(0, 10),
+  commit: execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: SRC }).toString().trim(),
+  tasks: [],
+  cart: [],
+  checks: {},
+};
 
 for (const [name, task] of Object.entries(TASKS)) {
   const s = await session();
@@ -99,7 +107,7 @@ for (const [name, task] of Object.entries(TASKS)) {
   try {
     done = await task(s);
   } catch (e) {
-    error = e.message.split("\n")[0];
+    error = e.message.split("\n")[0].replace(/file:\/\/\S+/g, "(soubor)");
   }
   report.tasks.push({ name, done, steps: s.log.length, clicks: s.log.filter((l) => l.startsWith("klik")).length, fields: s.log.filter((l) => l.startsWith("vyplnění")).length, log: s.log, error });
   await s.close();
@@ -126,9 +134,10 @@ for (const [device, width, height] of [
           return {
             buttonTop: Math.round(button.top),
             buttonVisible: button.bottom <= window.innerHeight,
+            buttonVisiblePart: Math.round((Math.max(0, Math.min(button.bottom, window.innerHeight) - button.top) / button.height) * 100),
             totalVisible: total.bottom <= window.innerHeight,
             buttonHeight: Math.round(button.height),
-            buttonLines: Math.round(buttonEl.querySelector("span").getBoundingClientRect().height / parseFloat(getComputedStyle(buttonEl.querySelector("span")).lineHeight)) || 1,
+            buttonLines: new Set([...buttonEl.querySelector("span").getClientRects()].map((r) => Math.round(r.top))).size,
             pageHeight: document.documentElement.scrollHeight,
             words: main.innerText.trim().split(/\s+/).length,
           };
@@ -165,6 +174,8 @@ for (const [device, width, height] of [
   await s.page.goto(url("prodat.html"));
   await s.page.click("#sell-new");
   await s.page.fill("#sell-title", "Rozepsaný inzerát");
+  await s.page.fill("#sell-code", "ESE14E");
+  await s.page.fill("#sell-price", "250");
   await s.page.press("#sell-title", "Enter");
   const afterEnter = await heading(s.page);
   await s.page.goBack().catch(() => null);
@@ -197,5 +208,6 @@ const outFile = path.join(SRC, "vysledky", "pouzitelnost.json");
 fs.writeFileSync(outFile, `${JSON.stringify(report, null, 1)}\n`);
 console.log(`Uloženo: ${outFile}`);
 for (const t of report.tasks) console.log(`${t.done ? "OK " : "NE "} ${t.steps} kroků (${t.clicks} kliků, ${t.fields} polí): ${t.name}${t.error ? ` — ${t.error}` : ""}`);
+if (report.tasks.some((t) => !t.done)) process.exitCode = 1;
 for (const c of report.cart) console.log(`${c.device}, ${c.books} kn., ${c.variant.toUpperCase()}: tlačítko y=${c.buttonTop}, vidět ${c.buttonVisible}, celkem vidět ${c.totalVisible}, řádků ${c.buttonLines}, výška stránky ${c.pageHeight}, slov ${c.words}`);
 console.log(JSON.stringify(report.checks));

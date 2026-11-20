@@ -177,6 +177,7 @@
     const variant = VARIANTS[document.documentElement.dataset.abKosik] || VARIANTS.a;
 
     const stepTitle = () => (state.step === RECEIPT ? "Zaplaceno" : variant.labels[state.step]);
+    const pageTitle = () => (state.step === CART ? "Košík" : `${stepTitle()} – Košík`);
 
     const head = () => {
       const { aside, below } = variant.progress(variant.labels);
@@ -267,7 +268,7 @@
     let timer = null;
 
     const render = () => {
-      A.setTitle(stepTitle());
+      A.setTitle(pageTitle());
       A.morph(main, view());
       clearTimeout(timer);
       if (state.step === PAYMENT && secondsLeft() > 0) timer = setTimeout(render, (state.deadline - Date.now()) % 1000 || 1000);

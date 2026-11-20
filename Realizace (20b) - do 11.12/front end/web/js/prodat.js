@@ -156,15 +156,20 @@
       </section>`;
     };
 
+    const stepTitles = () => ["Prodat knihu", state.pick ? "Údaje a cena" : "Nová kniha", "Hotovo"];
+
     const view = () => {
-      const titles = ["Prodat knihu", state.pick ? "Údaje a cena" : "Nová kniha", "Hotovo"];
+      const titles = stepTitles();
       const back = state.step < 2;
       const prev = state.step === 0 ? { href: "index.html" } : back ? { step: state.step - 1 } : null;
       const head = A.pageHead({ crumbs: A.stepCrumbs(titles, state.step, back), title: titles[state.step], aside: A.steps({ labels: STEPS, current: state.step, back, prev }) });
       return html`${head}${[find, detail, done][state.step]()}`;
     };
 
-    const render = () => A.morph(main, view());
+    const render = () => {
+      A.setTitle(state.step === 0 ? "Prodat knihu" : `${stepTitles()[state.step]} – Prodat knihu`);
+      A.morph(main, view());
+    };
 
     const go = (step, changes = {}) => {
       Object.assign(state, changes, { step });

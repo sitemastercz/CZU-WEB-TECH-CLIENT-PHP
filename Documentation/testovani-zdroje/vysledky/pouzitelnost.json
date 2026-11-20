@@ -1,5 +1,6 @@
 {
  "date": "2026-11-20",
+ "commit": "4fda7d3",
  "tasks": [
   {
    "name": "Najít skripta podle kódu předmětu a otevřít detail",
@@ -35,13 +36,14 @@
   {
    "name": "Nabídnout k prodeji knihu, která už v katalogu je",
    "done": true,
-   "steps": 4,
+   "steps": 5,
    "clicks": 3,
-   "fields": 1,
+   "fields": 2,
    "log": [
     "klik: Prodat knihu v menu",
     "vyplnění: název knihy do hledání",
     "klik: nalezená kniha",
+    "vyplnění: vlastní cena místo předvyplněné",
     "klik: Přidat do katalogu"
    ],
    "error": ""
@@ -95,6 +97,7 @@
    "variant": "a",
    "buttonTop": 639,
    "buttonVisible": true,
+   "buttonVisiblePart": 100,
    "totalVisible": true,
    "buttonHeight": 67,
    "buttonLines": 1,
@@ -107,6 +110,7 @@
    "variant": "b",
    "buttonTop": 846,
    "buttonVisible": false,
+   "buttonVisiblePart": 59,
    "totalVisible": true,
    "buttonHeight": 92,
    "buttonLines": 2,
@@ -119,6 +123,7 @@
    "variant": "a",
    "buttonTop": 731,
    "buttonVisible": true,
+   "buttonVisiblePart": 100,
    "totalVisible": true,
    "buttonHeight": 67,
    "buttonLines": 1,
@@ -131,6 +136,7 @@
    "variant": "b",
    "buttonTop": 1122,
    "buttonVisible": false,
+   "buttonVisiblePart": 0,
    "totalVisible": false,
    "buttonHeight": 92,
    "buttonLines": 2,
@@ -143,6 +149,7 @@
    "variant": "a",
    "buttonTop": 913,
    "buttonVisible": false,
+   "buttonVisiblePart": 0,
    "totalVisible": false,
    "buttonHeight": 67,
    "buttonLines": 1,
@@ -155,6 +162,7 @@
    "variant": "b",
    "buttonTop": 706,
    "buttonVisible": true,
+   "buttonVisiblePart": 100,
    "totalVisible": true,
    "buttonHeight": 92,
    "buttonLines": 2,
@@ -167,6 +175,7 @@
    "variant": "a",
    "buttonTop": 1309,
    "buttonVisible": false,
+   "buttonVisiblePart": 0,
    "totalVisible": false,
    "buttonHeight": 67,
    "buttonLines": 1,
@@ -179,6 +188,7 @@
    "variant": "b",
    "buttonTop": 1054,
    "buttonVisible": false,
+   "buttonVisiblePart": 0,
    "totalVisible": false,
    "buttonHeight": 92,
    "buttonLines": 2,

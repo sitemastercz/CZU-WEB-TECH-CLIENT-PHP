@@ -8,7 +8,7 @@ Přístupnost jsme ověřovali proti pravidlům **WCAG 2.1 na úrovni AA**. Audi
 | --- | --- | --- |
 | Automatická kontrola axe-core 4.10.3 | Pravidla WCAG 2.0 a 2.1 úrovně A a AA, která jdou ověřit strojově: kontrast textu, popisky polí, názvy tlačítek, role, struktura tabulek | 29 stavů nákupu, prodeje a účtu a k tomu 16 stránek na šířkách 1440, 390 a 320 px |
 | Průchod klávesnicí | Celý nákup od detailu knihy po potvrzení platby jen klávesami Tab, Enter a mezerník | Oba vzhledy košíku |
-| Kontrola fokusu | U každého prvku, na který se dá dojít klávesou Tab: je vidět rámeček a liší se dost od podkladu | 371 prvků na 16 stránkách |
+| Kontrola fokusu | U každého prvku, na který se dá dojít klávesou Tab: je vidět rámeček a liší se dost od podkladu | 371 zastávek klávesy Tab na 16 stránkách |
 | Kontrola struktury | Jeden nadpis `h1`, pořadí nadpisů, oblasti stránky, jazyk, odkaz „Přeskočit na obsah“, popisy obrázků | 16 stránek |
 | Zúžení na 320 px | Obsah se nesmí posouvat do stran | 16 stránek |
 | Omezený pohyb | Při nastavení „omezit pohyb“ v systému se animace vypnou | Úvod, katalog, košík |
@@ -21,7 +21,13 @@ Audit spouští skript `Documentation/testovani-zdroje/audit.mjs`. Surové výsl
 
 {{axe-souhrn}}
 
-První běh hlásil 178 chyb kontrastu. Šlo o chybu měření: kontrola proběhla během nájezdové animace, kdy jsou prvky ještě poloprůhledné. Po počkání na konec animace je výsledek nula a shoduje se s kontrolou na ustálených stránkách.
+První běh hlásil stovky chyb kontrastu. Šlo o chybu měření: kontrola proběhla během nájezdové animace, kdy jsou prvky ještě poloprůhledné. Po počkání na konec animace je výsledek nula.
+
+U části prvků (hlavička, zelený pruh na úvodu) nástroj kontrast sám nevyhodnotil a označil je k ruční kontrole. Skript je proto dopočítal z barvy písma a podkladu. Limit je 4,5 : 1 pro běžný text a 3 : 1 pro velké nadpisy.
+
+{{kontrast}}
+
+Prvky, které nedopočítal ani skript (rozdíl mezi prvními dvěma sloupci), leží na přechodu barev nebo poloprůhledném podkladu a zůstávají k ruční kontrole.
 
 ## Nalezené vady a opravy
 
@@ -32,8 +38,8 @@ První čtyři vady se týkají viditelnosti fokusu při ovládání klávesnic�
 | 1 | Vybraná fakulta ve filtru neměla viditelný fokus: bílý rámeček na bílém tlačítku | 2.4.7 Viditelný fokus | Katalog | Tmavý rámeček na vybraném tlačítku |
 | 2 | Aktivní záložka v menu účtu neměla viditelný fokus ze stejného důvodu | 2.4.7 Viditelný fokus | Účet | Tmavý rámeček na aktivní záložce |
 | 3 | Posuvník ceny měl rámeček uvnitř bílé dráhy, takže nebyl vidět | 2.4.7 Viditelný fokus | Katalog | Rámeček posunutý vně posuvníku |
-| 4 | U hledání se rámeček kreslil kolem celého pole. Nešlo poznat, jestli je fokus v poli, nebo na tlačítku „Hledat“ | 2.4.7 Viditelný fokus | Úvod, katalog, prodej | Tlačítko má vlastní zelený rámeček |
-| 5 | Kroky nákupu a záložky účtu měly stejný titulek stránky („Košík“, „Můj účet“), takže se podle něj nedalo poznat, kde uživatel je | 2.4.2 Titulek stránky | Košík, účet | Titulek se mění podle kroku a záložky |
+| 4 | Rámeček tlačítka „Hledat“ byl bílý na bílém poli. Vidět byl jen rámeček kolem celého hledání, takže nešlo poznat, jestli je fokus v poli, nebo na tlačítku | 2.4.7 Viditelný fokus | Úvod | Tlačítko má vlastní zelený rámeček |
+| 5 | Kroky nákupu a prodeje a záložky účtu měly stejný titulek stránky („Košík“, „Prodat knihu“, „Můj účet“), takže se podle něj nedalo poznat, kde uživatel je | 2.4.2 Titulek stránky | Košík, prodej, účet | Titulek se mění podle kroku a záložky |
 
 {{fokus}}
 
@@ -47,7 +53,7 @@ Nákup jde v obou vzhledech dokončit bez myši. Po změně kroku se fokus přes
 
 {{klavesnice}}
 
-Na žádné stránce se fokus nezasekl: průchod klávesou Tab vždy došel na konec stránky. S viditelnou lištou cookies nezůstal žádný prvek s fokusem schovaný pod ní.
+Na žádné stránce se fokus nezasekl: průchod klávesou Tab vždy došel na konec stránky. Kolik prvků s fokusem zůstalo pod lištou cookies v nízkém okně 1440 × 700, ukazuje tabulka u nalezených vad. Zčásti zakrytý je posuvník ceny v katalogu, celý nezůstal pod lištou žádný prvek.
 
 ## Stav podle kritérií WCAG 2.1 AA
 
@@ -57,12 +63,12 @@ Na žádné stránce se fokus nezasekl: průchod klávesou Tab vždy došel na k
 | 1.3.1 Informace a vztahy | Prošlo | axe (popisky polí, nadpisy, tabulka), kontrola struktury |
 | 1.3.5 Účel vstupu | Prošlo | Kontrola kódu: pole e-mailu a telefonu mají `autocomplete` |
 | 1.4.1 Použití barvy | Prošlo | Kontrola webu: chyby mají text „Chyba:“, vybraná položka se liší i tvarem |
-| 1.4.3 Kontrast textu | Prošlo | axe, 0 výskytů |
+| 1.4.3 Kontrast textu | Prošlo | axe, 0 výskytů; prvky, které axe nevyhodnotil, dopočítal skript |
 | 1.4.4 Změna velikosti textu, 1.4.10 Přeformátování | Prošlo | 16 stránek na 320 px bez posunu do stran |
 | 1.4.11 Kontrast netextových prvků | Neprošlo, opraveno | Kontrola fokusu, vady 1 až 3 |
 | 1.4.12 Rozestupy textu | Netestováno | |
 | 1.4.13 Obsah při najetí myší | Prošlo | Kontrola kódu: náhled obálky jde schovat klávesou Esc |
-| 2.1.1 Klávesnice | Prošlo | Nákup klávesnicí v obou vzhledech, 371 prvků dosažitelných klávesou Tab |
+| 2.1.1 Klávesnice | Prošlo | Nákup klávesnicí v obou vzhledech, 371 zastávek klávesy Tab |
 | 2.1.2 Bez pasti na klávesnici | Prošlo | Průchod klávesou Tab na 16 stránkách |
 | 2.2.1 Nastavitelný časový limit | Prošlo | Průchod webem: 2 minuty před koncem rezervace přijde varování s tlačítkem „Prodloužit o 15 minut“, prodloužit jde opakovaně a po vypršení jde objednávku obnovit |
 | 2.3.3 Animace z interakce (úroveň AAA, navíc) | Prošlo | Při omezeném pohybu jsou animace vypnuté |
@@ -78,7 +84,7 @@ Na žádné stránce se fokus nezasekl: průchod klávesou Tab vždy došel na k
 | 4.1.2 Název, role, hodnota | Prošlo | axe; přepínače mají `aria-pressed` s hodnotou true nebo false |
 | 4.1.3 Stavové zprávy | Prošlo jen kontrolou kódu | Oblasti `role="status"` a `role="alert"`; čtečkou neověřeno |
 
-Kritéria, která se webu netýkají (zvuk, video, gesta, pohybové ovládání), v tabulce nejsou.
+V tabulce jsou jen kritéria, která jsme posuzovali. Neposuzovali jsme 1.3.2, 1.3.3, 1.3.4, 1.4.5, 2.2.2, 2.4.4, 2.4.5, 2.5.2, 2.5.3, 3.1.2, 3.2.1, 3.2.2, 3.2.4, 3.3.4 a 4.1.1. Kritéria pro zvuk, video, gesta a pohybové ovládání se webu netýkají.
 
 ## Nad rámec WCAG 2.1
 
@@ -91,7 +97,7 @@ Novější verze WCAG 2.2 přidává požadavek na velikost cíle aspoň 24 × 2
 - **Čtečka obrazovky.** Ověřili jsme jen strom přístupnosti v prohlížeči. Tabulka košíku B zůstává na mobilu tabulkou s hlavičkami sloupců, i když ji styly skládají do karet.
 - **Skuteční uživatelé s postižením.**
 - **Rozestupy textu a vlastní styly uživatele.**
-- **Firefox a Safari.** Automatická kontrola běžela v prohlížeči Chromium.
+- **Firefox a Safari.** Automatická kontrola běžela v prohlížeči Chromium. Safari navíc ve výchozím nastavení klávesou Tab přeskakuje odkazy a tlačítka, dokud si to uživatel nezapne v nastavení.
 
 Pro rychlý test s VoiceOverem na Macu (asi 5 minut): zapnout klávesami Cmd + F5, otevřít `kniha.html?id=biochemie`, klávesami Ctrl + Option + šipka vpravo dojít na „Do košíku“ a potvrdit, přejít do košíku, pokračovat do pokladny, odeslat prázdný formulář a poslechnout si, jestli čtečka přečte souhrn chyb a text chyby u e-mailu.
 

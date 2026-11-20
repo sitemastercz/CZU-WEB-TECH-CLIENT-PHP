@@ -7,7 +7,7 @@ Scénář slouží pro test s lidmi i pro průchod AI agentem. Obě skupiny dost
 | Položka | Nastavení |
 | --- | --- |
 | Účastníci | 3 až 5 studentů ČZU, ideálně někdo z nižšího i vyššího ročníku |
-| Zařízení | Vlastní notebook nebo mobil účastníka |
+| Zařízení | Notebook týmu. Mobilní šířku zapneme v nástrojích prohlížeče, protože web běží ze souboru a na telefon účastníka ho nedostaneme |
 | Web | Soubor `front end/web/index.html`, před každým účastníkem smazat data webu v prohlížeči |
 | Délka | Asi 15 minut na účastníka |
 | Role | Jeden z týmu zadává úlohy, druhý zapisuje. Účastníkovi neradíme, ptáme se „co teď čekáš, že se stane?“ |
@@ -19,14 +19,14 @@ Scénář slouží pro test s lidmi i pro průchod AI agentem. Obě skupiny dost
 | --- | --- | --- | --- |
 | 1 | Potřebuješ skripta k předmětu s kódem ESE14E. Zjisti, jaká web nabízí a kolik stojí. | Účastník vidí seznam nebo detail knihy k předmětu | Hledá z úvodu, nebo jde do katalogu? Rozumí štítkům fakult? |
 | 2 | Vyber si knihu Biochemie a kup ji. Zadej svůj e-mail a telefon. | Zobrazí se stránka „Zaplaceno“ | Najde tlačítko do košíku a další krok? Kde váhá ve formuláři? Všimne si odpočtu? |
-| 3 | Představ si, že chceš prodat skripta Agrochemie, která máš doma. Nabídni je za 200 Kč. | Zobrazí se „Kniha je v katalogu“ | Pochopí, že má knihu nejdřív vyhledat? Rozumí provizi a částce „Dostaneš“? |
+| 3 | Představ si, že chceš prodat skripta Agrochemie, která máš doma. Nabídni je za 200 Kč. | Zobrazí se „Kniha je v katalogu“ | Pochopí, že má knihu nejdřív vyhledat? Všimne si předvyplněné ceny a přepíše ji? Rozumí provizi a částce „Dostaneš“? |
 | 4 | Máš knihu, která na webu není. Přidej ji. Název a předmět si vymysli. | Zobrazí se „Kniha je v katalogu“ | Najde tlačítko pro novou knihu? Jak reaguje na chybová hlášení? |
 | 5 | Někdo si tvoji knihu koupil. Zjisti, co máš udělat, a potvrď, že jsi to udělal. | Účet ukazuje „Čeká na vyzvednutí“ | Najde účet a záložku Prodeje? Rozumí třem krokům vložení do EVROBOXu? |
 | 6 | Chceš jen skripta své fakulty (PEF) a ta nejlevnější nahoře. | Katalog ukazuje knihy PEF od nejlevnější | Najde filtr a řazení? Na mobilu: všimne si, že filtr je nad seznamem? |
 
 ## Srovnání košíku A a B
 
-Úloha 2 se dělá ve dvou vzhledech košíku. Polovina účastníků začne adresou `kosik.html?varianta=a`, druhá polovina `kosik.html?varianta=b`. Po dokončení jim ukážeme i druhý vzhled a zeptáme se:
+Úloha 2 se dělá ve dvou vzhledech košíku. Polovina účastníků začne adresou `kosik.html?varianta=a`, druhá polovina `kosik.html?varianta=b`. Po dokončení jim znovu přidáme knihu do košíku, ukážeme druhý vzhled a zeptáme se:
 
 1. Ve kterém košíku jsi rychleji našel, jak pokračovat?
 2. Ve kterém je přehlednější, co kupuješ a kolik zaplatíš?
@@ -55,7 +55,7 @@ Text níže je připravený k vložení do AI nástroje (například Grok). Web 
 
 Jsi tester použitelnosti. Posuzuješ studentský bazar použitých skript a učebnic ČZU (pracovní název inzertio). Studenti na něm prodávají a kupují skripta, platí předem a knihu si předávají přes výdejní box EVROBOX na koleji.
 
-Přiložené snímky obrazovek jsou očíslované a pojmenované podle stránky a stavu. Snímky s koncovkou „mobil“ jsou z telefonu šířky 390 px, ostatní z počítače šířky 1440 px. Snímky `kosik-a` a `kosik-b` ukazují tutéž stránku ve dvou vzhledech.
+Přiložené snímky obrazovek jsou pojmenované podle stránky a stavu. Snímky s koncovkou „mobil“ jsou z telefonu šířky 390 px, ostatní z počítače šířky 1440 px. Snímky `kosik-a` a `kosik-b` ukazují tutéž stránku ve dvou vzhledech.
 
 Projdi v roli studenta prvního ročníku těchto šest úloh a u každé popiš, podle čeho by ses na snímcích rozhodoval:
 

@@ -45,6 +45,10 @@ const contrastOf = (targets) => {
   };
   const background = (node) => {
     for (let n = node; n; n = n.parentElement) {
+      const fill = getComputedStyle(n, "::before");
+      const shown = fill.content !== "none" && fill.position === "absolute" && (fill.clipPath === "none" || /^inset\(0(px)?\)$/.test(fill.clipPath));
+      const painted = shown ? parse(fill.backgroundColor) : [];
+      if (painted.length === 3) return painted;
       const style = getComputedStyle(n);
       if (style.backgroundImage !== "none") return null;
       const c = parse(style.backgroundColor);

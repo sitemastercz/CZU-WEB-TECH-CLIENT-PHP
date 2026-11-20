@@ -137,7 +137,11 @@ for (const [device, width, height] of [
             buttonVisiblePart: Math.round((Math.max(0, Math.min(button.bottom, window.innerHeight) - button.top) / button.height) * 100),
             totalVisible: total.bottom <= window.innerHeight,
             buttonHeight: Math.round(button.height),
-            buttonLines: new Set([...buttonEl.querySelector("span").getClientRects()].map((r) => Math.round(r.top))).size,
+            buttonLines: (() => {
+              const range = document.createRange();
+              range.selectNodeContents(buttonEl.querySelector("span"));
+              return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+            })(),
             pageHeight: document.documentElement.scrollHeight,
             words: main.innerText.trim().split(/\s+/).length,
           };

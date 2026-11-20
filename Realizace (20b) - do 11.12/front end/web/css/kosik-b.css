@@ -1,5 +1,5 @@
 .ab-stepper {
-  padding: 24px var(--gutter) 0;
+  padding: 32px var(--gutter) 0;
 }
 
 .ab-stepper ol {
@@ -65,7 +65,7 @@ button.ab-step-done:hover {
 .ab-cart {
   display: flex;
   flex-direction: column;
-  padding: 40px var(--gutter) 96px;
+  padding: 32px var(--gutter) 96px;
   animation: m-rise var(--dur) var(--ease-out) backwards;
 }
 
@@ -155,7 +155,7 @@ button.ab-step-done:hover {
 }
 
 .ab-summary {
-  flex: 0 1 440px;
+  flex: 0 1 calc((100% - 24px) / 3);
   min-width: min(100%, 320px);
   margin-left: auto;
   display: flex;
@@ -222,7 +222,7 @@ button.ab-step-done:hover {
 
 @media (max-width: 720px) {
   .ab-stepper {
-    padding-top: 16px;
+    padding-top: 24px;
   }
 
   .ab-stepper ol {
@@ -287,7 +287,7 @@ button.ab-step-done:hover {
     grid-column: 2 / 4;
   }
 
-  .ab-cell-info {
+  .ab-table .ab-cell-info {
     font-size: 14px;
   }
 

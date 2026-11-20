@@ -18,12 +18,18 @@
   const facultyUrl = (code) => `katalog.html?fakulta=${encodeURIComponent(code)}`;
   const findBook = (id) => (catalog ? catalog.books.find((b) => b.id === id) : undefined);
 
-  const CONDITIONS = ["Jako nová", "Dobrý stav", "Použitá"];
+  const CONDITIONS = ["Jako nová", "Zachovalá", "Používaná", "Poškozená"];
   const SELLERS = ["Tereza N.", "Jakub K.", "Anna S.", "Martin D.", "Eliška V."];
   const offer = (book) => {
     const i = Math.max(0, catalog.books.indexOf(book));
     return { condition: CONDITIONS[i % CONDITIONS.length], seller: SELLERS[i % SELLERS.length] };
   };
+
+  const PERKS = [
+    { title: "Bezpečná platba", text: "Prodávající dostane peníze až po vyzvednutí." },
+    { title: "EVROBOX", text: "Vyzvedneš kódem z SMS do 3 dnů." },
+    { title: "Bez registrace", text: "Stačí e-mail a telefon." },
+  ];
 
   const FEE_RATE = 0.05;
   const fee = (price) => Math.round(price * FEE_RATE);
@@ -117,7 +123,7 @@
 
   const payoutRows = ({ variant, inputId, price, totalLabel, withMeetings, placeholder }) => {
     const p = Number(price);
-    const input = `<input id="${inputId}" inputmode="numeric" value="${esc(price)}"${placeholder ? ` placeholder="${esc(placeholder)}"` : ""} class="${PRICE_CLS[variant].input}"> Kč`;
+    const input = `<input id="${inputId}" inputmode="numeric" autocomplete="off" value="${esc(price)}"${placeholder ? ` placeholder="${esc(placeholder)}"` : ""} class="${PRICE_CLS[variant].input}"> Kč`;
     return (
       priceRow(variant, "Kupující zaplatí", input, { htmlFor: inputId }) +
       priceRow(variant, "Provize webu (5 %)", `−${fee(p)} Kč`, { valAttr: " data-fee" }) +
@@ -182,8 +188,16 @@
       notify();
     };
 
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      const before = JSON.stringify(read());
+      cache = null;
+      loadError = "";
+      if (JSON.stringify(read()) !== before) notify();
+    });
+
     window.addEventListener("storage", (e) => {
-      if (e.key !== CART_KEY) return;
+      if (e.key !== null && e.key !== CART_KEY) return;
       cache = null;
       loadError = "";
       notify();
@@ -195,6 +209,10 @@
         if (!read().includes(id)) write([...read(), id]);
       },
       remove: (id) => write(read().filter((x) => x !== id)),
+      keep: (isKnown) => {
+        const known = read().filter(isKnown);
+        if (known.length !== read().length) write(known);
+      },
       clear: () => write([]),
       error: () => saveError || loadError,
       subscribe: (l) => listeners.add(l),
@@ -209,16 +227,17 @@
   const initCartBadge = () => {
     const link = document.querySelector("[data-cart-link]");
     if (!link) return;
-    let last = cart.ids().length;
+    const countItems = () => cart.ids().filter((id) => !catalog || findBook(id)).length;
+    let last = countItems();
     const paint = (pulse) => {
-      const count = cart.ids().length;
+      const count = countItems();
       const old = link.querySelector(".badge");
       if (old) old.remove();
       if (count > 0) link.insertAdjacentHTML("beforeend", `<span class="${pulse ? "badge m-pulse" : "badge"}">${count}<span class="sr-only"> v košíku</span></span>`);
     };
     paint(false);
     cart.subscribe(() => {
-      const count = cart.ids().length;
+      const count = countItems();
       paint(count > last);
       last = count;
     });
@@ -327,21 +346,15 @@
     else delete main().dataset.still;
   };
 
-  const replaceUrl = (url) => {
+  const setUrl = (method, url) => {
     try {
-      history.replaceState(null, "", url);
+      history[method](null, "", url);
     } catch (e) {
       console.error("Adresu se nepodařilo upravit.", e);
     }
   };
-
-  const pushUrl = (url) => {
-    try {
-      history.pushState(null, "", url);
-    } catch (e) {
-      console.error("Adresu se nepodařilo upravit.", e);
-    }
-  };
+  const replaceUrl = (url) => setUrl("replaceState", url);
+  const pushUrl = (url) => setUrl("pushState", url);
 
   const CONSENT_KEY = "inzertio-consent";
 
@@ -423,25 +436,29 @@
 
   try {
     initCartBadge();
+  } catch (e) {
+    console.error("Odznak košíku se nepodařilo vykreslit.", e);
+  }
+
+  try {
     initCookieBanner();
   } catch (e) {
-    console.error("Hlavičku nebo lištu cookies se nepodařilo připravit.", e);
+    console.error("Lištu cookies se nepodařilo připravit.", e);
   }
 
   window.App = {
     catalog,
-    main,
+    PERKS,
     esc,
     countBooks,
     bookUrl,
     facultyUrl,
     findBook,
     offer,
-    fee,
     payout,
+    coverImg,
     cover,
     bookMeta,
-    bookCard,
     bookGrid,
     bookRow,
     emptyShelf,
@@ -458,9 +475,7 @@
     cartError,
     fieldErrors,
     setTitle,
-    noIndex,
     renderNotFound,
-    renderError,
     boot,
     still,
     replaceUrl,

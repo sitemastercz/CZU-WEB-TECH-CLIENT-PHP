@@ -26,7 +26,7 @@ const cellBorder = { style: BorderStyle.SINGLE, size: 4, color: "BBBBBB" };
 const HEADINGS = [HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3];
 
 const readMarkdown = (chapter) => fs.readFileSync(path.join(TEXTS, `${chapter.text}.md`), "utf8");
-const decode = (s) => s.replace(/&#(\d+);/g, (_, d) => String.fromCharCode(d)).replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'");
+const decode = (s) => s.replace(/&#(\d+);/g, (_, d) => String.fromCharCode(d)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const run_ = (text, style = {}) => new TextRun({ font: FONT, ...style, text });
 
 function inlineRuns(tokens, style = {}) {
@@ -97,7 +97,8 @@ function markdownBlocks(chapter, shots, state, offset) {
           children: item.tokens.flatMap((it) => inlineRuns(it.tokens ?? [it])),
         }));
       }
-      default: return [];
+      case "space": return [];
+      default: throw new Error(`${chapter.text}.md: nepodporovaný blok ${t.type}`);
     }
   });
 }

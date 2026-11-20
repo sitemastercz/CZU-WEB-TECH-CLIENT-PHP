@@ -8,11 +8,7 @@
   const PAY_SECONDS = 3600;
   const WARN_SECONDS = 120;
   const EXTEND_SECONDS = 900;
-  const PERKS = [
-    { title: "Bezpečná platba", text: "Prodávající dostane peníze až po vyzvednutí." },
-    { title: "EVROBOX", text: "Vyzvedneš kódem z SMS do 3 dnů." },
-    { title: "Bez registrace", text: "Stačí e-mail a telefon." },
-  ];
+  const FLOW_NOTE = '<p class="flow-note">Knihy se vkládají do EVROBOXu postupně. Kód k vyzvednutí ti přijde v SMS pro každou knihu zvlášť.</p>';
   const MODES = [
     ["guest", "Bez registrace", "Jen e-mail a telefon"],
     ["login", "Přihlásit se", "Školním e-mailem ČZU"],
@@ -28,10 +24,7 @@
 
   A.boot((main) => {
     const { books } = A.catalog;
-    A.cart
-      .ids()
-      .filter((id) => !A.findBook(id))
-      .forEach((id) => A.cart.remove(id));
+    A.cart.keep((id) => Boolean(A.findBook(id)));
 
     const state = { step: 0, confirmed: false, mode: "guest", email: "", phone: "", agree: false, left: PAY_SECONDS, paid: null, removed: "" };
     let timer = null;
@@ -40,9 +33,12 @@
     const items = () => books.filter((b) => A.cart.ids().includes(b.id));
     const totalOf = (list) => list.reduce((sum, b) => sum + b.price, 0);
 
-    const requestedStep = () => {
+    const syncStep = () => {
       const requested = Math.max(0, STEP_PARAMS.indexOf(new URLSearchParams(location.search).get("krok") || ""));
-      return requested === 2 && !state.confirmed ? 1 : requested;
+      const payable = state.confirmed && Object.keys(checkoutErrors(state)).length === 0;
+      const empty = state.paid === null && items().length === 0;
+      state.step = state.paid !== null ? 2 : empty ? 0 : requested === 2 && !payable ? 1 : requested;
+      if (state.step !== requested) A.replaceUrl(stepUrl(state.step));
     };
 
     const stepUrl = (i) => {
@@ -101,7 +97,7 @@
             : emptyCart()
         }
         <span class="sr-only" role="status">${A.esc(state.removed)}</span>
-        <p class="flow-note">Knihy se vkládají do EVROBOXu postupně. Kód k vyzvednutí ti přijde v SMS pro každou knihu zvlášť.</p>
+        ${FLOW_NOTE}
       </div>`;
 
     const cartB = (list, total) => `
@@ -138,8 +134,8 @@
             ${A.nextButton({ id: "cart-next", disabled: list.length === 0, label: "Pokračovat k objednávce" })}
           </aside>
         </div>
-        <ul class="ab-perks">${PERKS.map((p) => `<li class="ab-perk"><b>${p.title}</b>${p.text}</li>`).join("")}</ul>
-        <p class="flow-note">Knihy se vkládají do EVROBOXu postupně. Kód k vyzvednutí ti přijde v SMS pro každou knihu zvlášť.</p>
+        <ul class="ab-perks">${A.PERKS.map((p) => `<li class="ab-perk"><b>${p.title}</b>${p.text}</li>`).join("")}</ul>
+        ${FLOW_NOTE}
       </section>`;
 
     const checkout = () => `
@@ -235,7 +231,7 @@
     const render = (focusTitle, stillMode) => {
       stopTimer();
       A.still(stillMode);
-      const list = items();
+      const list = state.paid === null ? items() : [];
       const total = totalOf(list);
       const back = state.paid === null;
       const wide = VARIANT === "b" && state.step === 0;
@@ -255,6 +251,7 @@
 
     const go = (i) => {
       A.pushUrl(stepUrl(i));
+      state.removed = "";
       state.step = i;
       render(true, "head");
     };
@@ -271,6 +268,7 @@
     const removeAt = (id) => {
       const list = items();
       const i = list.findIndex((b) => b.id === id);
+      if (i === -1) return;
       const rest = list.filter((b) => b.id !== id);
       const target = rest[Math.min(i, rest.length - 1)];
       state.removed = `Odebráno z košíku: ${list[i].title}.`;
@@ -293,7 +291,8 @@
       }
       if (e.target.closest("#pay-extend")) {
         state.left = state.left === 0 ? PAY_SECONDS : state.left + EXTEND_SECONDS;
-        return paintTimer();
+        paintTimer();
+        return document.getElementById("pay-button").focus();
       }
       if (e.target.closest("#pay-button")) {
         state.paid = totalOf(items());
@@ -323,15 +322,26 @@
       if (e.target.dataset && e.target.dataset.field) errors.show(e.target.dataset.field);
     });
 
+    window.addEventListener("pageshow", () => {
+      main.querySelectorAll("[data-field]").forEach((input) => {
+        state[input.dataset.field] = input.value;
+      });
+      const agree = document.getElementById("co-agree");
+      if (agree) state.agree = agree.checked;
+    });
+
     window.addEventListener("popstate", () => {
-      state.step = requestedStep();
+      state.removed = "";
+      syncStep();
       render(true, "head");
     });
 
-    A.cart.subscribe(() => render(false, "all"));
+    A.cart.subscribe(() => {
+      syncStep();
+      render(false, "all");
+    });
 
-    state.step = requestedStep();
-    if (state.step !== Math.max(0, STEP_PARAMS.indexOf(new URLSearchParams(location.search).get("krok") || ""))) A.replaceUrl(stepUrl(state.step));
+    syncStep();
     render(false);
   });
 })();

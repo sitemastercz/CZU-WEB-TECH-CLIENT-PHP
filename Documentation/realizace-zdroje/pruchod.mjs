@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
-export const WEB = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
+const WEB = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
 const ENGINES = { chromium, firefox, webkit };
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
@@ -14,6 +14,14 @@ const url = (file, query = "") => pathToFileURL(path.join(WEB, file)).href + que
 
 export async function run({ engine = "chromium", outDir }) {
   const browser = await ENGINES[engine].launch();
+  try {
+    return await walk({ browser, engine, outDir });
+  } finally {
+    await browser.close();
+  }
+}
+
+async function walk({ browser, engine, outDir }) {
   const problems = [];
   const shots = new Map();
   const fail = (message) => problems.push(`[${engine}] ${message}`);
@@ -85,6 +93,7 @@ export async function run({ engine = "chromium", outDir }) {
     await shot(page, "katalog");
     await page.click("[data-more]");
     expect((await count(page, ".books-cat .book")) === 48, "katalog: Zobrazit další nepřidalo knihy");
+    expect(await page.evaluate(() => document.activeElement === document.querySelector(".books-cat > li:nth-child(25) a")), "katalog: fokus po Zobrazit další není na první nové knize");
     await page.click('[data-fac="PEF"]');
     expect((await text(page, "h1")) === "SKRIPTA PEF ČZU" || (await text(page, "h1")) === "Skripta PEF ČZU", "katalog: nadpis fakulty nesedí");
     expect((await count(page, ".books-cat .book")) === 3, "katalog: PEF nemá 3 knihy");
@@ -137,6 +146,10 @@ export async function run({ engine = "chromium", outDir }) {
     expect(page.url().includes("krok=pokladna"), "košík A: krok pokladna není v adrese");
     expect((await focusedId(page)) === "page-title", "pokladna: fokus není na nadpisu");
     await shot(page, "pokladna");
+    await page.fill("#co-email", "abc");
+    await page.press("#co-email", "Tab");
+    expect((await count(page, "#co-email-err")) === 1 && (await count(page, ".field-error")) === 1, "pokladna: chyba se neukázala po opuštění pole");
+    await page.fill("#co-email", "");
     await page.click("#cart-next");
     expect((await count(page, ".field-error")) === 3, "pokladna: nezobrazily se 3 chyby");
     expect((await focusedId(page)) === "co-email", "pokladna: fokus není na prvním chybném poli");
@@ -157,11 +170,19 @@ export async function run({ engine = "chromium", outDir }) {
     expect(page.url().includes("krok=platba"), "platba: krok není v adrese");
     expect((await text(page, "#pay-clock")) === "60:00", "platba: časovač nezačíná na 60:00");
     await shot(page, "platba");
+    await page.goBack();
+    await page.fill("#co-email", "zle");
+    await page.goForward();
+    expect((await text(page, "h1")).toLowerCase() === "pokladna" && page.url().includes("krok=pokladna"), "platba: tlačítko Vpřed obešlo kontrolu formuláře");
+    await page.fill("#co-email", "tereza@studenti.czu.cz");
+    await page.click("#cart-next");
+    expect((await text(page, "#pay-clock")) === "60:00", "platba: po návratu se časovač nespustil znovu od 60:00");
     await page.clock.runFor(3500 * 1000);
     expect((await text(page, ".pay-warn span")) === "Rezervace vyprší za méně než 2 minuty.", "platba: chybí varování před vypršením");
     await shot(page, "platba-varovani");
     await page.click("#pay-extend");
     expect((await count(page, ".pay-warn")) === 0, "platba: prodloužení neschovalo varování");
+    expect((await text(page, "#pay-clock")) === "16:40", "platba: prodloužení nepřidalo 15 minut");
     await page.clock.runFor(1000 * 1000);
     expect((await text(page, ".pay-warn span")) === "Rezervace vypršela, knihy se vrátily do katalogu.", "platba: chybí hláška o vypršení");
     expect(await page.isDisabled("#pay-button"), "platba: tlačítko Zaplatit není po vypršení vypnuté");
@@ -173,8 +194,17 @@ export async function run({ engine = "chromium", outDir }) {
     expect((await text(page, ".pay-done p")).includes("Platba 165 Kč proběhla. Potvrzení jsme poslali na tereza@studenti.czu.cz."), "platba: potvrzení nesedí");
     expect((await count(page, "[data-cart-link] .badge")) === 0, "platba: košík se po zaplacení nevyprázdnil");
     await shot(page, "zaplaceno");
+    await page.goBack();
+    expect((await text(page, "h1")).toLowerCase() === "zaplaceno", "platba: tlačítko Zpět po zaplacení opustilo potvrzení");
+    await page.goto(url("kosik.html", "?varianta=a&krok=pokladna"));
+    expect((await text(page, "h1")).toLowerCase() === "košík" && !page.url().includes("krok="), "pokladna: prázdný košík nevrátil na první krok");
+    await page.context().close();
+  }
+
+  {
+    const page = await open({ cart: CART });
     await page.goto(url("kosik.html", "?varianta=a&krok=platba"));
-    expect((await text(page, "h1")).toLowerCase() === "pokladna", "platba: přímý vstup bez pokladny nevrátil na pokladnu");
+    expect((await text(page, "h1")).toLowerCase() === "pokladna" && page.url().includes("krok=pokladna"), "platba: přímý vstup bez pokladny nevrátil na pokladnu");
     await page.context().close();
   }
 
@@ -212,6 +242,10 @@ export async function run({ engine = "chromium", outDir }) {
       seen.add(await page.evaluate(() => document.documentElement.dataset.abKosik));
     }
     expect(seen.size === 2, "A/B: náhodné přidělení nevrací obě varianty");
+    await page.evaluate(() => localStorage.setItem("inzertio-ab-kosik", "c"));
+    await page.goto(url("kosik.html", "?varianta=x"));
+    expect(["a", "b"].includes(await page.evaluate(() => document.documentElement.dataset.abKosik)), "A/B: neplatná hodnota nevedla k novému přidělení");
+    expect(["a", "b"].includes(await page.evaluate(() => localStorage.getItem("inzertio-ab-kosik"))), "A/B: neplatná uložená hodnota se nepřepsala");
     expect((await text(page, ".empty-title")).toLowerCase() === "košík je prázdný", "košík: chybí prázdný stav");
     expect(await page.isDisabled("#cart-next"), "košík: tlačítko pokračování není u prázdného košíku vypnuté");
     await page.goto(url("kosik.html", "?varianta=a"));
@@ -224,6 +258,22 @@ export async function run({ engine = "chromium", outDir }) {
     await page.goto(url("kosik.html", "?varianta=a"));
     expect((await text(page, ".flow-main [role=alert]")) === "Chyba: Uložený košík se nepodařilo načíst. Přidej knihy znovu.", "košík: chybí hláška o poškozeném úložišti");
     await shot(page, "kosik-chyba-uloziste");
+    await page.context().close();
+  }
+
+  {
+    const page = await open({ cart: ["neznama-kniha", "biochemie"] });
+    await page.goto(url("kosik.html", "?varianta=a"));
+    expect((await count(page, ".cart-list > li")) === 1, "košík: neznámá kniha se neodebrala");
+    expect((await text(page, "[data-cart-link] .badge")).startsWith("1"), "košík: odznak počítá neznámou knihu");
+    expect((await page.evaluate(() => localStorage.getItem("inzertio-cart"))) === '["biochemie"]', "košík: neznámá kniha zůstala v úložišti");
+    await page.context().close();
+  }
+
+  for (const width of [768, 1024]) {
+    const page = await open({ cart: CART, viewport: { width, height: 900 } });
+    await page.goto(url("kosik.html", "?varianta=b"));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `košík B ${width} px: stránka přetéká do šířky`);
     await page.context().close();
   }
 
@@ -336,7 +386,6 @@ export async function run({ engine = "chromium", outDir }) {
     await page.context().close();
   }
 
-  await browser.close();
   return { problems, shots };
 }
 
@@ -356,6 +405,10 @@ export function checkLinks() {
     for (const forbidden of ["supabase", "_next", "vercel.app", "localhost"]) {
       if (new RegExp(`(href|src|action)="[^"]*${forbidden}`).test(html)) problems.push(`${file}: odkaz obsahuje ${forbidden}`);
     }
+  }
+  const data = fs.readFileSync(path.join(WEB, "js", "data.js"), "utf8");
+  for (const [, cover] of data.matchAll(/"cover": "([^"]+)"/g)) {
+    if (!fs.existsSync(path.join(WEB, cover))) problems.push(`data.js: chybí obálka ${cover}`);
   }
   return problems;
 }

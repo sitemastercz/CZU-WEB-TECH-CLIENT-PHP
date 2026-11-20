@@ -106,7 +106,7 @@
                 ${A.bookRow(b, {
                   aside: `<div class="row-links">
                     <a href="prodat.html" class="link-btn">Upravit${sr}</a>
-                    <button type="button" class="link-btn" data-act="toggle" data-id="${A.esc(b.id)}">${h ? "Zobrazit" : "Skrýt"}${sr}</button>
+                    <button type="button" class="link-btn" id="toggle-${A.esc(b.id)}" data-act="toggle" data-id="${A.esc(b.id)}">${h ? "Zobrazit" : "Skrýt"}${sr}</button>
                     <button type="button" class="link-btn accent" data-act="delete" data-id="${A.esc(b.id)}" aria-label="Smazat ${A.esc(b.title)}">Smazat</button>
                   </div>`,
                 })}
@@ -179,7 +179,7 @@
       },
       extend: () => {
         state.extended = true;
-        render();
+        render("sale-insert");
       },
       pickup: () => {
         state.picked = true;
@@ -188,7 +188,7 @@
       },
       toggle: (id) => {
         state.hidden = state.hidden.includes(id) ? state.hidden.filter((x) => x !== id) : [...state.hidden, id];
-        render();
+        render(`toggle-${id}`);
       },
       delete: (id) => {
         state.deleted = [...state.deleted, id];
@@ -206,8 +206,9 @@
       const tab = e.target.closest("[data-tab]");
       if (tab && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
         e.preventDefault();
+        if (state.tab !== tab.dataset.tab) A.pushUrl(`ucet.html?tab=${tab.dataset.tab}`);
         state.tab = tab.dataset.tab;
-        A.pushUrl(`ucet.html?tab=${state.tab}`);
+        state.saved = false;
         render(null, "head");
         const active = main.querySelector(`[data-tab="${state.tab}"]`);
         if (active) active.focus();
@@ -231,6 +232,7 @@
     });
 
     window.addEventListener("popstate", () => {
+      state.saved = false;
       state.tab = readTab();
       render(null, "head");
     });

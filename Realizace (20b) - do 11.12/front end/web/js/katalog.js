@@ -45,10 +45,10 @@
     const head = () => {
       const faculty = faculties.find((f) => f.code === state.fac);
       if (!faculty) {
-        document.title = "Použitá skripta a učebnice ČZU – katalog – inzertio";
+        A.setTitle("Použitá skripta a učebnice ČZU – katalog");
         return A.pageHead({ crumbs: [{ label: "Úvod", href: "index.html" }, { label: "Katalog" }], title: "Skripta a učebnice ČZU" });
       }
-      document.title = `Skripta a učebnice ${faculty.abbr} ČZU – bazar – inzertio`;
+      A.setTitle(`Skripta a učebnice ${faculty.abbr} ČZU – bazar`);
       return A.pageHead({
         crumbs: [{ label: "Úvod", href: "index.html" }, { label: "Katalog", href: "katalog.html" }, { label: faculty.abbr }],
         title: `Skripta ${faculty.abbr} ČZU`,
@@ -71,7 +71,7 @@
           </fieldset>
           <div class="filters-price">
             <label for="cat-max" class="filters-price-head"><span class="h-display filters-title">Cena do</span><span class="filters-price-val" id="cat-max-val"></span></label>
-            <input id="cat-max" type="range" min="50" max="${NO_PRICE_LIMIT}" step="10" value="${state.max}" class="range">
+            <input id="cat-max" type="range" autocomplete="off" min="50" max="${NO_PRICE_LIMIT}" step="10" value="${state.max}" class="range">
             <div class="filters-range-ends"><span>50 Kč</span><span>bez limitu</span></div>
           </div>
         </aside>
@@ -79,7 +79,7 @@
           <form class="cat-search" role="search" id="cat-form">
             <label for="cat-q" class="sr-only">Název, autor nebo kód předmětu</label>
             <div class="search search-light search-sm">
-              <span class="search-field"><span class="search-ring" aria-hidden="true"></span><input id="cat-q" type="search" value="${A.esc(state.q)}" placeholder="Název, autor, předmět" class="search-input"></span>
+              <span class="search-field"><span class="search-ring" aria-hidden="true"></span><input id="cat-q" type="search" autocomplete="off" value="${A.esc(state.q)}" placeholder="Název, autor, předmět" class="search-input"></span>
               <button type="submit" class="btn btn-dark search-btn">Hledat</button>
             </div>
           </form>
@@ -126,6 +126,7 @@
 
     const change = (next) => {
       Object.assign(state, next, { size: PAGE_SIZE });
+      A.still("all");
       update();
     };
 
@@ -141,8 +142,13 @@
       const sortBtn = e.target.closest("[data-sort]");
       if (sortBtn) return change({ sort: sortBtn.dataset.sort });
       if (e.target.closest("[data-more]")) {
+        const shown = state.size;
         state.size += PAGE_SIZE;
-        return update();
+        A.still("all");
+        update();
+        const firstNew = main.querySelector(`.books-cat > li:nth-child(${shown + 1}) a`);
+        if (firstNew) firstNew.focus();
+        return;
       }
       if (e.target.closest("[data-reset]")) {
         input.value = "";

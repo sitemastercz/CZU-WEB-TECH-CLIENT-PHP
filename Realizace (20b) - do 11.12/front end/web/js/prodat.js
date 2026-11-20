@@ -76,11 +76,11 @@
           <form class="sell-search" role="search" id="sell-form">
             <label for="sell-q" class="field-label search-label">NÁZEV KNIHY, ISBN NEBO KÓD PŘEDMĚTU</label>
             <div class="search search-light search-big">
-              <span class="search-field"><span class="search-ring" aria-hidden="true"></span><input id="sell-q" type="search" value="${A.esc(state.q)}" placeholder="Název, ISBN, předmět" class="search-input"></span>
+              <span class="search-field"><span class="search-ring" aria-hidden="true"></span><input id="sell-q" type="search" autocomplete="off" value="${A.esc(state.q)}" placeholder="Název, ISBN, předmět" class="search-input"></span>
               <button type="submit" class="btn btn-dark search-btn">Hledat</button>
             </div>
           </form>
-          <button type="button" class="add-new" id="sell-new">
+          <button type="button" class="${hits().length === 0 ? "add-new add-new-hit" : "add-new"}" id="sell-new">
             <span class="add-new-text"><span class="h-display add-new-title">KNIHA TU NENÍ? PŘIDEJ NOVOU</span><span>Vyplníš název, autora, ISBN a předmět. Ostatní studenti ji pak najdou taky.</span></span>
             <span class="add-new-plus" aria-hidden="true">+</span>
           </button>
@@ -184,7 +184,6 @@
       main.innerHTML =
         A.pageHead({ crumbs: A.stepCrumbs(titles, state.step, back), title: titles[state.step], aside: A.steps({ labels: STEPS, current: state.step, back, prev }) }) +
         (state.step === 0 ? find() : state.step === 1 ? detail() : done());
-      if (state.step === 0) paintResults();
       if (state.step === 1) {
         const priceInput = A.bindPayout(main, "sell-price", (value) => {
           state.price = value;

@@ -2,11 +2,6 @@
   "use strict";
 
   const A = window.App;
-  const PERKS = [
-    { title: "Bezpečná platba", text: "Prodávající dostane peníze až po vyzvednutí." },
-    { title: "EVROBOX", text: "Vyzvedneš kódem z SMS do 3 dnů." },
-    { title: "Bez registrace", text: "Stačí e-mail a telefon." },
-  ];
 
   A.boot((main) => {
     const book = A.findBook(new URLSearchParams(location.search).get("id") || "");
@@ -27,9 +22,7 @@
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = `${book.title} – použitá skripta k předmětu ${book.code} ${book.courseName} (${book.fac} ČZU) za ${book.price} Kč, vyzvednutí v EVROBOXu na koleji.`;
 
-    const gallery = book.cover
-      ? `<img class="gallery-main gallery-img" src="${A.esc(book.cover)}" alt="Obálka: ${A.esc(book.title)}" fetchpriority="high" width="570" height="829">`
-      : A.cover(book);
+    const gallery = book.cover ? A.coverImg(book.cover, "gallery-main gallery-img", `Obálka: ${book.title}`, true) : A.cover(book);
 
     main.innerHTML = `
       <div class="detail-crumbs">${A.crumbs(
@@ -53,7 +46,7 @@
             <div class="buy-price"><span class="meta-text">Cena</span><span class="h-display buy-price-val">${book.price} Kč</span></div>
             <div id="buy-actions" class="slot"></div>
           </div>
-          <ul class="perks">${PERKS.map((p) => `<li class="perk"><b>${p.title}</b>${p.text}</li>`).join("")}</ul>
+          <ul class="perks">${A.PERKS.map((p) => `<li class="perk"><b>${p.title}</b>${p.text}</li>`).join("")}</ul>
         </div>
       </section>
       <section class="about" aria-labelledby="about-title">

@@ -60,6 +60,8 @@ Pole ceny propustí jen číslice, nejvýš pět. Písmena ani znaménko mínus 
 | Do konce rezervace zbývají méně než 2 minuty | „Rezervace vyprší za méně než 2 minuty.“ a tlačítko „Prodloužit o 15 minut“ |
 | Rezervace vypršela | „Rezervace vypršela, knihy se vrátily do katalogu.“, tlačítko „Zaplatit“ se vypne a nabídne se „Obnovit objednávku“ |
 | Přímý vstup na krok platby bez vyplněné pokladny | Web vrátí uživatele na pokladnu |
+| Přímý vstup na pokladnu nebo platbu s prázdným košíkem | Web vrátí uživatele na první krok s prázdným košíkem |
+| Návrat tlačítkem Zpět po zaplacení | Zůstane potvrzení „Zaplaceno“, objednávku nejde odeslat podruhé |
 
 ![Poškozený košík v úložišti prohlížeče](kosik-chyba-uloziste.png)
 

@@ -10,7 +10,7 @@ Front end bazaru (pracovní název **inzertio**) je statický web z HTML, CSS a 
 2. Ostatní stránky jsou dostupné z menu a z odkazů na úvodu.
 3. Vzhled košíku se vybere náhodně. Konkrétní variantu vynutíš adresou `kosik.html?varianta=a` nebo `kosik.html?varianta=b`.
 
-Web jsme z disku ověřili v prohlížečích Chromium (jádro Chrome a Edge), Firefox a WebKit (jádro Safari).
+Web jsme z disku ověřili automaticky v testovacích sestaveních prohlížečů Chromium (jádro Chrome a Edge), Firefox a WebKit (jádro Safari).
 
 ## Použité technologie
 
@@ -78,7 +78,7 @@ Rozložení se mění na šířkách 1100, 900 a 720 px, drobné úpravy jsou na
 | Obchodní podmínky a GDPR, Kontakt | Ano | Kontakt bez formuláře |
 | Přihlášení a registrace | Ne | Web nemá server, účet je jen ukázka |
 | Administrace | Ne | Stejný důvod |
-| Kvalita A až D a fotky od prodávajících | Částečně | Katalog obsahuje tituly skript, ne jednotlivé inzeráty. Stav knihy a jméno prodávajícího v košíku jsou ukázkové hodnoty. |
+| Kvalita A až D a fotky od prodávajících | Částečně | Katalog obsahuje tituly skript, ne jednotlivé inzeráty. Kvalita knihy (názvy kategorií ze studie) a jméno prodávajícího v košíku jsou ukázkové hodnoty. |
 | Platba QR kódem | Ne | Platba je ukázka s tlačítkem „Zaplatit“ |
 
 ## Struktura složky

@@ -18,10 +18,17 @@ Web jsme z disku ověřili automaticky v testovacích sestaveních prohlížeč�
 | --- | --- |
 | HTML | 11 stránek, sémantické značky (`header`, `nav`, `main`, `footer`, `section`, `aside`), jeden nadpis `h1` na stránce |
 | CSS | 28 souborů bez frameworku: CSS proměnné, grid a flexbox, společné styly v `css/main.css`, styly stránek zvlášť |
-| JavaScript | 9 souborů bez knihoven a bez sestavovacího kroku; sdílené funkce v `js/app.js`, každá stránka má svůj soubor |
-| Data | `js/data.js`: 61 skript a učebnic ČZU a 7 fakult, obálky ve složce `img/obalky` |
+| JavaScript | 12 souborů bez knihoven a bez sestavovacího kroku; společné jádro, každá stránka má svůj soubor |
+| Data | `js/data.js`: 61 skript a učebnic ČZU a 7 fakult, obálky ve složce `img/obalky`; soubor generuje `gen-data.mjs` ze zdroje `data/catalog.json` |
 | Písma | Sora a IBM Plex Mono, uložená lokálně ve formátu woff2 |
 | Úložiště | `localStorage` prohlížeče: obsah košíku, přidělený vzhled košíku, volba v liště cookies |
+
+## Jak skripty pracují
+
+- **Stav, šablona, překreslení.** Každá stránka drží stav v jednom objektu. Z něj funkce `view()` složí HTML a `morph()` ho porovná s tím, co je na stránce, a změní jen rozdíly. Rozepsané pole, fokus ani běžící animace se tak při překreslení neztratí.
+- **Bezpečné šablony.** Značka `html` před šablonou každou vloženou hodnotu automaticky převede na text. Název knihy nebo hledaný výraz proto nemůže do stránky vložit vlastní značky.
+- **Hodnoty formulářů patří polím.** Šablona dodá jen výchozí hodnotu, aktuální hodnotu skript čte přímo z pole. Díky tomu funguje i obnovení formuláře prohlížečem po návratu tlačítkem Zpět.
+- **Jedna obsluha kliknutí.** Každá stránka má tabulku „prvek → akce“ místo řetězce podmínek.
 
 ## Stránky
 
@@ -87,9 +94,11 @@ Rozložení se mění na šířkách 1100, 900 a 720 px, drobné úpravy jsou na
 | --- | --- |
 | `front end/web/*.html` | Stránky webu |
 | `front end/web/css` | Styly: `main.css` načítá společné soubory, stránky přidávají svůj (`home.css`, `catalog.css`, `detail.css`, `cart.css`, `kosik-b.css`, `sell.css`, `account.css`) |
-| `front end/web/js` | Skripty: `app.js` (společné), `data.js` (katalog), `ab.js` (vzhled košíku), dále `home.js`, `katalog.js`, `kniha.js`, `kosik.js`, `prodat.js`, `ucet.js` |
+| `front end/web/js` | Jádro: `html.js` (šablony a překreslení), `store.js` (košík v úložišti a odznak), `app.js` (sdílené šablony), `cookies.js` (lišta). Data: `data.js`. Stránky: `home.js`, `katalog.js`, `kniha.js`, `kosik.js`, `prodat.js`, `ucet.js`. Vzhled košíku: `ab.js`. |
 | `front end/web/img`, `front end/web/fonts` | Obálky knih, ikona a písma |
-| `Documentation/realizace-zdroje` | Zdroje těchto dokumentů a automatický průchod webem |
+| `Documentation/realizace-zdroje` | Zdroje těchto dokumentů, generátor dat a automatický průchod webem |
+
+HTML stránky jsou ručně udržovaný zdroj. Vznikly převodem z vývojové verze a dál se upravují přímo. Generovaný je jen soubor `js/data.js`.
 
 ## Ověření
 
@@ -100,6 +109,7 @@ Web ověřuje skript `Documentation/realizace-zdroje/check.mjs` (knihovna Playwr
 - Nákup: přidání knih v detailu, odebrání z košíku, chyby formuláře, platba s odpočtem až po potvrzení.
 - Košík ve vzhledu A i B na šířce 1440 i 390 px a náhodné přidělení vzhledu.
 - Prodej, účet, chybové stránky a stav bez JavaScriptu.
+- Jádro překreslení: přesun prvků beze ztráty identity, zachování rozepsaného pole, vložená hodnota jako text.
 - Na každé stránce žádná chyba v konzoli, žádný nenačtený soubor a žádný odkaz na neexistující stránku.
 
 ## Co hotové není

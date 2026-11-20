@@ -27,19 +27,19 @@ const HEADINGS = [HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.H
 
 const readMarkdown = (chapter) => fs.readFileSync(path.join(TEXTS, `${chapter.text}.md`), "utf8");
 const decode = (s) => s.replace(/&#(\d+);/g, (_, d) => String.fromCharCode(d)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-const run_ = (text, style = {}) => new TextRun({ font: FONT, ...style, text });
+const textRun = (text, style = {}) => new TextRun({ font: FONT, ...style, text });
 
 function inlineRuns(tokens, style = {}) {
   return (tokens ?? []).flatMap((t) => {
     switch (t.type) {
       case "strong": return inlineRuns(t.tokens, { ...style, bold: true });
       case "em": return inlineRuns(t.tokens, { ...style, italics: true });
-      case "codespan": return [run_(decode(t.text), { ...style, font: "Courier New" })];
+      case "codespan": return [textRun(decode(t.text), { ...style, font: "Courier New" })];
       case "br": return [new TextRun({ break: 1 })];
       case "html": return /<br\s*\/?>/i.test(t.text) ? [new TextRun({ break: 1 })] : [];
       case "link": return inlineRuns(t.tokens, style);
-      case "text": return t.tokens ? inlineRuns(t.tokens, style) : [run_(decode(t.text), style)];
-      default: return [run_(decode(t.text ?? t.raw ?? ""), style)];
+      case "text": return t.tokens ? inlineRuns(t.tokens, style) : [textRun(decode(t.text), style)];
+      default: return [textRun(decode(t.text ?? t.raw ?? ""), style)];
     }
   });
 }
@@ -53,7 +53,7 @@ function image({ file, width, height }, caption) {
     children: [new ImageRun({ type: "png", data: fs.readFileSync(file), transformation: { width: Math.round(width * scale), height: Math.round(height * scale) } })],
   });
   if (!caption) return [picture];
-  return [picture, new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [run_(caption, { size: 17, color: "555555" })] })];
+  return [picture, new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [textRun(caption, { size: 17, color: "555555" })] })];
 }
 
 function table(t) {
@@ -145,17 +145,17 @@ if (problems.length) {
 
 const state = { lists: 1 };
 for (const chapter of CHAPTERS) {
-  const children = [new Paragraph({ heading: HeadingLevel.TITLE, children: [run_(titleOf(chapter))] }), ...markdownBlocks(chapter, shots, state, 0)];
+  const children = [new Paragraph({ heading: HeadingLevel.TITLE, children: [textRun(titleOf(chapter))] }), ...markdownBlocks(chapter, shots, state, 0)];
   await save(children, path.join(ROOT, chapter.dir, `${chapter.text}.docx`));
 }
 
 const complete = [
-  new Paragraph({ spacing: { before: 3600 }, heading: HeadingLevel.TITLE, children: [run_("Realizace")] }),
-  new Paragraph({ children: [run_("Studentský bazar učebnic ČZU", { size: 28, color: "555555" })] }),
-  new Paragraph({ spacing: { after: 600 }, children: [run_("Skupinový projekt, odevzdání 11. 12. 2026", { size: 24, color: "555555" })] }),
-  ...CHAPTERS.map((c) => new Paragraph({ spacing: { after: 80 }, children: [run_(c.title, { size: 24 })] })),
+  new Paragraph({ spacing: { before: 3600 }, heading: HeadingLevel.TITLE, children: [textRun("Realizace")] }),
+  new Paragraph({ children: [textRun("Studentský bazar učebnic ČZU", { size: 28, color: "555555" })] }),
+  new Paragraph({ spacing: { after: 600 }, children: [textRun("Skupinový projekt, odevzdání 11. 12. 2026", { size: 24, color: "555555" })] }),
+  ...CHAPTERS.map((c) => new Paragraph({ spacing: { after: 80 }, children: [textRun(c.title, { size: 24 })] })),
   ...CHAPTERS.flatMap((c) => [
-    new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [run_(c.title)] }),
+    new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [textRun(c.title)] }),
     ...markdownBlocks(c, shots, state, 1),
   ]),
 ];

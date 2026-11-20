@@ -52,7 +52,7 @@ O variantě rozhoduje krátký skript `js/ab.js`. Je načtený v hlavičce strá
 1. Skript se podívá do adresy. Parametr `?varianta=a` nebo `?varianta=b` má přednost a slouží k předvedení a testování.
 2. Když parametr chybí, přečte variantu uloženou v prohlížeči pod klíčem `inzertio-ab-kosik`.
 3. Když uložená není, vylosuje ji s pravděpodobností 50 : 50 a uloží.
-4. Variantu zapíše do atributu `data-ab-kosik` na značce `html`. Podle něj skript košíku `js/kosik.js` vykreslí rozložení A, nebo B.
+4. Variantu zapíše do atributu `data-ab-kosik` na značce `html`. Podle něj skript košíku `js/kosik.js` vybere jednu položku z tabulky `VARIANTS`. Ta pro každou variantu určuje názvy kroků, podobu ukazatele postupu a rozložení košíku, takže rozdíly mezi A a B jsou v kódu na jednom místě.
 
 Návštěvník tak vidí při každé návštěvě stejnou variantu, dokud nesmaže data prohlížeče. Když prohlížeč ukládání nedovolí, varianta se losuje při každém načtení znovu.
 

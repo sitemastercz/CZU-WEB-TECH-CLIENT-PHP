@@ -8,8 +8,3 @@
   line-height: 1.6;
   max-width: 720px;
 }
-
-[data-still] .page-head,
-[data-still="all"] :is(.books > *, .cart-list > *, .acc-stack > *, .flow-main > *, .acc-settings, .ab-cart, #cat-main > .empty) {
-  animation: none;
-}

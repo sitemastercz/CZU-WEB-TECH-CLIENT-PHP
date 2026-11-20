@@ -7,8 +7,14 @@
     () => {
       const body = document.querySelector(".calc-body");
       if (!body) return;
-      body.innerHTML = A.payoutRows({ variant: "card", inputId: "calc-price", price: "300", totalLabel: "DOSTANEŠ", withMeetings: true });
-      A.bindPayout(body, "calc-price");
+      let price = "300";
+      const render = () => A.morph(body, A.payoutRows({ variant: "card", inputId: "calc-price", price, totalLabel: "DOSTANEŠ", withMeetings: true }));
+      body.addEventListener("input", (e) => {
+        if (!e.target.matches("[data-price]")) return;
+        price = A.readPrice(e.target);
+        render();
+      });
+      render();
     },
     { needsData: false },
   );

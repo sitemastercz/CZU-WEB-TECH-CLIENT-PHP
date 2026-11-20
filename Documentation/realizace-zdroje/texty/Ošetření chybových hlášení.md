@@ -34,7 +34,7 @@ Obě chybové stránky mají značku `noindex`, aby je vyhledávače neukládaly
 | Telefon | Méně než 9 číslic | Chyba: Telefon musí mít aspoň 9 číslic. |
 | Souhlas s podmínkami | Nezaškrtnuto | Chyba: Potvrď souhlas s obchodními podmínkami. |
 
-Chyba se objeví, když uživatel pole opustí, nebo když formulář odešle. Během oprav se text mění podle toho, co je v poli, a po opravě zmizí. Pod každým polem je i nápověda, například „Prodávající uvidí číslo až po zaplacení.“
+Chyba se objeví, když uživatel pole opustí, nebo když formulář odešle tlačítkem či klávesou Enter. Kontrolu dělá skript s českými texty, výchozí bubliny prohlížeče jsou vypnuté. Během oprav se text mění podle toho, co je v poli, a po opravě zmizí. Pod každým polem je i nápověda, například „Prodávající uvidí číslo až po zaplacení.“
 
 ![Pokladna po odeslání prázdného formuláře](pokladna-chyby.png)
 

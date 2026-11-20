@@ -1,0 +1,125 @@
+.book {
+  display: flex;
+  flex-direction: column;
+}
+
+.book:focus-visible .book-frame {
+  transform: translateY(-8px);
+  box-shadow: 6px 8px 0 var(--k);
+}
+
+@media (hover: hover) {
+  .book:hover .book-frame {
+    transform: translateY(-8px);
+    box-shadow: 6px 8px 0 var(--k);
+  }
+}
+
+.book-frame {
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+  display: block;
+  aspect-ratio: 570 / 829;
+  background: var(--paper);
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 20px;
+  position: relative;
+}
+
+.book-cover {
+  position: absolute;
+  inset: 11% 16% 12% 12%;
+  box-shadow: 7px 7px 0 var(--k);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 16px;
+}
+
+.book-cover-title {
+  font-size: clamp(15px, 1.41vw, 21px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.book-cover-meta {
+  display: flex;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.cover-accent {
+  background: var(--a); color: #fff;
+}
+
+
+
+
+
+
+
+.book-thumb {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 8px;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--k);
+  overflow: hidden;
+  width: 72px;
+  height: 96px;
+}
+
+.book-thumb-title {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-size: 11px;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.book-thumb-fac {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 720px) {
+  .book-cover {
+    padding: 12px 10px;
+    box-shadow: 5px 5px 0 var(--k);
+  }
+
+  .book-cover-title {
+    font-size: 13px;
+  }
+
+  .book-cover-meta {
+    font-size: 9px;
+    gap: 6px;
+  }
+}
+
+.book-cover-img {
+  inset: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: none;
+  border-radius: 17px;
+}
+
+.book-thumb-img {
+  display: block;
+  padding: 0;
+  object-fit: cover;
+}

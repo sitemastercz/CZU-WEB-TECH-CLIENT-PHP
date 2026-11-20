@@ -1,0 +1,15 @@
+.slot {
+  display: contents;
+}
+
+.no-js {
+  padding: 48px var(--gutter) 96px;
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 720px;
+}
+
+[data-still] .page-head,
+[data-still="all"] :is(.books > *, .cart-list > *, .acc-stack > *, .flow-main > *, .acc-settings, .ab-cart) {
+  animation: none;
+}

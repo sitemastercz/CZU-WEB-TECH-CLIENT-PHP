@@ -1,0 +1,146 @@
+.sum-row,
+.calc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 16px;
+}
+
+.sum-row {
+  padding: 12px 0;
+}
+
+.sum-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sum-val,
+.calc-val {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dots-light {
+  border-bottom-color: var(--p);
+  min-width: 16px;
+}
+
+.sum-total,
+.calc-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.sum-total {
+  background: var(--a-active);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.sum-total .h-display,
+.calc-total .h-display {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.sum-total .sum-total-val,
+.calc-total .calc-payout {
+  font-size: clamp(36px, 3.6vw, 52px);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.calc-row {
+  padding: 20px 0;
+  border-bottom: 2px solid var(--k);
+  white-space: nowrap;
+}
+
+.calc-row-last {
+  border-bottom-width: 6px;
+}
+
+.calc-input {
+  width: 5ch;
+  text-align: right;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--k);
+}
+
+.calc-input:focus-visible {
+  background: var(--l);
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
+}
+
+.calc-total {
+  padding: 28px 0 24px;
+}
+
+.calc-total .calc-payout {
+  color: var(--a);
+}
+
+.price-input {
+  width: 6ch;
+  text-align: right;
+  border: 0;
+  border-radius: 8px;
+  padding: 2px 6px;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  color: var(--k);
+}
+
+.price-input:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .sum-row,
+  .calc-row {
+    font-size: 15px;
+  }
+
+  .calc-row {
+    white-space: normal;
+    padding: 16px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .sum-total,
+  .calc-total {
+    flex-wrap: wrap;
+  }
+
+  .sum-total .h-display,
+  .calc-total .h-display {
+    font-size: 20px;
+  }
+
+  .sum-total .sum-total-val,
+  .calc-total .calc-payout {
+    font-size: 32px;
+  }
+}
+
+.price-input[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px var(--danger);
+}

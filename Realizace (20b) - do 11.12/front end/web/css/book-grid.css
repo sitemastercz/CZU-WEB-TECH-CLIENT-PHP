@@ -1,0 +1,34 @@
+.empty {
+  padding: 24px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.empty-title {
+  text-transform: uppercase;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.05;
+}
+
+.books-cat {
+  margin-top: 0;
+  gap: 32px 24px;
+}
+
+@media (max-width: 720px) {
+  .books-cat {
+    gap: 24px 14px;
+  }
+
+  .empty {
+    padding: 16px 0 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .books-cat {
+    gap: 20px 10px;
+  }
+}

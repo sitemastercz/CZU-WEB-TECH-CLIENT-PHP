@@ -1,0 +1,275 @@
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: flex-start;
+  padding: 48px var(--gutter) 96px;
+}
+
+.flow-main {
+  min-width: 0;
+  flex: 1 1 520px;
+}
+
+.flow-note {
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 560px;
+  text-wrap: pretty;
+}
+
+.flow-note-line {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 2px solid var(--k);
+  max-width: none;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+}
+
+.mode {
+  border: var(--line);
+  background: #fff;
+  color: var(--k);
+  padding: 18px 22px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 20px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.mode[aria-pressed="true"] {
+  background: var(--k);
+  color: #fff;
+  box-shadow: 6px 6px 0 var(--a);
+}
+
+.mode-title {
+  text-transform: uppercase;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.field-hint {
+  font-size: 14px;
+  color: var(--muted-2);
+}
+
+.flow .input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.check {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+.check a {
+  text-decoration: underline;
+}
+
+.check-input {
+  position: absolute;
+  opacity: 0;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+
+.check-box {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: var(--line);
+  background: #fff;
+  color: transparent;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  border-radius: 50%;
+}
+
+.check-input:checked + .check-box {
+  background: var(--a);
+  color: #fff;
+}
+
+.check-input:focus-visible + .check-box {
+  outline: 3px solid var(--a);
+  outline-offset: 3px;
+}
+
+.pay {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pay-timer {
+  background: var(--a);
+  color: #fff;
+  border-radius: 24px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pay-timer :focus-visible {
+  outline-color: #fff;
+}
+
+.pay-timer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pay-timer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.pay-clock {
+  font-size: clamp(48px, 4.6vw, 64px);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-bar {
+  height: 10px;
+  background: var(--a-active);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pay-bar-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 999px;
+  transition: width 1s linear;
+}
+
+.pay-warn {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pay-card {
+  border: var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.pay-card-art {
+  background: var(--l);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  min-height: 200px;
+  background-image: linear-gradient(135deg, var(--l), var(--p));
+}
+
+.pay-card-chip {
+  width: 48px;
+  height: 36px;
+  border: var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pay-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 28px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pay-card-title {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.pay-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.pay-done p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  .flow {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .flow {
+    padding-top: 24px;
+    padding-bottom: 56px;
+    gap: 40px;
+  }
+
+  .flow-main {
+    flex-basis: 100%;
+  }
+
+  .modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pay-timer {
+    padding: 18px 20px;
+  }
+
+  .pay-card-art {
+    min-height: 120px;
+    padding: 20px;
+  }
+
+  .pay-card-body {
+    padding: 20px;
+  }
+}
+
+.check-input[aria-invalid="true"] + .check-box {
+  border-color: var(--danger);
+}

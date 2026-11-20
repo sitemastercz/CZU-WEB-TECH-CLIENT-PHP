@@ -1,0 +1,84 @@
+.card {
+  background: #fff;
+  border: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card-shadow {
+  box-shadow: 14px 14px 0 var(--k);
+}
+
+.card-head {
+  background: var(--a);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding: 20px 28px;
+}
+
+.card-head-dark {
+  background: var(--k);
+}
+
+.card-head-title {
+  font-size: 20px;
+}
+
+.card-head-meta {
+  font-size: 13px;
+}
+
+.step {
+  border: var(--line);
+  border-radius: 28px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 22px;
+  grid-template-areas: "label . ." "n . handle" "text text text";
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px 18px;
+  min-height: 340px;
+}
+
+.sell-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.sell-text {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 560px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 720px) {
+  .card-shadow {
+    box-shadow: 6px 6px 0 var(--k);
+  }
+
+  .card-head {
+    padding: 16px;
+  }
+
+  .card-head-title {
+    font-size: 17px;
+  }
+
+  .step {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .sell-text {
+    font-size: 17px;
+  }
+}

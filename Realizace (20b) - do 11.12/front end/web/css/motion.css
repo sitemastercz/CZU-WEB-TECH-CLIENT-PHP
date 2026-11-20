@@ -1,0 +1,226 @@
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes m-pulse {
+  50% {
+    transform: scale(var(--m-pulse, 1.04));
+  }
+}
+
+.btn:active:not(:disabled, [aria-disabled="true"]) {
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform 0s;
+}
+
+:is(.chip, .tab, .fac-btn, .sort-btn, .mode, button.step-chip, a.step-chip) {
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+:is(.chip, .tab, .fac-btn, .sort-btn, .mode, button.step-chip, a.step-chip):active:not(:disabled) {
+  transform: scale(0.97);
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform 0s;
+}
+
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done) > *,
+.offers ul > *,
+.page-head,
+.flow-main > *,
+.sell-find,
+.sell-detail,
+.acc-settings,
+.empty,
+.undo-bar,
+.card-note {
+  animation: m-rise var(--dur) var(--ease-out) backwards;
+  animation-delay: calc(var(--m-i, 0) * var(--stagger));
+}
+
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(2) { --m-i: 1; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(3) { --m-i: 2; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(4) { --m-i: 3; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(5) { --m-i: 4; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(6) { --m-i: 5; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(7) { --m-i: 6; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(8) { --m-i: 7; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(9) { --m-i: 8; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(10) { --m-i: 9; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(11) { --m-i: 10; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(12) { --m-i: 11; }
+:is(.books, .cart-list, .acc-stack, .pay-done, .sell-done, .offers ul) > :nth-child(n + 13) { --m-i: 12; }
+
+.m-pulse {
+  animation: m-pulse calc(var(--dur) * 1.5) var(--ease-in-out);
+}
+
+.badge.m-pulse {
+  --m-pulse: 1.2;
+}
+
+.m-swap {
+  display: inline-grid;
+}
+
+.m-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    filter var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.m-swap[data-still] > * {
+  transition: none;
+}
+
+.m-swap[data-on="0"] > :last-child,
+.m-swap[data-on="1"] > :first-child {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(0.5);
+}
+
+.steps-nav .step-chip {
+  position: relative;
+  isolation: isolate;
+  transition:
+    background-color var(--dur) var(--ease-in-out),
+    color var(--dur) var(--ease-in-out),
+    box-shadow var(--dur) var(--ease-in-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.steps-nav .step-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 17px;
+  background: var(--a);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur) var(--ease-in-out);
+}
+
+.steps-nav .step-chip-now {
+  background: #fff;
+}
+
+.steps-nav .step-chip-now::before {
+  clip-path: inset(0);
+}
+
+.cookie-banner {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+@starting-style {
+  .cookie-banner {
+    transform: translateY(calc(100% + 6px));
+  }
+}
+
+.cookie-banner[data-leaving] {
+  transform: translateY(calc(100% + 6px));
+  transition-duration: var(--dur-exit);
+}
+
+[class*="c15t-ui-contentHidden"],
+[class*="c15t-ui-dialogHidden"],
+[class*="c15t-ui-overlayHidden"] {
+  --consent-dialog-animation-duration: var(--dur-exit);
+}
+
+@media (hover: hover) {
+  .offer .offer-peek {
+    transform: translate(24px, -50%) scale(0.95);
+    transform-origin: left center;
+    transition:
+      opacity calc(var(--dur-fast) * 0.8) var(--ease-out),
+      transform calc(var(--dur-fast) * 0.8) var(--ease-out);
+  }
+
+  .offer:hover .offer-peek {
+    transform: translate(24px, -50%);
+    transition-duration: var(--dur-fast);
+  }
+
+  [data-peek-off] .offer:hover .offer-peek {
+    transform: translate(24px, -50%) scale(0.95);
+    transition-duration: calc(var(--dur-fast) * 0.8);
+  }
+}
+
+@media (max-width: 720px) {
+  .steps-nav .step-chip::before {
+    border-radius: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.books, .cart-list, .acc-stack, .pay-done, .sell-done) > *,
+  .offers ul > *,
+  .page-head,
+  .flow-main > *,
+  .sell-find,
+  .sell-detail,
+  .acc-settings,
+  .empty,
+  .undo-bar,
+  .card-note,
+  .m-pulse {
+    animation: none;
+  }
+
+  :is(.chip, .tab, .fac-btn, .sort-btn, .mode, button.step-chip, a.step-chip):active:not(:disabled) {
+    transform: none;
+  }
+
+  .m-swap > *,
+  .spine,
+  .box-cell {
+    transition: none;
+  }
+
+  .m-swap[data-on="0"] > :last-child,
+  .m-swap[data-on="1"] > :first-child {
+    filter: none;
+    transform: none;
+  }
+
+  @starting-style {
+    .cookie-banner {
+      transform: none;
+    }
+  }
+
+  .cookie-banner {
+    transition: opacity var(--dur-exit) linear;
+  }
+
+  .cookie-banner[data-leaving] {
+    transform: none;
+    opacity: 0;
+  }
+
+  .offer .offer-peek,
+  .offer:hover .offer-peek,
+  [data-peek-off] .offer:hover .offer-peek {
+    transform: translate(24px, -50%);
+  }
+}

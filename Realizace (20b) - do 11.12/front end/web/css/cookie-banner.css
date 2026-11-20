@@ -1,0 +1,109 @@
+.cookie-banner {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999998;
+  background: #fff;
+  border-top: var(--line);
+  box-shadow: 0 -6px 0 var(--l);
+}
+
+.cookie-banner-card {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 14px var(--gutter);
+}
+
+.cookie-banner-head {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cookie-banner-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+}
+
+.cookie-banner-desc {
+  margin: 4px 0 0;
+  max-width: 72ch;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted-2);
+}
+
+.cookie-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cookie-banner-group {
+  display: contents;
+}
+
+.cookie-banner-actions .btn {
+  min-height: 40px;
+}
+
+body:has(.cookie-banner) {
+  padding-bottom: var(--cookie-banner-h, 0px);
+}
+
+:root:has(.cookie-banner) {
+  scroll-padding-bottom: calc(16px + var(--cookie-banner-h, 0px));
+}
+
+@media (max-width: 900px) {
+  .cookie-banner-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .cookie-banner-actions .btn {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .cookie-banner-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .cookie-banner-desc {
+    margin-top: 0;
+  }
+
+  .cookie-banner-desc {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .cookie-banner-card {
+    gap: 8px;
+    padding-block: 10px;
+  }
+
+  .cookie-banner-actions {
+    gap: 6px;
+  }
+
+  .cookie-banner-actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}

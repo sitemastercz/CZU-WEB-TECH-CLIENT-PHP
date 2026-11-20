@@ -1,0 +1,98 @@
+.steps-nav,
+.steps-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.step-chip {
+  border: var(--line);
+  background: #fff;
+  color: var(--k);
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 110px;
+  min-height: 40px;
+  border-radius: 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+button.step-chip {
+  cursor: pointer;
+}
+
+.step-chip-n {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.step-chip-label {
+  text-transform: uppercase;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.step-chip-todo {
+  color: var(--muted-2);
+}
+
+.step-chip-back:hover,
+button.step-chip-done:hover {
+  background: var(--l);
+  color: var(--k);
+}
+
+.step-chip-done {
+  background: var(--k);
+  color: #fff;
+}
+
+.step-chip-now {
+  background: var(--a);
+  color: #fff;
+  box-shadow: 6px 6px 0 var(--k);
+}
+
+@media (max-width: 720px) {
+  .steps-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .steps-wrap {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .step-chip {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .step-chip-n {
+    font-size: 17px;
+  }
+
+  .step-chip-label {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .step-chip-now {
+    box-shadow: 4px 4px 0 var(--k);
+  }
+}

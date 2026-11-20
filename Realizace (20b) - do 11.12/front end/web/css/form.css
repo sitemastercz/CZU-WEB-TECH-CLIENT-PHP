@@ -1,0 +1,123 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.input {
+  border: var(--line);
+  outline: 0;
+  background: #fff;
+  padding: 16px 18px;
+  font: inherit;
+  font-size: 19px;
+  color: var(--k);
+  border-radius: 14px;
+  min-width: 0;
+  width: 100%;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
+}
+
+.input-mono {
+  font-family: var(--mono-font);
+  font-size: 17px;
+}
+
+.summary {
+  flex: 0 1 400px;
+  min-width: min(100%, 320px);
+  background: var(--a);
+  color: #fff;
+  border-radius: 24px;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.summary :focus-visible {
+  outline-color: #fff;
+}
+
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.summary-title {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.summary .btn {
+  margin-top: 16px;
+}
+
+.summary .btn-accent {
+  border-color: #fff;
+}
+
+.sum-note {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 16px;
+}
+
+.field-error {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.summary .field-error {
+  align-self: flex-start;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+@media (max-width: 900px) {
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .summary {
+    flex-basis: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+}

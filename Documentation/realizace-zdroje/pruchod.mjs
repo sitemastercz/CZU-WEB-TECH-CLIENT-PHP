@@ -143,7 +143,9 @@ async function walk({ browser, engine, outDir, only }) {
     await page.click("#remove-agrochemie");
     expect((await text(page, ".flow-main [role=status]")) === "Odebráno z košíku: Agrochemie.", "košík A: chybí hláška o odebrání");
     expect((await focusedId(page)) === "remove-biochemie", "košík A: fokus po odebrání není na další knize");
+    await page.evaluate(() => document.querySelector(".flow-main > *").setAttribute("data-mark", "krok-0"));
     await page.click("#cart-next");
+    expect((await count(page, "[data-mark]")) === 0, "košík A: obsah kroku se po přechodu nevyměnil za nový prvek");
     expect(page.url().includes("krok=pokladna"), "košík A: krok pokladna není v adrese");
     expect((await focusedId(page)) === "page-title", "pokladna: fokus není na nadpisu");
     await shot(page, "pokladna");
@@ -205,6 +207,22 @@ async function walk({ browser, engine, outDir, only }) {
     const page = await open({ cart: CART });
     await page.goto(url("kosik.html", "?varianta=a&krok=platba"));
     expect((await text(page, "h1")).toLowerCase() === "pokladna" && page.url().includes("krok=pokladna"), "platba: přímý vstup bez pokladny nevrátil na pokladnu");
+  });
+
+  scenario("pokladna-navrat-z-podminek", async () => {
+    if (engine !== "chromium") return;
+    const page = await open({ cart: CART });
+    await page.goto(url("kosik.html", "?varianta=a&krok=pokladna"));
+    await page.fill("#co-email", "tereza@studenti.czu.cz");
+    await page.fill("#co-phone", "+420 777 123 456");
+    await page.check("#co-agree");
+    await page.click('#co-agree-label a[href="obchodni-podminky.html"]');
+    await page.waitForURL(/obchodni-podminky\.html/);
+    await page.goBack();
+    await page.waitForURL(/krok=pokladna/);
+    expect((await page.inputValue("#co-email")) === "tereza@studenti.czu.cz", "pokladna: po návratu z podmínek zmizel vyplněný e-mail");
+    await page.click("#cart-next");
+    expect((await count(page, ".field-error")) === 0 && page.url().includes("krok=platba"), "pokladna: po návratu z podmínek formulář hlásí chyby u vyplněných polí");
   });
 
   scenario("kosik-varianta-b", async () => {

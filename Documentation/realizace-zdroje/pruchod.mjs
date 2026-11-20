@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium, webkit } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 export const WEB = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
-const ENGINES = { chromium, webkit };
+const ENGINES = { chromium, firefox, webkit };
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
 const CART = ["biochemie", "agrochemie"];
@@ -71,7 +71,6 @@ export async function run({ engine = "chromium", outDir }) {
     expect((await text(page, "[data-payout]")) === "380 Kč", "úvod: kalkulačka nespočítala výplatu 380 Kč");
     await page.fill("#calc-price", "300");
     await shot(page, "uvod");
-    await shot(page, "uvod-cely", { full: true });
     await page.fill(".hero .search-input", "biochemie");
     await page.click(".hero .search-btn");
     await page.waitForURL(/katalog\.html\?q=biochemie/);
@@ -129,6 +128,7 @@ export async function run({ engine = "chromium", outDir }) {
     await page.goto(url("kosik.html", "?varianta=a"));
     expect((await count(page, ".cart-list > li")) === 2, "košík A: nejsou 2 knihy");
     expect((await count(page, ".ab-table")) === 0, "košík A: zobrazila se tabulka varianty B");
+    expect((await text(page, ".sum-total-val")).toLowerCase() === "425 kč", "košík A: celkem nesedí");
     await shot(page, "kosik-a");
     await page.click("#remove-agrochemie");
     expect((await text(page, ".flow-main [role=status]")) === "Odebráno z košíku: Agrochemie.", "košík A: chybí hláška o odebrání");
@@ -231,7 +231,7 @@ export async function run({ engine = "chromium", outDir }) {
     const page = await open({ cart: CART, viewport: MOBILE });
     await page.goto(url("kosik.html", `?varianta=${variant}`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `košík ${variant.toUpperCase()} mobil: stránka přetéká do šířky`);
-    await shot(page, `kosik-${variant}-mobil`, { full: true });
+    await shot(page, `kosik-${variant}-mobil`);
     await page.context().close();
   }
 
@@ -308,8 +308,8 @@ export async function run({ engine = "chromium", outDir }) {
   }
 
   {
-    const page = await open({ allow: /data\.js|ERR_FAILED|Failed to load resource|Chyba stránky|Data katalogu/ });
-    await page.route("**/js/data.js", (route) => route.abort());
+    const page = await open({ allow: /Chyba stránky|Data katalogu/ });
+    await page.addInitScript(() => Object.defineProperty(window, "CATALOG", { get: () => undefined, set: () => {} }));
     await page.goto(url("katalog.html"));
     expect((await text(page, "h1")).toLowerCase() === "něco se pokazilo", "chyba: výpadek dat neukázal chybovou stránku");
     expect((await count(page, "#error-retry")) === 1, "chyba: chybí tlačítko Zkusit znovu");

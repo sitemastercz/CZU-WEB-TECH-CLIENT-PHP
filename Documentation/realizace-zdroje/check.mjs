@@ -5,7 +5,7 @@ import { checkLinks, run } from "./pruchod.mjs";
 
 const outDir = process.argv[2] ? path.resolve(process.argv[2]) : fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "realizace-"));
 const problems = checkLinks();
-for (const engine of ["chromium", "webkit"]) {
+for (const engine of ["chromium", "firefox", "webkit"]) {
   const dir = path.join(outDir, engine);
   fs.mkdirSync(dir, { recursive: true });
   const result = await run({ engine, outDir: dir });

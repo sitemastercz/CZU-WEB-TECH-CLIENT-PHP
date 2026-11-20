@@ -1,4 +1,7 @@
 @import url("fonts.css");
+@import url("cookie-banner.css");
+@import url("site-footer.css");
+@import url("site-header.css");
 @import url("globals.css");
 @import url("buttons.css");
 @import url("card.css");
@@ -7,12 +10,9 @@
 @import url("filters.css");
 @import url("tabs.css");
 @import url("motion.css");
-@import url("cookie-banner.css");
-@import url("site-header.css");
-@import url("site-footer.css");
-@import url("page-head.css");
 @import url("book-cover.css");
 @import url("book-grid.css");
+@import url("page-head.css");
 @import url("steps.css");
 @import url("price-breakdown.css");
 @import url("legal-page.css");

@@ -27,7 +27,7 @@
     const sale = books[1];
     const purchases = [books[2], books[3]];
     const listed = books.slice(4, 7);
-    const state = { tab: readTab(), inserted: false, extended: false, picked: false, hidden: [], deleted: [], last: null, saved: false, pulse: "" };
+    const state = { tab: readTab(), inserted: false, extended: false, picked: false, hidden: [], deleted: [], saved: false, pulse: "" };
 
     const cardHead = (dark, title, meta, id) =>
       html`<div class="${dark ? "card-head card-head-dark" : "card-head"}"><h2 class="h-display card-head-title"${A.attrs({ id, tabindex: id && "-1" })}>${title}</h2><span class="h-display card-head-meta">${meta}</span></div>`;
@@ -87,10 +87,11 @@
 
     const booksTab = () => {
       const mine = listed.filter((b) => !state.deleted.includes(b.id));
+      const last = A.findBook(state.deleted.at(-1));
       return html`<section aria-labelledby="books-title">
         <div class="list-head list-head-strong"><h2 id="books-title" class="section-title" tabindex="-1">Inzeráty</h2><span>${A.countBooks(mine.length)}</span></div>
         <div role="status">${
-          state.last && html`<div class="undo-bar"><span>Inzerát ${state.last.title} je smazaný.</span><button id="undo-delete" type="button" class="link-btn" data-act="undo">Vrátit zpět</button></div>`
+          last && html`<div class="undo-bar"><span>Inzerát ${last.title} je smazaný.</span><button id="undo-delete" type="button" class="link-btn" data-act="undo">Vrátit zpět</button></div>`
         }</div>
         <ul class="acc-stack">${mine.map((b) => {
           const hidden = state.hidden.includes(b.id);
@@ -160,8 +161,8 @@
       extend: () => update({ extended: true }, "sale-insert"),
       pickup: () => update({ picked: true, pulse: "purchase" }, "purchase-title"),
       toggle: (id) => update({ hidden: state.hidden.includes(id) ? state.hidden.filter((x) => x !== id) : [...state.hidden, id] }),
-      delete: (id) => update({ deleted: [...state.deleted, id], last: A.findBook(id) }, "undo-delete"),
-      undo: () => update({ deleted: state.deleted.filter((x) => x !== state.last.id), last: null }, "books-title"),
+      delete: (id) => update({ deleted: [...state.deleted, id] }, "undo-delete"),
+      undo: () => update({ deleted: state.deleted.slice(0, -1) }, state.deleted.length > 1 ? "undo-delete" : "books-title"),
     };
 
     A.clicks(main, {

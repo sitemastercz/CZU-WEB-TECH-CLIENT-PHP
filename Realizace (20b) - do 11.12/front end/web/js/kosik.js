@@ -153,10 +153,11 @@
 
     const stepper = (labels) =>
       html`<nav class="ab-stepper" aria-label="Kroky objednávky"><ol>${labels.map((label, i) => {
-        const cls = i === state.step ? "ab-step ab-step-now" : i < state.step ? "ab-step ab-step-done" : "ab-step";
+        const current = Math.min(state.step, PAYMENT);
+        const cls = i === current ? "ab-step ab-step-now" : i < current ? "ab-step ab-step-done" : "ab-step";
         const content = html`<span class="ab-step-n">${i + 1}</span><span class="ab-step-label">${label}</span>`;
-        if (canGoBack() && i < state.step) return html`<li><button type="button" class="${cls}" data-go-step="${i}" aria-label="Zpět na krok ${i + 1}: ${label}">${content}</button></li>`;
-        return html`<li><span class="${cls}"${A.attrs({ "aria-current": i === state.step && "step" })}>${content}</span></li>`;
+        if (canGoBack() && i < current) return html`<li><button type="button" class="${cls}" data-go-step="${i}" aria-label="Zpět na krok ${i + 1}: ${label}">${content}</button></li>`;
+        return html`<li><span class="${cls}"${A.attrs({ "aria-current": i === current && "step" })}>${content}</span></li>`;
       })}</ol></nav>`;
 
     const VARIANTS = {
@@ -186,7 +187,7 @@
       const errors = A.shownErrors(state.form, checkoutErrors(state.contact));
       return html`<form class="form" id="co-form" novalidate data-key="step-${CHECKOUT}">
         <div class="modes" role="group" aria-label="Způsob nákupu">
-          ${MODES.map(([key, title, sub]) => html`<button type="button" class="mode" data-mode="${key}" aria-pressed="${state.mode === key}"><span class="h-display mode-title">${title}</span><span>${sub}</span></button>`)}
+          ${MODES.map(([key, title, sub]) => html`<button type="button" class="mode" data-mode="${key}" aria-pressed="${String(state.mode === key)}"><span class="h-display mode-title">${title}</span><span>${sub}</span></button>`)}
         </div>
         <div class="field">
           <label for="co-email" class="field-label">E-MAIL</label>
@@ -312,6 +313,7 @@
         A.focus("pay-button");
       },
       "#pay-button": () => {
+        if (secondsLeft() === 0) return render();
         state.receipt = { total: totalOf(items()), email: state.contact.email };
         A.cart.clear();
         A.focus("page-title");
@@ -334,7 +336,7 @@
     });
 
     main.addEventListener("focusout", (e) => {
-      if (!e.target.name || !e.target.form || e.target.form.id !== "co-form") return;
+      if (state.step !== CHECKOUT || !e.target.name || !e.target.form || e.target.form.id !== "co-form") return;
       readContact();
       state.form.touched[e.target.name] = true;
       render();

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node check.mjs",
+    "gen": "node gen-data.mjs",
     "build": "node build.mjs"
   },
   "devDependencies": {

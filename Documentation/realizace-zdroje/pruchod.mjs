@@ -26,6 +26,7 @@ async function walk({ browser, engine, outDir, only }) {
   const shots = new Map();
   const scenarios = [];
   const contexts = [];
+  const skipped = [];
   const scenario = (name, fn) => scenarios.push({ name, fn });
   const fail = (message) => problems.push(`[${engine}] ${message}`);
   const expect = (ok, message) => {
@@ -47,7 +48,10 @@ async function walk({ browser, engine, outDir, only }) {
     contexts.push(context);
     const page = await context.newPage();
     page.setDefaultTimeout(5000);
-    if (clock) await page.clock.install();
+    if (clock) {
+      await page.clock.install({ time: new Date("2026-11-20T10:00:00") });
+      await page.clock.pauseAt(new Date("2026-11-20T10:00:01"));
+    }
     const report = (kind, text) => {
       if (!allow || !allow.test(text)) fail(`${kind}: ${text} (${page.url().split("/").pop()})`);
     };
@@ -97,6 +101,13 @@ async function walk({ browser, engine, outDir, only }) {
     await page.click("[data-more]");
     expect((await count(page, ".books-cat .book")) === 48, "katalog: Zobrazit další nepřidalo knihy");
     expect(await page.evaluate(() => document.activeElement === document.querySelector(".books-cat > li:nth-child(25) a")), "katalog: fokus po Zobrazit další není na první nové knize");
+    expect((await page.getAttribute('[data-fac="PEF"]', "aria-pressed")) === "false" && (await page.getAttribute('[data-sort="new"]', "aria-pressed")) === "true", "katalog: přepínače nemají aria-pressed true/false");
+    await page.evaluate(() => {
+      window.animated = 0;
+      document.addEventListener("animationstart", (e) => {
+        if (e.target.closest(".books")) window.animated += 1;
+      });
+    });
     await page.click('[data-fac="PEF"]');
     expect((await text(page, "h1")) === "SKRIPTA PEF ČZU" || (await text(page, "h1")) === "Skripta PEF ČZU", "katalog: nadpis fakulty nesedí");
     expect((await count(page, ".books-cat .book")) === 3, "katalog: PEF nemá 3 knihy");
@@ -104,6 +115,8 @@ async function walk({ browser, engine, outDir, only }) {
     await page.click('[data-sort="cheap"]');
     const prices = await page.locator(".books-cat .book-price").allInnerTexts();
     expect(prices.join() === [...prices].sort((a, b) => parseInt(a) - parseInt(b)).join(), "katalog: řazení od nejlevnější nesedí");
+    await page.waitForTimeout(100);
+    expect((await page.evaluate(() => window.animated)) === 0, "katalog: knihy se po změně filtru a řazení znovu animují");
     await page.fill("#cat-q", "xxxxnesmysl");
     expect((await text(page, ".empty span")).startsWith("Pro „xxxxnesmysl“ nic nemáme."), "katalog: chybí prázdný stav hledání");
     await shot(page, "katalog-prazdny");
@@ -197,11 +210,14 @@ async function walk({ browser, engine, outDir, only }) {
     expect(await page.isDisabled("#pay-button"), "platba: tlačítko Zaplatit není po vypršení vypnuté");
     await shot(page, "platba-vyprsela");
     await page.click("#pay-extend");
-    expect(!(await page.isDisabled("#pay-button")), "platba: obnovení objednávky nezapnulo tlačítko");
+    expect(!(await page.isDisabled("#pay-button")) && (await text(page, "#pay-clock")) === "60:00", "platba: obnovení objednávky nezapnulo tlačítko nebo nevrátilo 60:00");
+    await page.clock.runFor(1000);
+    expect((await text(page, "#pay-clock")) === "59:59", "platba: časovač netiká po sekundách");
     await page.click("#pay-button");
     expect((await text(page, "h1")).toLowerCase() === "zaplaceno", "platba: nadpis po zaplacení nesedí");
     expect((await text(page, ".pay-done p")).includes("Platba 165 Kč proběhla. Potvrzení jsme poslali na tereza@studenti.czu.cz."), "platba: potvrzení nesedí");
     expect((await count(page, "[data-cart-link] .badge")) === 0, "platba: košík se po zaplacení nevyprázdnil");
+    expect((await count(page, "[data-go-step]")) === 0, "platba: po zaplacení jde krokovat zpět");
     await shot(page, "zaplaceno");
     await page.goBack();
     expect((await text(page, "h1")).toLowerCase() === "zaplaceno", "platba: tlačítko Zpět po zaplacení opustilo potvrzení");
@@ -216,7 +232,7 @@ async function walk({ browser, engine, outDir, only }) {
   });
 
   scenario("pokladna-navrat-z-podminek", async () => {
-    if (engine !== "chromium") return;
+    if (engine !== "chromium") return skipped.push(`[${engine}] pokladna-navrat-z-podminek: obnovu formuláře po návratu dělá jen Chromium`);
     const page = await open({ cart: CART });
     await page.goto(url("kosik.html", "?varianta=a&krok=pokladna"));
     await page.fill("#co-email", "tereza@studenti.czu.cz");
@@ -246,9 +262,10 @@ async function walk({ browser, engine, outDir, only }) {
   scenario("vlozeny-kod", async () => {
     const payload = `"><img src=x onerror="window.pwned=true"><script>window.pwned=true</script>`;
     const enc = encodeURIComponent(payload);
-    const page = await open({ cart: CART, allow: /Failed to load resource|ERR_FILE_NOT_FOUND|nenačteno/ });
+    const page = await open({ cart: CART });
     const clean = async (where) => {
-      const hit = await page.evaluate(() => window.pwned === true || document.querySelectorAll("#obsah [onerror], #obsah img[src='x'], #obsah script").length > 0);
+      await page.waitForTimeout(100);
+      const hit = await page.evaluate(() => window.pwned === true || document.querySelectorAll("[onerror], img[src='x'], #obsah script").length > 0);
       expect(!hit, `vložený kód: ${where} vykreslil cizí značky`);
     };
     for (const [file, query] of [
@@ -283,6 +300,71 @@ async function walk({ browser, engine, outDir, only }) {
     await clean("potvrzení platby");
   });
 
+  scenario("kosik-tri-knihy", async () => {
+    const page = await open({ cart: ["biochemie", "agrochemie", "chemie-i"] });
+    await page.goto(url("kosik.html", "?varianta=a"));
+    const ids = await page.locator("[data-remove]").evaluateAll((els) => els.map((el) => el.dataset.remove));
+    await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      window.animated = 0;
+      document.addEventListener("animationstart", (e) => {
+        if (e.target.closest(".cart-list")) window.animated += 1;
+      });
+    });
+    await page.click(`#remove-${ids[0]}`);
+    expect((await focusedId(page)) === `remove-${ids[1]}`, "košík: po odebrání první knihy není fokus na další");
+    await page.waitForTimeout(100);
+    expect((await page.evaluate(() => window.animated)) === 0, "košík: zbylé řádky se po odebrání první knihy znovu animují");
+    await page.click(`#remove-${ids[2]}`);
+    expect((await focusedId(page)) === `remove-${ids[1]}`, "košík: po odebrání poslední knihy není fokus na předchozí");
+    await page.click(`#remove-${ids[1]}`);
+    expect((await focusedId(page)) === "cart-list-title" && (await count(page, ".empty-title")) === 1, "košík: po odebrání všech knih chybí prázdný stav s fokusem na nadpisu");
+  });
+
+  scenario("kosik-b-platba", async () => {
+    const page = await open({ cart: CART });
+    await page.goto(url("kosik.html", "?varianta=b&krok=pokladna"));
+    expect((await page.getAttribute('[data-mode="guest"]', "aria-pressed")) === "true" && (await page.getAttribute('[data-mode="login"]', "aria-pressed")) === "false", "košík B: způsob nákupu nemá aria-pressed true/false");
+    await page.click('[data-mode="login"]');
+    expect((await page.getAttribute('[data-mode="login"]', "aria-pressed")) === "true", "košík B: přepnutí způsobu nákupu nefunguje");
+    await page.fill("#co-email", "tereza@studenti.czu.cz");
+    await page.fill("#co-phone", "+420 777 123 456");
+    await page.check("#co-agree");
+    await page.click("#cart-next");
+    expect(page.url().includes("varianta=b") && page.url().includes("krok=platba"), "košík B: adresa po přechodu na platbu ztratila variantu nebo krok");
+    expect((await text(page, ".ab-stepper [aria-current=step]")).toLowerCase().includes("platba"), "košík B: ukazatel postupu neoznačuje platbu");
+    await page.click("#pay-button");
+    expect((await text(page, "h1")).toLowerCase() === "zaplaceno", "košík B: platba nedošla na potvrzení");
+    expect((await text(page, ".ab-stepper [aria-current=step]")).toLowerCase().includes("platba") && (await count(page, "[data-go-step]")) === 0, "košík B: ukazatel postupu po zaplacení nesedí");
+  });
+
+  scenario("kosik-jiny-panel", async () => {
+    const page = await open({ cart: CART });
+    await page.goto(url("kosik.html", "?varianta=a&krok=pokladna"));
+    await page.evaluate(() => {
+      localStorage.setItem("inzertio-cart", "[]");
+      window.dispatchEvent(new StorageEvent("storage", { key: "inzertio-cart" }));
+    });
+    expect((await text(page, "h1")).toLowerCase() === "košík" && !page.url().includes("krok=") && (await count(page, ".empty-title")) === 1, "košík: vyprázdnění z jiného panelu nevrátilo na prázdný košík");
+    expect((await count(page, "[data-cart-link] .badge")) === 0, "košík: odznak po vyprázdnění z jiného panelu zůstal");
+  });
+
+  scenario("cookies-lista", async () => {
+    const page = await open({ consent: null });
+    await page.goto(url("cookies.html"));
+    await page.press("body", "Escape");
+    await page.waitForSelector(".cookie-banner", { state: "detached" });
+    expect((await page.evaluate(() => localStorage.getItem("inzertio-consent"))) === "rejected", "cookies: Escape neuložil odmítnutí");
+    await page.click("[data-consent-reset]");
+    expect((await count(page, ".cookie-banner:not([data-leaving])")) === 1, "cookies: Změnit nastavení lištu neukázalo");
+    expect(await page.evaluate(() => document.activeElement.dataset.consent === "rejected"), "cookies: fokus po otevření lišty není na prvním tlačítku");
+    await page.click('[data-consent="accepted"]');
+    await page.click("[data-consent-reset]");
+    expect((await count(page, ".cookie-banner:not([data-leaving])")) === 1, "cookies: lišta se neukázala při změně hned po volbě");
+    await page.click('.cookie-banner:not([data-leaving]) [data-consent="accepted"]');
+    expect((await page.evaluate(() => localStorage.getItem("inzertio-consent"))) === "accepted", "cookies: Přijmout vše se neuložilo");
+  });
+
   scenario("morph", async () => {
     const page = await open();
     await page.goto(url("index.html"));
@@ -305,6 +387,33 @@ async function walk({ browser, engine, outDir, only }) {
       if (root.querySelector("input") !== input || input.value !== "rozepsáno") problems.push("rozepsané pole se přepsalo");
       morph(root, html`<section data-key="jiny"></section>`);
       if (root.children.length !== 1 || root.firstElementChild.nodeName !== "SECTION") problems.push("staré prvky se neodstranily");
+      const rows = (ids) => html`<h2>Nadpis</h2><ul>${ids.map((id) => html`<li data-key="r-${id}" class="${id === "b" && "vybraný"}">${id}</li>`)}</ul><p>${0} z ${[1, [2, 3]]}</p>`;
+      morph(root, rows(["a", "b", "c"]));
+      const [, second, third] = root.querySelectorAll("li");
+      const observer = new MutationObserver(() => {});
+      observer.observe(root, { childList: true, subtree: true });
+      morph(root, rows(["b", "c"]));
+      const moved = observer.takeRecords().reduce((n, r) => n + r.addedNodes.length, 0);
+      observer.disconnect();
+      const left = [...root.querySelectorAll("li")];
+      if (left.length !== 2 || left[0] !== second || left[1] !== third) problems.push("odebrání prvního prvku změnilo identitu zbylých");
+      if (root.querySelector("p").textContent !== "0 z 123") problems.push("nula nebo vnořené pole se nevypsaly");
+      if (second.className !== "vybraný" || third.className !== "") problems.push("false v atributu se nevypsalo jako prázdná hodnota");
+      const attrs = String(window.App.attrs({ a: 0, b: false, c: "", d: true, e: '"x"' }));
+      if (attrs !== ' a="0" d e="&quot;x&quot;"') problems.push(`attrs vrátilo ${attrs}`);
+      morph(root, html`<textarea>první</textarea><input type="checkbox" id="volba">`);
+      root.querySelector("textarea").value = "rozepsaná poznámka";
+      root.querySelector("input").checked = true;
+      morph(root, html`<textarea>druhý</textarea><input type="checkbox" id="volba" class="x">`);
+      if (root.querySelector("textarea").value !== "rozepsaná poznámka" || !root.querySelector("input").checked) problems.push("textarea nebo zaškrtnutí se přepsalo");
+      let refused = false;
+      try {
+        morph(root, "<b>řetězec</b>");
+      } catch {
+        refused = true;
+      }
+      if (!refused) problems.push("morph přijal obyčejný řetězec");
+      if (moved !== 0) problems.push(`odebrání prvního prvku přesunulo ${moved} uzlů`);
       root.remove();
       return problems;
     });
@@ -483,17 +592,18 @@ async function walk({ browser, engine, outDir, only }) {
     }
   });
 
-  for (const { name, fn } of scenarios) {
-    if (only && !name.includes(only)) continue;
+  const selected = scenarios.filter(({ name }) => !only || name.includes(only));
+  if (selected.length === 0) fail(`filtr „${only}“ nevybral žádný scénář`);
+  for (const { name, fn } of selected) {
     try {
       await fn();
     } catch (e) {
-      fail(`${name}: scénář spadl: ${e.message.split("\n")[0]}`);
+      fail(`${name}: scénář spadl: ${e.message.split("\n").slice(0, 3).join(" | ")}`);
     } finally {
       await Promise.all(contexts.splice(0).map((context) => context.close()));
     }
   }
-  return { problems, shots };
+  return { problems, shots, skipped };
 }
 
 export function checkLinks() {

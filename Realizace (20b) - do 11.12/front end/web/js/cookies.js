@@ -27,9 +27,9 @@
 
   const show = () => {
     const skip = document.querySelector(".skip-link");
-    if (!skip || document.querySelector(".cookie-banner")) return;
+    if (!skip || document.querySelector(".cookie-banner:not([data-leaving])")) return;
     skip.insertAdjacentHTML("afterend", BANNER);
-    const banner = document.querySelector(".cookie-banner");
+    const banner = document.querySelector(".cookie-banner:not([data-leaving])");
     const root = document.documentElement;
     const observer = new ResizeObserver(() => root.style.setProperty("--cookie-banner-h", `${banner.offsetHeight}px`));
 

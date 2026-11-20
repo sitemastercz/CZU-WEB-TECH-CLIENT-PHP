@@ -11,6 +11,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
   fs.mkdirSync(dir, { recursive: true });
   const result = await run({ engine, outDir: dir, only });
   problems.push(...result.problems);
+  result.skipped.forEach((note) => console.log(`přeskočeno: ${note}`));
   console.log(`${engine}: ${result.shots.size} snímků v ${dir}`);
 }
 if (problems.length) {

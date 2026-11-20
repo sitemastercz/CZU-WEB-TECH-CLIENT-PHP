@@ -38,7 +38,7 @@
     const params = new URLSearchParams(location.search);
     const rawFac = (params.get("fakulta") || "").toLowerCase();
     const startFac = faculties.find((f) => f.code.toLowerCase() === rawFac);
-    const state = { q: params.get("q") || "", fac: startFac ? startFac.code : ALL, max: NO_PRICE_LIMIT, sort: "new", size: PAGE_SIZE };
+    const state = { q: params.get("q") || "", fac: startFac ? startFac.code : ALL, max: NO_PRICE_LIMIT, sort: "new", size: PAGE_SIZE, settled: false };
     const facs = [{ code: ALL, abbr: ALL, name: "Všechny fakulty" }, ...faculties];
     const countIn = (code) => (code === ALL ? books.length : books.filter((b) => b.facCode === code).length);
     const faculty = () => faculties.find((f) => f.code === state.fac);
@@ -80,7 +80,7 @@
               <legend class="h-display filters-title">Fakulta</legend>
               ${facs.map(
                 (f) =>
-                  html`<button type="button" class="fac-btn" data-fac="${f.code}" aria-pressed="${state.fac === f.code}"${A.attrs({ disabled: countIn(f.code) === 0 && state.fac !== f.code })}><span class="fac-btn-text"><span class="fac-btn-code">${f.abbr}</span><span class="fac-btn-name">${f.name}</span></span><span class="meta-text">${countIn(f.code)}</span></button>`,
+                  html`<button type="button" class="fac-btn" data-fac="${f.code}" aria-pressed="${String(state.fac === f.code)}"${A.attrs({ disabled: countIn(f.code) === 0 && state.fac !== f.code })}><span class="fac-btn-text"><span class="fac-btn-code">${f.abbr}</span><span class="fac-btn-name">${f.name}</span></span><span class="meta-text">${countIn(f.code)}</span></button>`,
               )}
             </fieldset>
             <div class="filters-price">
@@ -99,10 +99,10 @@
             </form>
             <span class="sr-only" aria-live="polite" id="cat-count">${A.countBooks(results.length)}</span>
             <div class="sorts" role="group" aria-label="Řazení">
-              ${SORTS.map((o) => html`<button type="button" class="sort-btn" data-sort="${o.key}" aria-pressed="${state.sort === o.key}">${o.label}</button>`)}
+              ${SORTS.map((o) => html`<button type="button" class="sort-btn" data-sort="${o.key}" aria-pressed="${String(state.sort === o.key)}">${o.label}</button>`)}
             </div>
           </div>
-          <div class="cat-main" id="cat-main">${shelf(results)}</div>
+          <div class="cat-main" id="cat-main"${A.attrs({ "data-settled": state.settled })}>${shelf(results)}</div>
         </section>`;
     };
 
@@ -113,7 +113,7 @@
     };
 
     const change = (next) => {
-      Object.assign(state, { size: PAGE_SIZE }, next);
+      Object.assign(state, { size: PAGE_SIZE, settled: true }, next);
       render();
     };
 

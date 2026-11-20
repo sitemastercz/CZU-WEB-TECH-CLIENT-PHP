@@ -62,11 +62,13 @@
 
     const actions = document.getElementById("buy-actions");
     const inCart = () => A.cart.ids().includes(book.id);
-    const initial = inCart();
+    let last = inCart();
+    let changed = false;
 
     const paintActions = () => {
       const added = inCart();
-      const changed = added !== initial;
+      changed = changed || added !== last;
+      last = added;
       A.morph(
         actions,
         html`<button type="button" id="add-to-cart" class="btn ${added ? "btn-accent" : "btn-dark"} btn-lg btn-block${added && changed ? " m-pulse" : ""}">

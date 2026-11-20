@@ -29,11 +29,14 @@
     raw(
       Object.entries(map)
         .filter(([, value]) => value !== false && value !== null && value !== undefined && value !== "")
-        .map(([name, value]) => (value === true ? ` ${name}` : ` ${name}="${esc(value)}"`))
+        .map(([name, value]) => {
+          if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`Neplatný název atributu: ${name}`);
+          return value === true ? ` ${name}` : ` ${name}="${esc(value)}"`;
+        })
         .join(""),
     );
 
-  const keyOf = (node) => (node.nodeType === 1 ? node.getAttribute("data-key") || node.id || null : null);
+  const keyOf = (node) => (node.nodeType === 1 ? node.getAttribute("data-key") || node.getAttribute("id") || null : null);
   const sameKind = (a, b) => a.nodeType === b.nodeType && a.nodeName === b.nodeName;
 
   const INITIAL_ONLY = new Set(["value", "checked"]);
@@ -64,7 +67,17 @@
       const key = keyOf(child);
       if (key) keyed.set(key, child);
     }
-    let current = parent.firstChild;
+    const nextKeys = new Set([...nextParent.children].map(keyOf));
+    const dropGone = (node) => {
+      let kept = node;
+      while (kept && keyOf(kept) && !nextKeys.has(keyOf(kept))) {
+        const gone = kept;
+        kept = kept.nextSibling;
+        parent.removeChild(gone);
+      }
+      return kept;
+    };
+    let current = dropGone(parent.firstChild);
     for (const next of [...nextParent.childNodes]) {
       const key = keyOf(next);
       let match = null;
@@ -79,7 +92,7 @@
       if (!match) {
         parent.insertBefore(next, current);
       } else {
-        if (match === current) current = current.nextSibling;
+        if (match === current) current = dropGone(current.nextSibling);
         else parent.insertBefore(match, current);
         syncNode(match, next);
       }
@@ -95,15 +108,19 @@
   let morphing = false;
 
   const morph = (root, markup) => {
+    if (!(markup instanceof Markup)) throw new TypeError("morph čeká výsledek šablony html.");
     if (morphing) {
       pending.push([root, markup]);
       return;
     }
     morphing = true;
     try {
-      const range = document.createRange();
-      range.selectNodeContents(root);
-      syncChildren(root, range.createContextualFragment(String(markup)));
+      const template = document.createElement("template");
+      template.innerHTML = markup.text;
+      syncChildren(root, template.content);
+    } catch (e) {
+      pending.length = 0;
+      throw e;
     } finally {
       morphing = false;
     }
@@ -124,5 +141,5 @@
     if (el) el.focus();
   };
 
-  window.App = Object.assign(window.App || {}, { esc, raw, html, attrs, morph, clicks, focus });
+  window.App = Object.assign(window.App || {}, { html, attrs, morph, clicks, focus });
 })();

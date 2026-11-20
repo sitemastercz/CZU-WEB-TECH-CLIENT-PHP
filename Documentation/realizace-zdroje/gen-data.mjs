@@ -12,11 +12,20 @@ const departments = new Map(seed.departments.map((d) => [d.slug, d]));
 const facultyByCode = new Map(seed.faculties.map((f) => [f.code, f]));
 const courses = new Map(seed.courses.map((c) => [c.code, c]));
 
+const need = (value, book, what) => {
+  if (value === undefined || value === null) throw new Error(`Kniha ${book.slug}: chybí ${what}.`);
+  return value;
+};
+
+const slugs = new Set();
 const books = seed.books
   .map((b) => {
-    const department = departments.get(b.department);
-    const faculty = facultyByCode.get(department.faculty);
-    const course = courses.get(b.courses[0]);
+    if (slugs.has(b.slug)) throw new Error(`Kniha ${b.slug} je v katalogu dvakrát.`);
+    slugs.add(b.slug);
+    const department = need(departments.get(b.department), b, `katedra ${b.department}`);
+    const faculty = need(facultyByCode.get(department.faculty), b, `fakulta ${department.faculty}`);
+    const course = need(courses.get((b.courses || [])[0]), b, "předmět");
+    need(Number.isFinite(b.list_price_czk) ? b.list_price_czk : null, b, "cena");
     return {
       id: b.slug,
       title: b.title,
@@ -27,11 +36,11 @@ const books = seed.books
       fac: faculty.abbr ?? faculty.code,
       department: department.name,
       price: b.list_price_czk,
-      edition: b.edition,
-      isbn: b.isbn,
-      year: b.published_year,
-      pages: b.pages,
-      description: b.description,
+      edition: b.edition ?? null,
+      isbn: b.isbn ?? null,
+      year: b.published_year ?? null,
+      pages: b.pages ?? null,
+      description: b.description ?? null,
       cover: b.cover_path ? `img/obalky/${b.cover_path}` : null,
     };
   })

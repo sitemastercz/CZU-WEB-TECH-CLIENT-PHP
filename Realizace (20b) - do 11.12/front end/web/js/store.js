@@ -9,7 +9,14 @@
   let cache = null;
   let loadError = "";
   let saveError = "";
-  const notify = () => listeners.forEach((listener) => listener());
+  const notify = () =>
+    listeners.forEach((listener) => {
+      try {
+        listener();
+      } catch (e) {
+        console.error("Změnu košíku se nepodařilo vykreslit.", e);
+      }
+    });
 
   const read = () => {
     if (cache) return cache;
@@ -41,10 +48,10 @@
   };
 
   const reload = () => {
-    const before = JSON.stringify(read());
+    const before = JSON.stringify([read(), loadError]);
     cache = null;
     loadError = "";
-    if (JSON.stringify(read()) !== before) notify();
+    if (JSON.stringify([read(), loadError]) !== before) notify();
   };
 
   window.addEventListener("pageshow", (e) => {

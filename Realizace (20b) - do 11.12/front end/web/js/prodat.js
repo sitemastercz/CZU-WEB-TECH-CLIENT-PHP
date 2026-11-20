@@ -98,7 +98,7 @@
         </div>
         <fieldset class="field">
           <legend class="field-label">FAKULTA</legend>
-          <div class="chip-row">${faculties.map((f) => html`<button type="button" class="chip" data-fac="${f.code}" aria-pressed="${state.fields.fac === f.code}">${f.abbr}</button>`)}</div>
+          <div class="chip-row">${faculties.map((f) => html`<button type="button" class="chip" data-fac="${f.code}" aria-pressed="${String(state.fields.fac === f.code)}">${f.abbr}</button>`)}</div>
         </fieldset>
       </div>`;
 
@@ -207,7 +207,7 @@
 
     main.addEventListener("focusout", (e) => {
       const key = e.target.matches("[data-price]") ? "price" : e.target.dataset.field;
-      if (!key) return;
+      if (!key || state.step !== 1) return;
       state.form.touched[key] = true;
       render();
     });

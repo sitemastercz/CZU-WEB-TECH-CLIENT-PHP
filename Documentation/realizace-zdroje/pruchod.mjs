@@ -12,18 +12,21 @@ const CART = ["biochemie", "agrochemie"];
 
 const url = (file, query = "") => pathToFileURL(path.join(WEB, file)).href + query;
 
-export async function run({ engine = "chromium", outDir }) {
+export async function run({ engine = "chromium", outDir, only }) {
   const browser = await ENGINES[engine].launch();
   try {
-    return await walk({ browser, engine, outDir });
+    return await walk({ browser, engine, outDir, only });
   } finally {
     await browser.close();
   }
 }
 
-async function walk({ browser, engine, outDir }) {
+async function walk({ browser, engine, outDir, only }) {
   const problems = [];
   const shots = new Map();
+  const scenarios = [];
+  const contexts = [];
+  const scenario = (name, fn) => scenarios.push({ name, fn });
   const fail = (message) => problems.push(`[${engine}] ${message}`);
   const expect = (ok, message) => {
     if (!ok) fail(message);
@@ -41,6 +44,7 @@ async function walk({ browser, engine, outDir }) {
       },
       { consent, cart, rawCart },
     );
+    contexts.push(context);
     const page = await context.newPage();
     page.setDefaultTimeout(5000);
     if (clock) await page.clock.install();
@@ -65,7 +69,7 @@ async function walk({ browser, engine, outDir }) {
   const count = (page, selector) => page.locator(selector).count();
   const focusedId = (page) => page.evaluate(() => document.activeElement && document.activeElement.id);
 
-  {
+  scenario("uvod", async () => {
     const page = await open({ consent: null });
     await page.goto(url("index.html"));
     expect((await count(page, ".cookie-banner")) === 1, "úvod: lišta cookies se nezobrazila");
@@ -83,10 +87,9 @@ async function walk({ browser, engine, outDir }) {
     await page.click(".hero .search-btn");
     await page.waitForURL(/katalog\.html\?q=biochemie/);
     expect((await count(page, ".books-cat .book")) > 0, "katalog: hledání z úvodu nic nenašlo");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("katalog", async () => {
     const page = await open();
     await page.goto(url("katalog.html"));
     expect((await count(page, ".books-cat .book")) === 24, "katalog: první stránka nemá 24 knih");
@@ -113,10 +116,9 @@ async function walk({ browser, engine, outDir }) {
     expect(capped.length > 0 && capped.every((p) => parseInt(p) <= 50), "katalog: filtr ceny pustil dražší knihu");
     await page.click('[data-fac="TF"]');
     expect((await text(page, ".empty span")) === "Na tyhle filtry teď nic nemáme. Zkus uvolnit cenu nebo fakultu.", "katalog: chybí prázdný stav filtrů");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("detail-a-pridani", async () => {
     const page = await open();
     await page.goto(url("kniha.html", "?id=biochemie"));
     expect((await text(page, "h1")).toLowerCase() === "biochemie", "detail: nadpis knihy nesedí");
@@ -129,10 +131,9 @@ async function walk({ browser, engine, outDir }) {
     await page.click('#buy-actions a[href="kosik.html"]');
     await page.waitForURL(/kosik\.html/);
     expect((await count(page, "[data-remove]")) === 2, "košík: knihy přidané v detailu se nepřenesly");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("nakup-varianta-a", async () => {
     const page = await open({ cart: CART, clock: true });
     await page.goto(url("kosik.html", "?varianta=a"));
     expect((await count(page, ".cart-list > li")) === 2, "košík A: nejsou 2 knihy");
@@ -198,17 +199,15 @@ async function walk({ browser, engine, outDir }) {
     expect((await text(page, "h1")).toLowerCase() === "zaplaceno", "platba: tlačítko Zpět po zaplacení opustilo potvrzení");
     await page.goto(url("kosik.html", "?varianta=a&krok=pokladna"));
     expect((await text(page, "h1")).toLowerCase() === "košík" && !page.url().includes("krok="), "pokladna: prázdný košík nevrátil na první krok");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("primy-vstup-na-platbu", async () => {
     const page = await open({ cart: CART });
     await page.goto(url("kosik.html", "?varianta=a&krok=platba"));
     expect((await text(page, "h1")).toLowerCase() === "pokladna" && page.url().includes("krok=pokladna"), "platba: přímý vstup bez pokladny nevrátil na pokladnu");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("kosik-varianta-b", async () => {
     const page = await open({ cart: CART });
     await page.goto(url("kosik.html", "?varianta=b"));
     expect((await count(page, ".ab-table tbody tr")) === 2, "košík B: tabulka nemá 2 knihy");
@@ -225,10 +224,9 @@ async function walk({ browser, engine, outDir }) {
     expect((await text(page, "h1")).toLowerCase() === "košík", "košík B: návrat přes postupový pruh nefunguje");
     await page.goto(url("kosik.html"));
     expect((await page.evaluate(() => document.documentElement.dataset.abKosik)) === "b", "A/B: vynucená varianta B se neuložila");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("ab-prideleni", async () => {
     const page = await open();
     const seen = new Set();
     await page.goto(url("kosik.html"));
@@ -250,42 +248,41 @@ async function walk({ browser, engine, outDir }) {
     expect(await page.isDisabled("#cart-next"), "košík: tlačítko pokračování není u prázdného košíku vypnuté");
     await page.goto(url("kosik.html", "?varianta=a"));
     await shot(page, "kosik-prazdny");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("kosik-poskozene-uloziste", async () => {
     const page = await open({ rawCart: "{poškozeno", allow: /Košík se nepodařilo načíst/ });
     await page.goto(url("kosik.html", "?varianta=a"));
     expect((await text(page, ".flow-main [role=alert]")) === "Chyba: Uložený košík se nepodařilo načíst. Přidej knihy znovu.", "košík: chybí hláška o poškozeném úložišti");
     await shot(page, "kosik-chyba-uloziste");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("kosik-neznama-kniha", async () => {
     const page = await open({ cart: ["neznama-kniha", "biochemie"] });
     await page.goto(url("kosik.html", "?varianta=a"));
     expect((await count(page, ".cart-list > li")) === 1, "košík: neznámá kniha se neodebrala");
     expect((await text(page, "[data-cart-link] .badge")).startsWith("1"), "košík: odznak počítá neznámou knihu");
     expect((await page.evaluate(() => localStorage.getItem("inzertio-cart"))) === '["biochemie"]', "košík: neznámá kniha zůstala v úložišti");
-    await page.context().close();
-  }
+  });
 
-  for (const width of [768, 1024]) {
-    const page = await open({ cart: CART, viewport: { width, height: 900 } });
-    await page.goto(url("kosik.html", "?varianta=b"));
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `košík B ${width} px: stránka přetéká do šířky`);
-    await page.context().close();
-  }
+  scenario("kosik-b-tablet", async () => {
+    for (const width of [768, 1024]) {
+      const page = await open({ cart: CART, viewport: { width, height: 900 } });
+      await page.goto(url("kosik.html", "?varianta=b"));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `košík B ${width} px: stránka přetéká do šířky`);
+    }
+  });
 
-  for (const variant of ["a", "b"]) {
-    const page = await open({ cart: CART, viewport: MOBILE });
-    await page.goto(url("kosik.html", `?varianta=${variant}`));
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `košík ${variant.toUpperCase()} mobil: stránka přetéká do šířky`);
-    await shot(page, `kosik-${variant}-mobil`);
-    await page.context().close();
-  }
+  scenario("kosik-mobil", async () => {
+    for (const variant of ["a", "b"]) {
+      const page = await open({ cart: CART, viewport: MOBILE });
+      await page.goto(url("kosik.html", `?varianta=${variant}`));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `košík ${variant.toUpperCase()} mobil: stránka přetéká do šířky`);
+      await shot(page, `kosik-${variant}-mobil`);
+    }
+  });
 
-  {
+  scenario("prodej", async () => {
     const page = await open();
     await page.goto(url("prodat.html"));
     expect((await count(page, "[data-pick]")) === 4, "prodej: nejsou 4 často prodávané knihy");
@@ -316,10 +313,9 @@ async function walk({ browser, engine, outDir }) {
     expect((await text(page, "h1")).toLowerCase() === "hotovo", "prodej: třetí krok se nejmenuje Hotovo");
     expect((await text(page, ".sell-text")).startsWith("Statistika pro ekonomy za 250 Kč je v katalogu."), "prodej: potvrzení nesedí");
     await shot(page, "prodat-3");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("ucet", async () => {
     const page = await open();
     await page.goto(url("ucet.html"));
     await shot(page, "ucet");
@@ -340,10 +336,9 @@ async function walk({ browser, engine, outDir }) {
     expect((await text(page, "#settings-status")) === "Nastavení je uložené.", "účet: uložení nastavení nedalo potvrzení");
     await page.goBack();
     expect((await text(page, ".acc-title")).toLowerCase() === "moje knihy", "účet: tlačítko zpět nevrátilo záložku");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("nenalezeno-a-staticke-stranky", async () => {
     const page = await open();
     await page.goto(url("kniha.html", "?id=neexistuje"));
     expect((await text(page, "h1")).toLowerCase() === "stránka nenalezena", "404: neznámá kniha neukázala stránku nenalezeno");
@@ -354,38 +349,46 @@ async function walk({ browser, engine, outDir }) {
       await page.goto(url(file));
       expect((await count(page, "h1")) === 1, `${file}: chybí nadpis`);
     }
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("chyba-dat", async () => {
     const page = await open({ allow: /Chyba stránky|Data katalogu/ });
     await page.addInitScript(() => Object.defineProperty(window, "CATALOG", { get: () => undefined, set: () => {} }));
     await page.goto(url("katalog.html"));
     expect((await text(page, "h1")).toLowerCase() === "něco se pokazilo", "chyba: výpadek dat neukázal chybovou stránku");
     expect((await count(page, "#error-retry")) === 1, "chyba: chybí tlačítko Zkusit znovu");
     await shot(page, "chyba");
-    await page.context().close();
-  }
+  });
 
-  {
+  scenario("bez-javascriptu", async () => {
     const page = await open({ js: false });
     await page.goto(url("katalog.html"));
     expect((await text(page, ".no-js")).startsWith("Tahle stránka potřebuje zapnutý JavaScript."), "bez JS: chybí upozornění");
     await shot(page, "bez-js");
-    await page.context().close();
-  }
+  });
 
-  for (const [file, name] of [
-    ["index.html", "uvod-mobil"],
-    ["katalog.html", "katalog-mobil"],
-  ]) {
-    const page = await open({ viewport: MOBILE });
-    await page.goto(url(file));
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${file} mobil: stránka přetéká do šířky`);
-    await shot(page, name);
-    await page.context().close();
-  }
+  scenario("mobil-uvod-a-katalog", async () => {
+    for (const [file, name] of [
+      ["index.html", "uvod-mobil"],
+      ["katalog.html", "katalog-mobil"],
+    ]) {
+      const page = await open({ viewport: MOBILE });
+      await page.goto(url(file));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${file} mobil: stránka přetéká do šířky`);
+      await shot(page, name);
+    }
+  });
 
+  for (const { name, fn } of scenarios) {
+    if (only && !name.includes(only)) continue;
+    try {
+      await fn();
+    } catch (e) {
+      fail(`${name}: scénář spadl: ${e.message.split("\n")[0]}`);
+    } finally {
+      await Promise.all(contexts.splice(0).map((context) => context.close()));
+    }
+  }
   return { problems, shots };
 }
 

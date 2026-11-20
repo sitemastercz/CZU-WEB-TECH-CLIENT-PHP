@@ -3,12 +3,13 @@ import os from "node:os";
 import path from "node:path";
 import { checkLinks, run } from "./pruchod.mjs";
 
-const outDir = process.argv[2] ? path.resolve(process.argv[2]) : fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "realizace-"));
+const [outArg, only] = process.argv.slice(2);
+const outDir = outArg ? path.resolve(outArg) : fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "realizace-"));
 const problems = checkLinks();
 for (const engine of ["chromium", "firefox", "webkit"]) {
   const dir = path.join(outDir, engine);
   fs.mkdirSync(dir, { recursive: true });
-  const result = await run({ engine, outDir: dir });
+  const result = await run({ engine, outDir: dir, only });
   problems.push(...result.problems);
   console.log(`${engine}: ${result.shots.size} snímků v ${dir}`);
 }

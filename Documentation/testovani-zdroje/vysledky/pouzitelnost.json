@@ -1,6 +1,6 @@
 {
  "date": "2026-11-20",
- "commit": "4fda7d3",
+ "commit": "cda8ffa",
  "tasks": [
   {
    "name": "Najít skripta podle kódu předmětu a otevřít detail",
@@ -184,6 +184,58 @@
   },
   {
    "device": "mobil 390 × 844",
+   "books": 3,
+   "variant": "b",
+   "buttonTop": 1054,
+   "buttonVisible": false,
+   "buttonVisiblePart": 0,
+   "totalVisible": false,
+   "buttonHeight": 92,
+   "buttonLines": 2,
+   "pageHeight": 1931,
+   "words": 110
+  },
+  {
+   "device": "mobil 390 × 664",
+   "books": 1,
+   "variant": "a",
+   "buttonTop": 913,
+   "buttonVisible": false,
+   "buttonVisiblePart": 0,
+   "totalVisible": false,
+   "buttonHeight": 67,
+   "buttonLines": 1,
+   "pageHeight": 1359,
+   "words": 69
+  },
+  {
+   "device": "mobil 390 × 664",
+   "books": 1,
+   "variant": "b",
+   "buttonTop": 706,
+   "buttonVisible": false,
+   "buttonVisiblePart": 0,
+   "totalVisible": false,
+   "buttonHeight": 92,
+   "buttonLines": 2,
+   "pageHeight": 1583,
+   "words": 90
+  },
+  {
+   "device": "mobil 390 × 664",
+   "books": 3,
+   "variant": "a",
+   "buttonTop": 1309,
+   "buttonVisible": false,
+   "buttonVisiblePart": 0,
+   "totalVisible": false,
+   "buttonHeight": 67,
+   "buttonLines": 1,
+   "pageHeight": 1755,
+   "words": 92
+  },
+  {
+   "device": "mobil 390 × 664",
    "books": 3,
    "variant": "b",
    "buttonTop": 1054,

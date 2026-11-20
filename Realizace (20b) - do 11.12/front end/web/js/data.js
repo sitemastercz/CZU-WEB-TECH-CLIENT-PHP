@@ -52,7 +52,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 230,
    "description": "Klíčová slova: Chemie, chemické disciplíny, Obecná a anorganická chemie, Atomy, Periodický systém prvků, Molekuly, Chemické reakce, Organická chemie a biochemie, Organické sloučeniny, Základní organické látky a jejich názvosloví, Energetika biochemických procesů, Agronomické využití chemických látek, Pesticidy, Minerální hnojiva",
-   "cover": "img/obalky/agrochemie.webp"
+   "cover": "img/obalky/agrochemie.webp",
+   "condition": "Jako nová",
+   "seller": "Tereza N."
   },
   {
    "id": "agrochemie-cviceni",
@@ -69,7 +71,9 @@ window.CATALOG = {
    "year": 2011,
    "pages": 130,
    "description": "Klíčová slova: Anorganické názvosloví, Chemické rovnice, Organické názvosloví, Chemické výpočty",
-   "cover": "img/obalky/agrochemie-cviceni.webp"
+   "cover": "img/obalky/agrochemie-cviceni.webp",
+   "condition": "Zachovalá",
+   "seller": "Jakub K."
   },
   {
    "id": "aplikovana-meteorologie-i-historie-a-soucasnost-cas-a-kalendare",
@@ -86,7 +90,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 40,
    "description": "Klíčová slova: Historie meteorologie a klimatologie, Současnost, Meteorologie, Klimatologie, Fenologie, Vývoj meteorologických poznání, Informace meteorologické a klimatologické, Zdroje informací, Mezinárodní spolupráce, Čas, Termíny měření a pozorování, Hranice data, Kalendář, Epocha, éra, letopočet, Roční období",
-   "cover": "img/obalky/aplikovana-meteorologie-i-historie-a-soucasnost-cas-a-kalendare.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-i-historie-a-soucasnost-cas-a-kalendare.webp",
+   "condition": "Používaná",
+   "seller": "Anna S."
   },
   {
    "id": "aplikovana-meteorologie-ii-atmosfera-zeme",
@@ -103,7 +109,9 @@ window.CATALOG = {
    "year": 2007,
    "pages": 24,
    "description": "Klíčová slova: Atmosféra země, Chemické složení atmosféry, Základní fyzikální vlastnosti atmosféry a její vertikální struktura, Troposféra, Stratosféra, Ozonosféra, Ionosféra, Horizontální členění troposféry – vzduchové hmoty",
-   "cover": "img/obalky/aplikovana-meteorologie-ii-atmosfera-zeme.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-ii-atmosfera-zeme.webp",
+   "condition": "Poškozená",
+   "seller": "Martin D."
   },
   {
    "id": "aplikovana-meteorologie-iii-tlak-vzduchu-a-tlakove-utvary",
@@ -120,7 +128,9 @@ window.CATALOG = {
    "year": 2007,
    "pages": 40,
    "description": "Klíčová slova: Tlak vzduchu a tlakové útvary, Tlakové níže – cyklony a tlakové výše- anticyklony",
-   "cover": "img/obalky/aplikovana-meteorologie-iii-tlak-vzduchu-a-tlakove-utvary.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-iii-tlak-vzduchu-a-tlakove-utvary.webp",
+   "condition": "Jako nová",
+   "seller": "Eliška V."
   },
   {
    "id": "aplikovana-meteorologie-iv-zareni-sluncezeme-a-atmosfery",
@@ -137,7 +147,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 44,
    "description": "Klíčová slova: Definice a základní pojmy Slunce jako zdroj zářivé energie Země a atmosféra jako zdroj záření Energetické účinky záření – radiační bilance Skleníkový efekt atmosféry Účinky zářivé energie na živé organismy Osvětlení Biočas a biorytmy",
-   "cover": "img/obalky/aplikovana-meteorologie-iv-zareni-sluncezeme-a-atmosfery.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-iv-zareni-sluncezeme-a-atmosfery.webp",
+   "condition": "Zachovalá",
+   "seller": "Tereza N."
   },
   {
    "id": "aplikovana-meteorologie-v-bilance-tepla-na-aktivnim-povrchu-teplota-pudy-vzduchu-a-vody",
@@ -154,7 +166,9 @@ window.CATALOG = {
    "year": 2009,
    "pages": 46,
    "description": "Klíčová slova: Aktivní povrch, Teplo a teplota, Teplota půdy, Teplota vzduchu, Teplota vody",
-   "cover": "img/obalky/aplikovana-meteorologie-v-bilance-tepla-na-aktivnim-povrchu-teplota-pudy-vzduchu-a-vody.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-v-bilance-tepla-na-aktivnim-povrchu-teplota-pudy-vzduchu-a-vody.webp",
+   "condition": "Používaná",
+   "seller": "Jakub K."
   },
   {
    "id": "aplikovana-meteorologie-vi-voda-v-atmosferevyparvlhkost-vzduchupudy-a-materialu",
@@ -171,7 +185,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 40,
    "description": "Klíčová slova: Rovnovážný stav mezi fázemi vody, Hydrologický cyklus, Výpar vody – evaporace, Vlhkost vzduchu, Rovnovážná vlhkost materiálu",
-   "cover": "img/obalky/aplikovana-meteorologie-vi-voda-v-atmosferevyparvlhkost-vzduchupudy-a-materialu.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-vi-voda-v-atmosferevyparvlhkost-vzduchupudy-a-materialu.webp",
+   "condition": "Poškozená",
+   "seller": "Anna S."
   },
   {
    "id": "aplikovana-meteorologie-xi-mikroklima-staji",
@@ -188,7 +204,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 32,
    "description": "Klíčová slova: Časoprostorové kategorie klimatu, Složení stájového vzduchu, Termický režim interiéru, Teplota vzduchu ve stáji, Vlhkost vzduchu ve stáji, Větrání stájí, Osvětlení stájí a výběhů, Stáj jako pracoviště člověka",
-   "cover": "img/obalky/aplikovana-meteorologie-xi-mikroklima-staji.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-xi-mikroklima-staji.webp",
+   "condition": "Jako nová",
+   "seller": "Martin D."
   },
   {
    "id": "aplikovana-meteorologie-xii-mikroklima-pracovniho-a-obytneho-prostredi",
@@ -205,7 +223,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 36,
    "description": "Klíčová slova: Základní hygienické požadavky na mikroklima pracovního prostředí, Prach v ovzduší bytů a pracovišť, Teplo a chlad, Osvětlení, Hluk v pracovním a životním prostředí",
-   "cover": "img/obalky/aplikovana-meteorologie-xii-mikroklima-pracovniho-a-obytneho-prostredi.webp"
+   "cover": "img/obalky/aplikovana-meteorologie-xii-mikroklima-pracovniho-a-obytneho-prostredi.webp",
+   "condition": "Zachovalá",
+   "seller": "Eliška V."
   },
   {
    "id": "biochemie",
@@ -222,7 +242,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 180,
    "description": "Klíčová slova: Biochemie Látkové složení organismů Peptidy a proteiny Biochemické reakce Enzymová katalysa Topochemie buňky Metabolismus Fotosynthesa Zápis genetické informace, genetický kód Viry Hormony Integrace metabolismu",
-   "cover": "img/obalky/biochemie.webp"
+   "cover": "img/obalky/biochemie.webp",
+   "condition": "Používaná",
+   "seller": "Tereza N."
   },
   {
    "id": "chemie-i",
@@ -239,7 +261,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 212,
    "description": "Klíčová slova: Struktura látek, Chemická reakce a zákonitosti jejího průběhu, Rovnováhy v roztocích elektrolytů, Disperzní soustavy, Chemie vybraných prvků – vodík, kyslík, halogeny, síra, dusík, fosfor, uhlík, křemík, kovové prvky, Minerální hnojiva, Chemické a instrumentální metody analytické chemie",
-   "cover": "img/obalky/chemie-i.webp"
+   "cover": "img/obalky/chemie-i.webp",
+   "condition": "Poškozená",
+   "seller": "Jakub K."
   },
   {
    "id": "chemie-ii",
@@ -256,7 +280,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 224,
    "description": "Klíčová slova: Charakteristika organických sloučenin, Základní typy reakcí, Uhlovodíky, Halogenderiváty, Organické sloučeniny síry, Dusíkaté sloučeniny a sloučeniny fosforu, arsenu , boru a křemíku, Sloučeniny s kyslíkem, Di – a oligofukční látky, Přírodní látky, Nepolárně extrahované látky, Sacharidy, Nukleové kyseliny, Bílkoviny, Terpenoidy, Alkaloidy, Polyfenolické sloučeniny, Barviva, Vitaminy, Technické sloučeniny, Plasty, Pesticidy",
-   "cover": "img/obalky/chemie-ii.webp"
+   "cover": "img/obalky/chemie-ii.webp",
+   "condition": "Jako nová",
+   "seller": "Anna S."
   },
   {
    "id": "chov-drubeze-i",
@@ -273,7 +299,9 @@ window.CATALOG = {
    "year": 2011,
    "pages": 144,
    "description": "Klíčová slova: Úvod Vejce a snáška drůbeže Základy produkce masa Základy produkce peří Základy reprodukce a líhnutí Základy šlechtění Vybrané zásady chovu a výživy drůbeže Drůbeží trus a jeho zpracování",
-   "cover": "img/obalky/chov-drubeze-i.webp"
+   "cover": "img/obalky/chov-drubeze-i.webp",
+   "condition": "Zachovalá",
+   "seller": "Martin D."
   },
   {
    "id": "chov-drubeze-ii",
@@ -290,7 +318,9 @@ window.CATALOG = {
    "year": 2019,
    "pages": 126,
    "description": "určeno pro posluchače magisterského studia oboru Živočišná produkce ČZU v Praze a oboru Zootechnika Mendelovy univerzity v Brně",
-   "cover": "img/obalky/chov-drubeze-ii.webp"
+   "cover": "img/obalky/chov-drubeze-ii.webp",
+   "condition": "Používaná",
+   "seller": "Eliška V."
   },
   {
    "id": "chov-zvirat",
@@ -307,7 +337,9 @@ window.CATALOG = {
    "year": 2013,
    "pages": 289,
    "description": "Klíčová slova: Úvod Chov skotu Chov skotu v ČR a v EU Užitkové vlastnosti skotu a jejich hodnocení Užitkové typy a hlavní plemena skotu Základy řízení chovu skotu Chov dojeného skotu Chov masného skotu – systém chovu krav bez tržní produkce mléka Chov prasat Význam chovu prasat Typologie a plemena prasat Plemenářské práce a hybridizace v chovu prasat Užitkové vlastnosti prasat Výživa prasat Odpady a kejda v chovu prasat Technika a technologie chovu prasat Ekonomika v chovu prasat Chov drůbeže Význam chovu drůbeže Význam drůbežích produktů pro lidskou výživu Přehled chovaných druhů drůbeže Snáška a produkce vajec Masná produkce Produkce peří Chov nejvýznamnějších druhů drůbeže Ekonomika chovu drůbeže Chov ovcí a koz Význam chovu ovcí Současný stav a perspektivy chovu ovcí Plemena ovcí v ČR a nejvýznamnější světová plemena Plodnost ovcí Mléčná užitkovost ovcí Ovčí produkty – produkce masa Vlnařská užitkovost ovcí Produkce ovčích kožek Technika chovu ovcí Zootechnická opatření při ošetřování ovcí během roku Ekonomika chovu ovcí Význam chovu koz Plemena koz Mléčná produkce Masná produkce Produkce srsti a zpracování kožek Chov koní Význam koní Zevnějšek koně Popisování koní Mechanika pohybu Výkonnostní činitelé Plemena koní Organizace chovu koní v České republice Reprodukce koní Odchov hříbat Požadavky na ustájení koní Pastva hříbat a koní Základy péče, ošetřování a krmení koní Bezpečnost práce při chovu koní Využití koní v současnosti",
-   "cover": "img/obalky/chov-zvirat.webp"
+   "cover": "img/obalky/chov-zvirat.webp",
+   "condition": "Poškozená",
+   "seller": "Tereza N."
   },
   {
    "id": "cviceni-z-chemie",
@@ -324,7 +356,9 @@ window.CATALOG = {
    "year": 2014,
    "pages": 84,
    "description": "Názvosloví anorganických sloučenin, Chemické reakce a stechiometrické výpočty, Roztoky, Síra, Chelatometrie, stanovení tvrdosti vody, Teplotní roztažnost kapalin, Návody ke cvičení, Laboratorní pomůcky, První pomoc v chemické laboratoři - obecné zásady, Protokoly ze cvičení",
-   "cover": "img/obalky/cviceni-z-chemie.webp"
+   "cover": "img/obalky/cviceni-z-chemie.webp",
+   "condition": "Jako nová",
+   "seller": "Jakub K."
   },
   {
    "id": "cviceni-z-chemie-i",
@@ -341,7 +375,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 130,
    "description": "Klíčová slova: Názvosloví anorganických sloučenin, Základní chemické pojmy, Chemické rovnice, Stechiometrické výpočty, Roztoky, Elektrolytická disociace, hydrolýza solí, výpočty pH, Výpočty v analytické chemii, Laboratorní práce",
-   "cover": "img/obalky/cviceni-z-chemie-i.webp"
+   "cover": "img/obalky/cviceni-z-chemie-i.webp",
+   "condition": "Zachovalá",
+   "seller": "Anna S."
   },
   {
    "id": "cviceni-z-chemie-ii-organicke",
@@ -358,7 +394,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 220,
    "description": "Určeno studentům ČZU i ostatním studentům organické chemie",
-   "cover": "img/obalky/cviceni-z-chemie-ii-organicke.webp"
+   "cover": "img/obalky/cviceni-z-chemie-ii-organicke.webp",
+   "condition": "Používaná",
+   "seller": "Martin D."
   },
   {
    "id": "cviceni-z-fyziologie-rostlin-pracovni-sesit",
@@ -375,7 +413,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 95,
    "description": "Klíčová slova: Fyzikálně-chemické vlastnosti rostlinné buňky, Úloha minerálních látek v metabolizmu rostlin, Vodní provoz rostlin, Fotosyntéza, Dýchání rostlin, Růst a celistvost rostlin, Pohyby rostlin, Rostlinné explantáty",
-   "cover": "img/obalky/cviceni-z-fyziologie-rostlin-pracovni-sesit.webp"
+   "cover": "img/obalky/cviceni-z-fyziologie-rostlin-pracovni-sesit.webp",
+   "condition": "Poškozená",
+   "seller": "Eliška V."
   },
   {
    "id": "cviceni-z-obecne-genetiky",
@@ -392,7 +432,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 118,
    "description": "Klíčová slova: Základy molekulární genetiky, Cytologie a karyologie, Mendelismus, Genové interakce, Ověření skutečných štěpných poměrů, Genová vazby, Genetika, Heritabilita, Inzucht – inbreeding, Heteróze",
-   "cover": "img/obalky/cviceni-z-obecne-genetiky.webp"
+   "cover": "img/obalky/cviceni-z-obecne-genetiky.webp",
+   "condition": "Jako nová",
+   "seller": "Tereza N."
   },
   {
    "id": "cviceni-z-paliv-a-maziv",
@@ -409,7 +451,9 @@ window.CATALOG = {
    "year": 2013,
    "pages": 107,
    "description": "Klíčová slova: Tuhá paliva a jejich rozbor Kapalná paliva a jejich rozbor Mazací oleje Plastická maziva a jejich laboratorní zkoušení Látky provozní a jejich zkoušení Tribotechnická diagnostika v zemědělské praxi Návod a metodika T.D.P systému se zaměřením na zemědělskou techniku Metodika zpracování dat získaných na základě TDP systému Příloha",
-   "cover": "img/obalky/cviceni-z-paliv-a-maziv.webp"
+   "cover": "img/obalky/cviceni-z-paliv-a-maziv.webp",
+   "condition": "Zachovalá",
+   "seller": "Jakub K."
   },
   {
    "id": "cviceni-ze-zoologie",
@@ -426,7 +470,9 @@ window.CATALOG = {
    "year": 2015,
    "pages": 60,
    "description": "Klíčová slova: Systematický přehled živočichů České republiky, Úplný seznam obratlovců fauny České republiky, Zvláště chráněné druhy živočichů Čeké republiky, Přehled studijní literatury",
-   "cover": "img/obalky/cviceni-ze-zoologie.webp"
+   "cover": "img/obalky/cviceni-ze-zoologie.webp",
+   "condition": "Používaná",
+   "seller": "Anna S."
   },
   {
    "id": "ekotoxikologie",
@@ -443,7 +489,9 @@ window.CATALOG = {
    "year": 2009,
    "pages": 172,
    "description": "Klíčová slova: Toxikologie, její rozdělení a vymezení pojmů Interakce toxických látek s organismem Osud toxické látky v organismu Toxické látky v životním prostředí Základy analytické toxikologie Predikční toxikologie",
-   "cover": "img/obalky/ekotoxikologie.webp"
+   "cover": "img/obalky/ekotoxikologie.webp",
+   "condition": "Poškozená",
+   "seller": "Martin D."
   },
   {
    "id": "encyklopedie-picninarstvi",
@@ -460,7 +508,9 @@ window.CATALOG = {
    "year": 2016,
    "pages": 158,
    "description": "Klíčová slova: Význam a uplatnění pícních porostů, Vojtěška setá, Jetel luční, Ostatní jeteloviny, Trávy, Jetelovinotravní směsi na orné půdě, Jednoleté pícniny, Travní porosty, louky a pastviny, Konzervace a skladování píce, Trávníky",
-   "cover": "img/obalky/encyklopedie-picninarstvi.webp"
+   "cover": "img/obalky/encyklopedie-picninarstvi.webp",
+   "condition": "Jako nová",
+   "seller": "Eliška V."
   },
   {
    "id": "fyziologie-rostlin",
@@ -477,7 +527,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 160,
    "description": "Klíčová slova: Základní struktura a funkce rostlinné buňky Vodní režim rostlin Minerální výživa rostlin Fotosyntéza Dýchání rostlin Růst a vývoj rostlin Pohyby rostlin",
-   "cover": "img/obalky/fyziologie-rostlin.webp"
+   "cover": "img/obalky/fyziologie-rostlin.webp",
+   "condition": "Zachovalá",
+   "seller": "Tereza N."
   },
   {
    "id": "genetika-se-zaklady-biometriky",
@@ -494,7 +546,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 126,
    "description": "Klíčová slova: Molekulární základy genetiky, Cytogenetika, Monohybridní křížení, Pravděpodobnost a genetická prognóza, Genové interakce, Vazba vloh, Dědičnost a pohlaví, Základní statistické charakteristiky",
-   "cover": "img/obalky/genetika-se-zaklady-biometriky.webp"
+   "cover": "img/obalky/genetika-se-zaklady-biometriky.webp",
+   "condition": "Používaná",
+   "seller": "Jakub K."
   },
   {
    "id": "hydrogeology-for-natural-resources-and-the-environment",
@@ -511,7 +565,9 @@ window.CATALOG = {
    "year": 2005,
    "pages": 139,
    "description": "Klíčová slova: Pores and grand water – Flow in pores Determination of hydraulic conductivity and permeability Unsteady ground water flow Flow to wells and boreholes Fractures and ground water Ground water in cavities, tubes, tunnels Hydrogeological characteristics of rocks Hydrogeological structures and discharge of ground water Environmental aspects of hydrogeology",
-   "cover": "img/obalky/hydrogeology-for-natural-resources-and-the-environment.webp"
+   "cover": "img/obalky/hydrogeology-for-natural-resources-and-the-environment.webp",
+   "condition": "Poškozená",
+   "seller": "Anna S."
   },
   {
    "id": "hygiena-a-zdravotni-nezavadnost-potravin",
@@ -528,7 +584,9 @@ window.CATALOG = {
    "year": null,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/hygiena-a-zdravotni-nezavadnost-potravin.webp"
+   "cover": "img/obalky/hygiena-a-zdravotni-nezavadnost-potravin.webp",
+   "condition": "Jako nová",
+   "seller": "Martin D."
   },
   {
    "id": "informacni-systemy-v-podnikove-praxi",
@@ -545,7 +603,9 @@ window.CATALOG = {
    "year": 2017,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/informacni-systemy-v-podnikove-praxi.webp"
+   "cover": "img/obalky/informacni-systemy-v-podnikove-praxi.webp",
+   "condition": "Zachovalá",
+   "seller": "Eliška V."
   },
   {
    "id": "integrovane-dopravni-systemy",
@@ -562,7 +622,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 120,
    "description": "Klíčová slova: Principy IDS Právní prostředí IDS Kvalita služby v IDS Struktura a tvorba IDS Integrace Technická základna IDS Marketing a plánovaní v IDS Dopravní technologie IDS Informační technologie v IDS Ekonomika v IDS Vzdělávaní, osvěta a komunikace v IDS Příklady stávajícich IDS",
-   "cover": "img/obalky/integrovane-dopravni-systemy.webp"
+   "cover": "img/obalky/integrovane-dopravni-systemy.webp",
+   "condition": "Používaná",
+   "seller": "Tereza N."
   },
   {
    "id": "mesto-jeho-prostory-a-usporadani",
@@ -579,7 +641,9 @@ window.CATALOG = {
    "year": null,
    "pages": null,
    "description": "Skripta se zabývají vývojem městských struktur a uspořádáním hlavních funkčních ploch měst, zejména těch, které se stávají předmětem činnosti krajinářského a zahradního architekta. V příloze dokumentují příklady úprav městských prostorů, které byly výsledkem architektonických soutěží.",
-   "cover": "img/obalky/mesto-jeho-prostory-a-usporadani.webp"
+   "cover": "img/obalky/mesto-jeho-prostory-a-usporadani.webp",
+   "condition": "Poškozená",
+   "seller": "Jakub K."
   },
   {
    "id": "mikrobiologie-pracovni-sesit",
@@ -596,7 +660,9 @@ window.CATALOG = {
    "year": 2015,
    "pages": 83,
    "description": null,
-   "cover": "img/obalky/mikrobiologie-pracovni-sesit.webp"
+   "cover": "img/obalky/mikrobiologie-pracovni-sesit.webp",
+   "condition": "Jako nová",
+   "seller": "Anna S."
   },
   {
    "id": "mikrobiologie-1-cast",
@@ -613,7 +679,9 @@ window.CATALOG = {
    "year": 2015,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/mikrobiologie-1-cast.webp"
+   "cover": "img/obalky/mikrobiologie-1-cast.webp",
+   "condition": "Zachovalá",
+   "seller": "Martin D."
   },
   {
    "id": "mikrobiologie-2-cast",
@@ -630,7 +698,9 @@ window.CATALOG = {
    "year": 2018,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/mikrobiologie-2-cast.webp"
+   "cover": "img/obalky/mikrobiologie-2-cast.webp",
+   "condition": "Používaná",
+   "seller": "Eliška V."
   },
   {
    "id": "mikrobiologie-3-cast",
@@ -647,7 +717,9 @@ window.CATALOG = {
    "year": 2019,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/mikrobiologie-3-cast.webp"
+   "cover": "img/obalky/mikrobiologie-3-cast.webp",
+   "condition": "Poškozená",
+   "seller": "Tereza N."
   },
   {
    "id": "mikrobiologie-prostredi",
@@ -664,7 +736,9 @@ window.CATALOG = {
    "year": 2020,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/mikrobiologie-prostredi.webp"
+   "cover": "img/obalky/mikrobiologie-prostredi.webp",
+   "condition": "Jako nová",
+   "seller": "Jakub K."
   },
   {
    "id": "modelovani-v-pedologii",
@@ -681,7 +755,9 @@ window.CATALOG = {
    "year": 2019,
    "pages": 150,
    "description": "Klíčová slova: Úvod Pedogenetické modely Modely porézní soustavy (mikroskopické měřítko) Hydraulické vlastnosti a teorie kapilárních modelů pro předpověď hydraulických vodivostí z průběhu retenčních čar půdní vlhkosti Předpověď hydraulických vlastností půd pomocí pedotransferových funkcí Modely popisující transportt vody v půdě Modely popisující transport plynu v půdě Modely popisující transport tepla v půdě, ve vodě rozpuštěných látek, nemísitelných fází Kalibrace modelů a inverzní modelování Variabilita půdních vlastností Modely pro transport vody a rozpuštěných látek zohledňující více – modální rozdělení pórového systému Aplikace programu RETC, využití kapilárního modelu Aplikace programu ROSETTA Aplikace metody nejmenších čtverců Aplikace programu HYDRUS – 1D Aplikace programu BPS",
-   "cover": "img/obalky/modelovani-v-pedologii.webp"
+   "cover": "img/obalky/modelovani-v-pedologii.webp",
+   "condition": "Zachovalá",
+   "seller": "Anna S."
   },
   {
    "id": "obaly-a-obalova-technika",
@@ -698,7 +774,9 @@ window.CATALOG = {
    "year": 2004,
    "pages": 126,
    "description": "Klíčová slova: Vývoj, význam a funkce balení Ekonomika balení Obecné nároky na obal Legislativní úprava požadavků na obal Obalové prostředky pro balení potravin Ochrana potravin obalem Ekologické aspekty balení Mechanizace a automatizace balení",
-   "cover": "img/obalky/obaly-a-obalova-technika.webp"
+   "cover": "img/obalky/obaly-a-obalova-technika.webp",
+   "condition": "Používaná",
+   "seller": "Martin D."
   },
   {
    "id": "obecna-genetika",
@@ -715,7 +793,9 @@ window.CATALOG = {
    "year": 2002,
    "pages": 316,
    "description": "Klíčová slova: Základní pojmy, definice a význam genetiky, Molekulární základy dědičnosti, Cytologické základy dědičnosti, Buněčný cyklus a gametogeneze, Dědičnost na úrovni organizmu-mendelizmus, Genové interakce, Vazba genů a mapování genomu, Dědičnost a pohlaví, Mimojaderná dědičnost, Genetická kontrola ontogeneze, Mutace, Genetika v rámci populace, Principy a aplikace molekulární genetiky, Z dějin genetiky, Genetika a člověk",
-   "cover": "img/obalky/obecna-genetika.webp"
+   "cover": "img/obalky/obecna-genetika.webp",
+   "condition": "Poškozená",
+   "seller": "Eliška V."
   },
   {
    "id": "ochrana-prirodnich-zdroju-v-politice-rozvoje-venkova",
@@ -732,7 +812,9 @@ window.CATALOG = {
    "year": 2020,
    "pages": 252,
    "description": "Rozvoj venkova závisí na rozvojovém potenciálu venkovského prostoru. To souvisí s prioritou ochrany přírodních zdrojů a krajiny, což bylo po desetiletí diskutováno po stránce atributu udrižitelnosti. Udržitelností je kladen důraz na dovednosti a kometence k naplňování potřeb dnešní generace lidí a v neposlední řadě chránění potřeb budoucích.",
-   "cover": "img/obalky/ochrana-prirodnich-zdroju-v-politice-rozvoje-venkova.webp"
+   "cover": "img/obalky/ochrana-prirodnich-zdroju-v-politice-rozvoje-venkova.webp",
+   "condition": "Jako nová",
+   "seller": "Tereza N."
   },
   {
    "id": "parazitologie",
@@ -749,7 +831,9 @@ window.CATALOG = {
    "year": 2011,
    "pages": 334,
    "description": "Klíčová slova: Parazité přežvýkavců (skot, ovce, kozy, divocí přežvýkavci) Parazité koní Parazité prasat Parazité šelem Parazité člověka Parazité zajícovců Parazité hlodavců Parazité ptáků Parazité ryb Parazité včel (včela medonosná, Apis mellifera) Zařazení parazitů do systému",
-   "cover": "img/obalky/parazitologie.webp"
+   "cover": "img/obalky/parazitologie.webp",
+   "condition": "Zachovalá",
+   "seller": "Jakub K."
   },
   {
    "id": "pedobiologie-a-mikrobiologie-vybrane-kapitoly",
@@ -766,7 +850,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 192,
    "description": "Přehled důležitých objevů v mikrobiologii Obecná charakteristika prokaryotní buňky Stavba prokaryotní buňky Viry Bakterie Aktinomycety Houby a houbám podobné organismy Antibiotika Mykotoxiny Metabolismus mikroorganismů Koloběh uhlíku Koloběh dusíku Koloběh fosforu Koloběh síry Půda jako prostředí pro organismy Mikroflóra fylosféry, povrchu nadzemních částí rostlin Mikroflóra rhizosféry – povrchu kořenů rostlin Mykorrhiza Mikroflóra spermosféry Genetické půdní typy Zrnitostní, chemické a mikrobiologické parametry rendzin Zrnitostní, chemické a mikrobiologické parametry regozemí Zrnitostní, chemické a mikrobiologické parametry fluvizemí Zrnitostní, chemické a mikrobiologické parametry černozemí Zrnitostní, chemické a mikrobiologické parametry hnědozemí Zrnitostní, chemické a mikrobiologické parametry luvizemí Zrnitostní, chemické a mikrobiologické parametry kambizemí Zrnitostní, chemické a mikrobiologické parametry podzolů Zrnitostní, chemické a mikrobiologické parametry pseudoglejů Zrnitostní, chemické a mikrobiologické parametryglejů Zrnitostní, chemické a mikrobiologické parametryorganozemí Zrnitostní, chemické a mikrobiologické parametry antropozemí Hodnocení biologické aktivity půdních mikroorganismů Přímé metody stanovení půdních mikroorganismů Nepřímé metody stanovení půdních mikroorganismů Chemické parametry doplňující půdně mikrobiologická stanovení",
-   "cover": "img/obalky/pedobiologie-a-mikrobiologie-vybrane-kapitoly.webp"
+   "cover": "img/obalky/pedobiologie-a-mikrobiologie-vybrane-kapitoly.webp",
+   "condition": "Používaná",
+   "seller": "Anna S."
   },
   {
    "id": "pedologicke-praktikum",
@@ -783,7 +869,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 156,
    "description": "Klíčová slova: Práce v terénu Práce v laboratoři Rozbor neporušeného půdního vzorku Vlhkost půdy Chemické a fyzikálně chemické vlastnosti Vyhodnocování analytických dat Geostatistika a její využití v pedologii Bonitace půdního fondu",
-   "cover": "img/obalky/pedologicke-praktikum.webp"
+   "cover": "img/obalky/pedologicke-praktikum.webp",
+   "condition": "Poškozená",
+   "seller": "Martin D."
   },
   {
    "id": "pedologie",
@@ -800,7 +888,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 132,
    "description": "Klíčová slova: Iniciální stati o půdě Zvětrávání hornina minerálů Zrnitostní složení půdy Jílové minerály Prostorové uspořádání půdy Voda v půdě Hydrolimity Vzduch v půdě Půdní organismy Půdní organická hmota Koloidní systém půdy Reakce půdy Redox potenciál půdy Sorpce zákonitost výměny kationtů Vznik a vývoj půdy Klasifikace a systematika půd Bonitace půd Mapování půd a pedoinformatika Základy pedogeografie Heterogenita půdního pokryvu",
-   "cover": "img/obalky/pedologie.webp"
+   "cover": "img/obalky/pedologie.webp",
+   "condition": "Jako nová",
+   "seller": "Eliška V."
   },
   {
    "id": "pedologie-pro-ekonomy",
@@ -817,7 +907,9 @@ window.CATALOG = {
    "year": 2007,
    "pages": 58,
    "description": "Klíčová slova: Pedologie nauka o půdě Pedologie aplikovaná v zemědělské ekonomice Půda v ekonomických souvislostech Přírodní podmínky zemědělských půd Cena půdy Kategorizace zemědělského území Využití BPEJ při ochraně zemědělského půdního fondu Rozvoj trhu s půdou",
-   "cover": "img/obalky/pedologie-pro-ekonomy.webp"
+   "cover": "img/obalky/pedologie-pro-ekonomy.webp",
+   "condition": "Zachovalá",
+   "seller": "Tereza N."
   },
   {
    "id": "pokrocile-technologie-v-mlekarstvi-laboratorni-cviceni",
@@ -834,7 +926,9 @@ window.CATALOG = {
    "year": 2021,
    "pages": 100,
    "description": "Skripta jsou určena jako učební pomůcka pro studenty Fakulty agrobiologie, potravinových a přírodních zdrojů ČZU v Praze na cvičení z předmětu Pokročilé technologie v mlékařství.",
-   "cover": "img/obalky/pokrocile-technologie-v-mlekarstvi-laboratorni-cviceni.webp"
+   "cover": "img/obalky/pokrocile-technologie-v-mlekarstvi-laboratorni-cviceni.webp",
+   "condition": "Používaná",
+   "seller": "Jakub K."
   },
   {
    "id": "popisna-statistika",
@@ -851,7 +945,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 44,
    "description": "Klíčová slova: Předmět popisné statistiky Prezentace hromadných dat Statistické ukazatele Míry polohy a rozptýlení Koeficient disperze Průměry",
-   "cover": "img/obalky/popisna-statistika.webp"
+   "cover": "img/obalky/popisna-statistika.webp",
+   "condition": "Poškozená",
+   "seller": "Anna S."
   },
   {
    "id": "potravinarska-mikrobiologie",
@@ -868,7 +964,9 @@ window.CATALOG = {
    "year": 2009,
    "pages": 168,
    "description": "Klíčová slova: Historie mikrobiologie potravin Mikroorganizmy a potraviny Faktory ovlivňující výskyt mikroorganismů v potravinách Mikrobiologická kontrola potravin Mikrobiologie vody Mikrobiologie mléka a mléčných výrobků Mikrobiologie masa a vajec Konzervace a sterilace potravin Onemocnění potravin Mykotoxiny v potravinách Mikrobiologické aspekty HACCP systému Probiotiky, prebiotika, synbiotika",
-   "cover": "img/obalky/potravinarska-mikrobiologie.webp"
+   "cover": "img/obalky/potravinarska-mikrobiologie.webp",
+   "condition": "Jako nová",
+   "seller": "Martin D."
   },
   {
    "id": "potravinarska-mikrobiologie-3-prepracovane-vydani",
@@ -885,7 +983,9 @@ window.CATALOG = {
    "year": 2019,
    "pages": null,
    "description": null,
-   "cover": "img/obalky/potravinarska-mikrobiologie-3-prepracovane-vydani.webp"
+   "cover": "img/obalky/potravinarska-mikrobiologie-3-prepracovane-vydani.webp",
+   "condition": "Zachovalá",
+   "seller": "Eliška V."
   },
   {
    "id": "pracovni-sesit-ze-zoologie",
@@ -902,7 +1002,9 @@ window.CATALOG = {
    "year": 2005,
    "pages": 192,
    "description": "Klíčová slova: Mikroskopická technika Prvoci Kmen parabasalia Kmen nálevníci Říše živočichové Kmen houbovci Kmen žahavci Kmen ploštěnci Kmen měkkýši Kmen kroužkovci Kmen vířníci Kmen vrtejši Kmen hlístice Kmen strunovci Kmen želvušky Kmen členovci Podkmen klepítkatci Podkmen korýši Podkmen stonožkovci Podkmen šestinozí Kmen strunatci Třída mihule Třída paprskoploutví Třída obojživelníci Třída plazi Třída ptáci Třída savci",
-   "cover": "img/obalky/pracovni-sesit-ze-zoologie.webp"
+   "cover": "img/obalky/pracovni-sesit-ze-zoologie.webp",
+   "condition": "Používaná",
+   "seller": "Tereza N."
   },
   {
    "id": "pracovni-sesit-ze-zoologie-bezobratlych",
@@ -919,7 +1021,9 @@ window.CATALOG = {
    "year": 2010,
    "pages": 148,
    "description": "Klíčová slova: Mikroskopická technika Prvoci Kmen metamonda, parabasalia, eugleny Kmen měňavkovci, výtrusovci, nálevníci Říše houby a živočichové Kmen microsporidie, houbovci, žahavci Kmen ploštěnci, měkkyši, kroužkovci, sumýšovci Kmen vířníci, vrtejši, hlístice, strunovci Kmen želvušky, členovci Podkmen klepítkatci, korýši, stonožkovci, šestinozí",
-   "cover": "img/obalky/pracovni-sesit-ze-zoologie-bezobratlych.webp"
+   "cover": "img/obalky/pracovni-sesit-ze-zoologie-bezobratlych.webp",
+   "condition": "Poškozená",
+   "seller": "Jakub K."
   },
   {
    "id": "prakticka-cviceni-z-botaniky",
@@ -936,7 +1040,9 @@ window.CATALOG = {
    "year": 2013,
    "pages": 97,
    "description": "Klíčová slova: Mikroskopie (mikrotechnika) Cytologie – eukaryotní rostlinná buňka a její stavba Histologie – rostlinná pletiva Organologie – stavba rostlinných orgánů Systematická botanika Studentský herbář – základní informace Pravidla psaní vědeckých jmen",
-   "cover": "img/obalky/prakticka-cviceni-z-botaniky.webp"
+   "cover": "img/obalky/prakticka-cviceni-z-botaniky.webp",
+   "condition": "Jako nová",
+   "seller": "Anna S."
   },
   {
    "id": "prakticka-laboratorni-cviceni-z-biochemie-2022",
@@ -953,7 +1059,9 @@ window.CATALOG = {
    "year": 2023,
    "pages": 86,
    "description": "Podpůrný studijní materiál pro absolvování laboratorních cvičení z předmětu Biochemie. Soubor šesti praktických úloh je koncipován jako kombinace návodů a nezbytných teoretických základů. Úlohy jsou praktických doplněním teoreticky probíraného učiva.",
-   "cover": "img/obalky/prakticka-laboratorni-cviceni-z-biochemie-2022.webp"
+   "cover": "img/obalky/prakticka-laboratorni-cviceni-z-biochemie-2022.webp",
+   "condition": "Zachovalá",
+   "seller": "Martin D."
   },
   {
    "id": "pudni-krajiny",
@@ -970,7 +1078,9 @@ window.CATALOG = {
    "year": 2020,
    "pages": 36,
    "description": null,
-   "cover": "img/obalky/pudni-krajiny.webp"
+   "cover": "img/obalky/pudni-krajiny.webp",
+   "condition": "Používaná",
+   "seller": "Eliška V."
   },
   {
    "id": "uvod-do-pravdepodobnosti",
@@ -987,7 +1097,9 @@ window.CATALOG = {
    "year": 2014,
    "pages": 108,
    "description": "Klíčová slova: Kombinatorika Náhodné jevy a jejich pravděpodobnost Náhodné veličiny a jejich rozdělení Cvičení",
-   "cover": "img/obalky/uvod-do-pravdepodobnosti.webp"
+   "cover": "img/obalky/uvod-do-pravdepodobnosti.webp",
+   "condition": "Poškozená",
+   "seller": "Tereza N."
   },
   {
    "id": "vybrane-kapitoly-ze-stavebni-mechaniky",
@@ -1004,7 +1116,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 281,
    "description": "Klíčová slova: Objekty, jejich vazby a podepření, statická a tvarová určitost, neurčitost a neurčitost Vnitřní síly a napjatost. Deformační okolnosti napjatých těles Princip úměrnosti, součtový princip a princip de Sain Venantův Fyzikální vztahy – souvislost mezi napjatostí a elastickým přetvořením Diferenciální rovnice ohybové čáry a její některé aplikace Spojitý nosník Princip kompatibility deformací ve stavební mechanice Staticky určité rovinné prutové soustavy Některé úvahy, aplikace a komplementy k základním kapitolám ze stavební mechaniky",
-   "cover": "img/obalky/vybrane-kapitoly-ze-stavebni-mechaniky.webp"
+   "cover": "img/obalky/vybrane-kapitoly-ze-stavebni-mechaniky.webp",
+   "condition": "Jako nová",
+   "seller": "Jakub K."
   },
   {
    "id": "zaklady-erodologie",
@@ -1021,7 +1135,9 @@ window.CATALOG = {
    "year": 2008,
    "pages": 172,
    "description": "Klíčová slova: Eroze půdy Určení ohroženosti pozemků vodní erozí Povrchový odtok Odhad transportu splavenin Simulační modely povrchového odtoku a eroze Protierozní opatření Vliv produktů eroze na znečištění vody Větrná eroze Metody výzkumného sledování eroze a účinnosti protierozních opatření",
-   "cover": "img/obalky/zaklady-erodologie.webp"
+   "cover": "img/obalky/zaklady-erodologie.webp",
+   "condition": "Zachovalá",
+   "seller": "Anna S."
   },
   {
    "id": "zaklady-pedologie-a-ochrany-pudy",
@@ -1038,7 +1154,9 @@ window.CATALOG = {
    "year": null,
    "pages": null,
    "description": "Zabývají se základy oboru pedologie tedy podmínkami vzniku půd, jejich jednotlivými složkami, funkcemi a rovněž procesy které v nich probíhají. Zahrnují i klasifikaci půd včetně popisu základních půdních typů, jejich vlastností a postavení v ekosystémech. Obsahují také kapitoly věnující se degradaci půd a nutnosti jejich ochrany.",
-   "cover": "img/obalky/zaklady-pedologie-a-ochrany-pudy.webp"
+   "cover": "img/obalky/zaklady-pedologie-a-ochrany-pudy.webp",
+   "condition": "Používaná",
+   "seller": "Martin D."
   },
   {
    "id": "zaklady-zoologie-2019",
@@ -1055,7 +1173,9 @@ window.CATALOG = {
    "year": 2020,
    "pages": 230,
    "description": null,
-   "cover": "img/obalky/zaklady-zoologie-2019.webp"
+   "cover": "img/obalky/zaklady-zoologie-2019.webp",
+   "condition": "Poškozená",
+   "seller": "Eliška V."
   },
   {
    "id": "ziviny-a-zivinove-potreby-cloveka",
@@ -1072,7 +1192,9 @@ window.CATALOG = {
    "year": 2020,
    "pages": 160,
    "description": "Živiny a živinové potřeby člověka je učebnice určená pro studenty ČZU v Praze, oboru „Výživa a potraviny“. Učebnice je zaměřena na výživu člověka v širších souvislostech, vychází z poznatků fyziologie výživy, která neodmyslitelně tvoří základ předmětu. Poté následují kapitoly týkající se vztahu mezi výživou a zdravím, zásadami správné výživy a riziky plynoucí z nezdravé výživy.",
-   "cover": "img/obalky/ziviny-a-zivinove-potreby-cloveka.webp"
+   "cover": "img/obalky/ziviny-a-zivinove-potreby-cloveka.webp",
+   "condition": "Jako nová",
+   "seller": "Tereza N."
   }
  ]
 };

@@ -1,0 +1,1360 @@
+{
+  "faculties": [
+    {
+      "code": "FAPPZ",
+      "abbr": "FAPPZ",
+      "name": "Fakulta agrobiologie, potravinových a přírodních zdrojů",
+      "sort": 0
+    },
+    {
+      "code": "FLD",
+      "abbr": "FLD",
+      "name": "Fakulta lesnická a dřevařská",
+      "sort": 1
+    },
+    {
+      "code": "FTZ",
+      "abbr": "FTZ",
+      "name": "Fakulta tropického zemědělství",
+      "sort": 2
+    },
+    {
+      "code": "FZP",
+      "abbr": "FŽP",
+      "name": "Fakulta životního prostředí",
+      "sort": 3
+    },
+    {
+      "code": "PEF",
+      "abbr": "PEF",
+      "name": "Provozně ekonomická fakulta",
+      "sort": 4
+    },
+    {
+      "code": "TF",
+      "abbr": "TF",
+      "name": "Technická fakulta",
+      "sort": 5
+    },
+    {
+      "code": "IVP",
+      "abbr": "IVP",
+      "name": "Institut vzdělávání a poradenství",
+      "sort": 6
+    }
+  ],
+  "departments": [
+    {
+      "slug": "agroekologie-a-rostlinne-produkce",
+      "faculty": "FAPPZ",
+      "name": "Katedra agroekologie a rostlinné produkce"
+    },
+    {
+      "slug": "agroenvironmentalni-chemie-a-vyzivy-rostlin",
+      "faculty": "FAPPZ",
+      "name": "Katedra agroenvironmentální chemie a výživy rostlin"
+    },
+    {
+      "slug": "botaniky-a-fyziologie-rostlin",
+      "faculty": "FAPPZ",
+      "name": "Katedra botaniky a fyziologie rostlin"
+    },
+    {
+      "slug": "chemie",
+      "faculty": "FAPPZ",
+      "name": "Katedra chemie"
+    },
+    {
+      "slug": "chovu-hospodarskych-zvirat",
+      "faculty": "FAPPZ",
+      "name": "Katedra chovu hospodářských zvířat"
+    },
+    {
+      "slug": "genetiky-a-slechteni",
+      "faculty": "FAPPZ",
+      "name": "Katedra genetiky a šlechtění"
+    },
+    {
+      "slug": "geoenvironmentalnich-ved",
+      "faculty": "FZP",
+      "name": "Katedra geoenvironmentálních věd"
+    },
+    {
+      "slug": "informacnich-technologii",
+      "faculty": "PEF",
+      "name": "Katedra informačních technologií"
+    },
+    {
+      "slug": "kvality-a-bezpecnosti-potravin",
+      "faculty": "FAPPZ",
+      "name": "Katedra kvality a bezpečnosti potravin"
+    },
+    {
+      "slug": "mikrobiologie-vyzivy-a-dietetiky",
+      "faculty": "FAPPZ",
+      "name": "Katedra mikrobiologie, výživy a dietetiky"
+    },
+    {
+      "slug": "pedologie-a-ochrany-pud",
+      "faculty": "FAPPZ",
+      "name": "Katedra pedologie a ochrany půd"
+    },
+    {
+      "slug": "planovani-krajiny-a-sidel",
+      "faculty": "FZP",
+      "name": "Katedra plánování krajiny a sídel"
+    },
+    {
+      "slug": "prostorovych-ved",
+      "faculty": "FZP",
+      "name": "Katedra prostorových věd"
+    },
+    {
+      "slug": "statistiky",
+      "faculty": "PEF",
+      "name": "Katedra statistiky"
+    },
+    {
+      "slug": "technologickych-zarizeni-staveb",
+      "faculty": "TF",
+      "name": "Katedra technologických zařízení staveb"
+    },
+    {
+      "slug": "vozidel-a-pozemni-dopravy",
+      "faculty": "TF",
+      "name": "Katedra vozidel a pozemní dopravy"
+    },
+    {
+      "slug": "zoologie-a-rybarstvi",
+      "faculty": "FAPPZ",
+      "name": "Katedra zoologie a rybářství"
+    }
+  ],
+  "courses": [
+    {
+      "code": "AAA33E",
+      "name": "Politika rozvoje venkova v EU",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "uis_id": 290198
+    },
+    {
+      "code": "AAA37E",
+      "name": "Agrometeorologie a bioklimatologie",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "uis_id": 289726
+    },
+    {
+      "code": "ABA09E",
+      "name": "Botanika",
+      "department": "botaniky-a-fyziologie-rostlin",
+      "uis_id": 289805
+    },
+    {
+      "code": "ABA79E",
+      "name": "Fyziologie rostlin",
+      "department": "botaniky-a-fyziologie-rostlin",
+      "uis_id": 289919
+    },
+    {
+      "code": "ACA03E",
+      "name": "Chemie organická",
+      "department": "chemie",
+      "uis_id": 290744
+    },
+    {
+      "code": "ACA05E",
+      "name": "Biochemie",
+      "department": "chemie",
+      "uis_id": 289784
+    },
+    {
+      "code": "ACA15E",
+      "name": "Obecná a anorganická chemie",
+      "department": "chemie",
+      "uis_id": 290127
+    },
+    {
+      "code": "ACT01E",
+      "name": "Paliva a maziva",
+      "department": "chemie",
+      "uis_id": 290915
+    },
+    {
+      "code": "ADA20E",
+      "name": "Chov drůbeže I",
+      "department": "chovu-hospodarskych-zvirat",
+      "uis_id": 289986
+    },
+    {
+      "code": "AEA03E",
+      "name": "Parazitologie",
+      "department": "zoologie-a-rybarstvi",
+      "uis_id": 290918
+    },
+    {
+      "code": "AEA25E",
+      "name": "Zoologie bezobratlých",
+      "department": "zoologie-a-rybarstvi",
+      "uis_id": 290501
+    },
+    {
+      "code": "AEA26E",
+      "name": "Zoologie obratlovců",
+      "department": "zoologie-a-rybarstvi",
+      "uis_id": 291240
+    },
+    {
+      "code": "AGA01E",
+      "name": "Obecná genetika",
+      "department": "genetiky-a-slechteni",
+      "uis_id": 290130
+    },
+    {
+      "code": "AHA09E",
+      "name": "Agrochemie",
+      "department": "agroenvironmentalni-chemie-a-vyzivy-rostlin",
+      "uis_id": 289724
+    },
+    {
+      "code": "AHA35E",
+      "name": "Základy ekotoxikologie",
+      "department": "agroenvironmentalni-chemie-a-vyzivy-rostlin",
+      "uis_id": 290450
+    },
+    {
+      "code": "AKA31E",
+      "name": "Výživa člověka a výživová politika",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "uis_id": 290415
+    },
+    {
+      "code": "ALI01E",
+      "name": "Obecná zootechnika a genetika",
+      "department": "chovu-hospodarskych-zvirat",
+      "uis_id": 290137
+    },
+    {
+      "code": "AMA06E",
+      "name": "Mikrobiologie A",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "uis_id": 290103
+    },
+    {
+      "code": "AMA12E",
+      "name": "Hygiena a zdravotní nezávadnost potravin",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "uis_id": 290740
+    },
+    {
+      "code": "AMA22E",
+      "name": "Potravinářská mikrobiologie",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "uis_id": 290201
+    },
+    {
+      "code": "APA06E",
+      "name": "Aplikovaná pedologie",
+      "department": "pedologie-a-ochrany-pud",
+      "uis_id": 290544
+    },
+    {
+      "code": "AQA49E",
+      "name": "Pokročilé technologie v mlékařství",
+      "department": "kvality-a-bezpecnosti-potravin",
+      "uis_id": 290950
+    },
+    {
+      "code": "ATA24E",
+      "name": "Pícninářství a pastvinářství",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "uis_id": 290189
+    },
+    {
+      "code": "ESE14E",
+      "name": "Statistika I",
+      "department": "statistiky",
+      "uis_id": 284663
+    },
+    {
+      "code": "ETE18E",
+      "name": "Podnikové informační systémy",
+      "department": "informacnich-technologii",
+      "uis_id": 284373
+    },
+    {
+      "code": "TET07E",
+      "name": "Dopravní inženýrství I.",
+      "department": "vozidel-a-pozemni-dopravy",
+      "uis_id": 289418
+    },
+    {
+      "code": "TGT14E",
+      "name": "Obaly a obalová technika",
+      "department": "technologickych-zarizeni-staveb",
+      "uis_id": 289493
+    },
+    {
+      "code": "ZBZ112E",
+      "name": "Protierozní ochrana",
+      "department": "planovani-krajiny-a-sidel",
+      "uis_id": 291298
+    },
+    {
+      "code": "ZBZ121Z",
+      "name": "Urbanismus a rozvoj krajiny",
+      "department": "planovani-krajiny-a-sidel",
+      "uis_id": 291728
+    },
+    {
+      "code": "ZGZ117E",
+      "name": "Stavební mechanika",
+      "department": "prostorovych-ved",
+      "uis_id": 291491
+    },
+    {
+      "code": "ZOZ108E",
+      "name": "Environmentální hydrogeologie",
+      "department": "geoenvironmentalnich-ved",
+      "uis_id": 291520
+    }
+  ],
+  "books": [
+    {
+      "slug": "prakticka-laboratorni-cviceni-z-biochemie-2022",
+      "title": "Praktická laboratorní cvičení z biochemie 2022",
+      "authors": "Luboš Paznocht, Barbora Burešová, Zora Kotíková",
+      "isbn": "9788021332010",
+      "published_year": 2023,
+      "edition": null,
+      "pages": 86,
+      "binding": "softcover",
+      "list_price_czk": 230,
+      "description": "Podpůrný studijní materiál pro absolvování laboratorních cvičení z předmětu Biochemie. Soubor šesti praktických úloh je koncipován jako kombinace návodů a nezbytných teoretických základů. Úlohy jsou praktických doplněním teoreticky probíraného učiva.",
+      "cover_path": "prakticka-laboratorni-cviceni-z-biochemie-2022.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA05E"
+      ]
+    },
+    {
+      "slug": "pokrocile-technologie-v-mlekarstvi-laboratorni-cviceni",
+      "title": "Pokročilé technologie v mlékařství. Laboratorní cvičení",
+      "authors": "prof. Ing. Lenka Kouřimská, Ph.D., Ing. Veronika Legarová, Ph.D.",
+      "isbn": "9788021330092",
+      "published_year": 2021,
+      "edition": null,
+      "pages": 100,
+      "binding": "softcover",
+      "list_price_czk": 191,
+      "description": "Skripta jsou určena jako učební pomůcka pro studenty Fakulty agrobiologie, potravinových a přírodních zdrojů ČZU v Praze na cvičení z předmětu Pokročilé technologie v mlékařství.",
+      "cover_path": "pokrocile-technologie-v-mlekarstvi-laboratorni-cviceni.webp",
+      "department": "kvality-a-bezpecnosti-potravin",
+      "courses": [
+        "AQA49E"
+      ]
+    },
+    {
+      "slug": "ziviny-a-zivinove-potreby-cloveka",
+      "title": "Živiny a živinové potřeby člověka",
+      "authors": "prof. Ing. Milan Marounek, DrSc., doc. Ing. Jaroslav Havlík, Ph.D.",
+      "isbn": "9788021330184",
+      "published_year": 2020,
+      "edition": "3.",
+      "pages": 160,
+      "binding": "softcover",
+      "list_price_czk": 140,
+      "description": "Živiny a živinové potřeby člověka je učebnice určená pro studenty ČZU v Praze, oboru „Výživa a potraviny“. Učebnice je zaměřena na výživu člověka v širších souvislostech, vychází z poznatků fyziologie výživy, která neodmyslitelně tvoří základ předmětu. Poté následují kapitoly týkající se vztahu mezi výživou a zdravím, zásadami správné výživy a riziky plynoucí z nezdravé výživy.",
+      "cover_path": "ziviny-a-zivinove-potreby-cloveka.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AKA31E"
+      ]
+    },
+    {
+      "slug": "chov-drubeze-ii",
+      "title": "Chov drůbeže II.",
+      "authors": "Tůmová E., Englmaierová M., Chodová D., Lichovníková M.",
+      "isbn": "9788021329379",
+      "published_year": 2019,
+      "edition": "1.",
+      "pages": 126,
+      "binding": "softcover",
+      "list_price_czk": 100,
+      "description": "určeno pro posluchače magisterského studia oboru Živočišná produkce ČZU v Praze a oboru Zootechnika Mendelovy univerzity v Brně",
+      "cover_path": "chov-drubeze-ii.webp",
+      "department": "chovu-hospodarskych-zvirat",
+      "courses": [
+        "ADA20E"
+      ]
+    },
+    {
+      "slug": "hygiena-a-zdravotni-nezavadnost-potravin",
+      "title": "Hygiena a zdravotní nezávadnost potravin",
+      "authors": "Ing. Jiří Killer, Ph.D.",
+      "isbn": "9788021329416",
+      "published_year": null,
+      "edition": null,
+      "pages": null,
+      "binding": null,
+      "list_price_czk": 110,
+      "description": null,
+      "cover_path": "hygiena-a-zdravotni-nezavadnost-potravin.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA12E"
+      ]
+    },
+    {
+      "slug": "potravinarska-mikrobiologie-3-prepracovane-vydani",
+      "title": "Potravinářská mikrobiologie - 3. přepracované vydání",
+      "authors": "Ing. Jiří Killer, Ph.D.",
+      "isbn": "9788021329454",
+      "published_year": 2019,
+      "edition": "3.",
+      "pages": null,
+      "binding": "softcover",
+      "list_price_czk": 130,
+      "description": null,
+      "cover_path": "potravinarska-mikrobiologie-3-prepracovane-vydani.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA22E"
+      ]
+    },
+    {
+      "slug": "zaklady-zoologie-2019",
+      "title": "Základy zoologie 2020",
+      "authors": "Langrová, Vrabec, Čadková, Jankovská, Dvořák, Várady, Barták, Kubík, Patka, Petrtýl, Kalous, Kopecký, Hlava, Vadlejch",
+      "isbn": "9788021329720",
+      "published_year": 2020,
+      "edition": null,
+      "pages": 230,
+      "binding": "softcover",
+      "list_price_czk": 190,
+      "description": null,
+      "cover_path": "zaklady-zoologie-2019.webp",
+      "department": "zoologie-a-rybarstvi",
+      "courses": [
+        "AEA26E"
+      ]
+    },
+    {
+      "slug": "zaklady-pedologie-a-ochrany-pudy",
+      "title": "Základy pedologie a ochrany půdy",
+      "authors": "Doc. Ing. Lenka Pavlů, Ph.D.",
+      "isbn": "9788021329522",
+      "published_year": null,
+      "edition": null,
+      "pages": null,
+      "binding": null,
+      "list_price_czk": 130,
+      "description": "Zabývají se základy oboru pedologie tedy podmínkami vzniku půd, jejich jednotlivými složkami, funkcemi a rovněž procesy které v nich probíhají. Zahrnují i klasifikaci půd včetně popisu základních půdních typů, jejich vlastností a postavení v ekosystémech. Obsahují také kapitoly věnující se degradaci půd a nutnosti jejich ochrany.",
+      "cover_path": "zaklady-pedologie-a-ochrany-pudy.webp",
+      "department": "pedologie-a-ochrany-pud",
+      "courses": [
+        "APA06E"
+      ]
+    },
+    {
+      "slug": "pudni-krajiny",
+      "title": "Půdní krajiny",
+      "authors": "Vít Penížek",
+      "isbn": "9788021329713",
+      "published_year": 2020,
+      "edition": null,
+      "pages": 36,
+      "binding": "softcover",
+      "list_price_czk": 100,
+      "description": null,
+      "cover_path": "pudni-krajiny.webp",
+      "department": "pedologie-a-ochrany-pud",
+      "courses": [
+        "APA06E"
+      ]
+    },
+    {
+      "slug": "mikrobiologie-prostredi",
+      "title": "Mikrobiologie prostředí",
+      "authors": "Doc. Ing. Lubomír Růžek, CSc.",
+      "isbn": "9788021329751",
+      "published_year": 2020,
+      "edition": null,
+      "pages": null,
+      "binding": "softcover",
+      "list_price_czk": 225,
+      "description": null,
+      "cover_path": "mikrobiologie-prostredi.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA06E"
+      ]
+    },
+    {
+      "slug": "ochrana-prirodnich-zdroju-v-politice-rozvoje-venkova",
+      "title": "Ochrana přírodních zdrojů v politice rozvoje venkova",
+      "authors": "Jana Poláková, Věra Potopová, Josef Holec",
+      "isbn": "9788021330177",
+      "published_year": 2020,
+      "edition": null,
+      "pages": 252,
+      "binding": "softcover",
+      "list_price_czk": 300,
+      "description": "Rozvoj venkova závisí na rozvojovém potenciálu venkovského prostoru. To souvisí s prioritou ochrany přírodních zdrojů a krajiny, což bylo po desetiletí diskutováno po stránce atributu udrižitelnosti. Udržitelností je kladen důraz na dovednosti a kometence k naplňování potřeb dnešní generace lidí a v neposlední řadě chránění potřeb budoucích.",
+      "cover_path": "ochrana-prirodnich-zdroju-v-politice-rozvoje-venkova.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA33E"
+      ]
+    },
+    {
+      "slug": "mikrobiologie-pracovni-sesit",
+      "title": "Mikrobiologie - pracovní sešit",
+      "authors": "Doc. Ing. Lubomír Růžek, CSc. a kolektiv",
+      "isbn": "9788021325616",
+      "published_year": 2015,
+      "edition": null,
+      "pages": 83,
+      "binding": "softcover",
+      "list_price_czk": 100,
+      "description": null,
+      "cover_path": "mikrobiologie-pracovni-sesit.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA06E"
+      ]
+    },
+    {
+      "slug": "informacni-systemy-v-podnikove-praxi",
+      "title": "Informační systémy v podnikové praxi",
+      "authors": "E. Šilerová - K. Hennyeyová",
+      "isbn": "9788075680655",
+      "published_year": 2017,
+      "edition": null,
+      "pages": null,
+      "binding": "softcover",
+      "list_price_czk": 220,
+      "description": null,
+      "cover_path": "informacni-systemy-v-podnikove-praxi.webp",
+      "department": "informacnich-technologii",
+      "courses": [
+        "ETE18E"
+      ]
+    },
+    {
+      "slug": "mesto-jeho-prostory-a-usporadani",
+      "title": "Město - jeho prostory a uspořádání",
+      "authors": "Prof. Ing. arch. Jaroslav Sýkora, CSc.",
+      "isbn": "9788075680747",
+      "published_year": null,
+      "edition": null,
+      "pages": null,
+      "binding": null,
+      "list_price_czk": 200,
+      "description": "Skripta se zabývají vývojem městských struktur a uspořádáním hlavních funkčních ploch měst, zejména těch, které se stávají předmětem činnosti krajinářského a zahradního architekta. V příloze dokumentují příklady úprav městských prostorů, které byly výsledkem architektonických soutěží.",
+      "cover_path": "mesto-jeho-prostory-a-usporadani.webp",
+      "department": "planovani-krajiny-a-sidel",
+      "courses": [
+        "ZBZ121Z"
+      ]
+    },
+    {
+      "slug": "mikrobiologie-1-cast",
+      "title": "Mikrobiologie 1. část",
+      "authors": "Ing. Šárka Musilová, Ph.D.",
+      "isbn": "9788021328822",
+      "published_year": 2015,
+      "edition": null,
+      "pages": null,
+      "binding": "softcover",
+      "list_price_czk": 85,
+      "description": null,
+      "cover_path": "mikrobiologie-1-cast.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA06E"
+      ]
+    },
+    {
+      "slug": "mikrobiologie-2-cast",
+      "title": "Mikrobiologie 2. část",
+      "authors": "Ing. Šárka Musilová, Ph.D.",
+      "isbn": "9788021328839",
+      "published_year": 2018,
+      "edition": null,
+      "pages": null,
+      "binding": "softcover",
+      "list_price_czk": 85,
+      "description": null,
+      "cover_path": "mikrobiologie-2-cast.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA06E"
+      ]
+    },
+    {
+      "slug": "mikrobiologie-3-cast",
+      "title": "Mikrobiologie 3. část",
+      "authors": "RNDr. Markéta Marečková, Ph.D.",
+      "isbn": "9788021329348",
+      "published_year": 2019,
+      "edition": null,
+      "pages": null,
+      "binding": "softcover",
+      "list_price_czk": 95,
+      "description": null,
+      "cover_path": "mikrobiologie-3-cast.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA06E"
+      ]
+    },
+    {
+      "slug": "cviceni-z-chemie",
+      "title": "Cvičení z chemie",
+      "authors": "Ing. Vladimír Hönig, Ph.D., Ing. Štěpánka Horníčková",
+      "isbn": "9788021325104",
+      "published_year": 2014,
+      "edition": null,
+      "pages": 84,
+      "binding": "softcover",
+      "list_price_czk": 170,
+      "description": "Názvosloví anorganických sloučenin, Chemické reakce a stechiometrické výpočty, Roztoky, Síra, Chelatometrie, stanovení tvrdosti vody, Teplotní roztažnost kapalin, Návody ke cvičení, Laboratorní pomůcky, První pomoc v chemické laboratoři - obecné zásady, Protokoly ze cvičení",
+      "cover_path": "cviceni-z-chemie.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA15E"
+      ]
+    },
+    {
+      "slug": "cviceni-ze-zoologie",
+      "title": "Cvičení ze zoologie",
+      "authors": "doc. PaedDr. Jan Farkač, CSc.",
+      "isbn": "9788021325098",
+      "published_year": 2015,
+      "edition": "první",
+      "pages": 60,
+      "binding": "softcover",
+      "list_price_czk": 70,
+      "description": "Klíčová slova: Systematický přehled živočichů České republiky, Úplný seznam obratlovců fauny České republiky, Zvláště chráněné druhy živočichů Čeké republiky, Přehled studijní literatury",
+      "cover_path": "cviceni-ze-zoologie.webp",
+      "department": "zoologie-a-rybarstvi",
+      "courses": [
+        "AEA26E"
+      ]
+    },
+    {
+      "slug": "cviceni-z-paliv-a-maziv",
+      "title": "Cvičení z paliv a maziv",
+      "authors": "Ing. Vladimír Hönig, Ph.D.",
+      "isbn": "9788021323841",
+      "published_year": 2013,
+      "edition": "první 2013",
+      "pages": 107,
+      "binding": "softcover",
+      "list_price_czk": 160,
+      "description": "Klíčová slova: Tuhá paliva a jejich rozbor Kapalná paliva a jejich rozbor Mazací oleje Plastická maziva a jejich laboratorní zkoušení Látky provozní a jejich zkoušení Tribotechnická diagnostika v zemědělské praxi Návod a metodika T.D.P systému se zaměřením na zemědělskou techniku Metodika zpracování dat získaných na základě TDP systému Příloha",
+      "cover_path": "cviceni-z-paliv-a-maziv.webp",
+      "department": "chemie",
+      "courses": [
+        "ACT01E"
+      ]
+    },
+    {
+      "slug": "chov-drubeze-i",
+      "title": "Chov drůbeže I.",
+      "authors": "kolektiv autorů",
+      "isbn": "9788021321748",
+      "published_year": 2011,
+      "edition": "1. vydání",
+      "pages": 144,
+      "binding": "softcover",
+      "list_price_czk": 140,
+      "description": "Klíčová slova: Úvod Vejce a snáška drůbeže Základy produkce masa Základy produkce peří Základy reprodukce a líhnutí Základy šlechtění Vybrané zásady chovu a výživy drůbeže Drůbeží trus a jeho zpracování",
+      "cover_path": "chov-drubeze-i.webp",
+      "department": "chovu-hospodarskych-zvirat",
+      "courses": [
+        "ADA20E"
+      ]
+    },
+    {
+      "slug": "cviceni-z-chemie-ii-organicke",
+      "title": "Cvičení z chemie II. – organické",
+      "authors": "Jankovský, Lachman, Orsák",
+      "isbn": "9788021308688",
+      "published_year": 2010,
+      "edition": null,
+      "pages": 220,
+      "binding": "softcover",
+      "list_price_czk": 220,
+      "description": "Určeno studentům ČZU i ostatním studentům organické chemie",
+      "cover_path": "cviceni-z-chemie-ii-organicke.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA03E"
+      ]
+    },
+    {
+      "slug": "pedobiologie-a-mikrobiologie-vybrane-kapitoly",
+      "title": "Pedobiologie a mikrobiologie vybrané kapitoly",
+      "authors": "Doc. Ing. Lubomír Růžek, CSc., Prof. Ing. Karel Voříšek, CSc.",
+      "isbn": "9788021321267",
+      "published_year": 2010,
+      "edition": "druhé přepracované vydání",
+      "pages": 192,
+      "binding": "softcover",
+      "list_price_czk": 200,
+      "description": "Přehled důležitých objevů v mikrobiologii Obecná charakteristika prokaryotní buňky Stavba prokaryotní buňky Viry Bakterie Aktinomycety Houby a houbám podobné organismy Antibiotika Mykotoxiny Metabolismus mikroorganismů Koloběh uhlíku Koloběh dusíku Koloběh fosforu Koloběh síry Půda jako prostředí pro organismy Mikroflóra fylosféry, povrchu nadzemních částí rostlin Mikroflóra rhizosféry – povrchu kořenů rostlin Mykorrhiza Mikroflóra spermosféry Genetické půdní typy Zrnitostní, chemické a mikrobiologické parametry rendzin Zrnitostní, chemické a mikrobiologické parametry regozemí Zrnitostní, chemické a mikrobiologické parametry fluvizemí Zrnitostní, chemické a mikrobiologické parametry černozemí Zrnitostní, chemické a mikrobiologické parametry hnědozemí Zrnitostní, chemické a mikrobiologické parametry luvizemí Zrnitostní, chemické a mikrobiologické parametry kambizemí Zrnitostní, chemické a mikrobiologické parametry podzolů Zrnitostní, chemické a mikrobiologické parametry pseudoglejů Zrnitostní, chemické a mikrobiologické parametryglejů Zrnitostní, chemické a mikrobiologické parametryorganozemí Zrnitostní, chemické a mikrobiologické parametry antropozemí Hodnocení biologické aktivity půdních mikroorganismů Přímé metody stanovení půdních mikroorganismů Nepřímé metody stanovení půdních mikroorganismů Chemické parametry doplňující půdně mikrobiologická stanovení",
+      "cover_path": "pedobiologie-a-mikrobiologie-vybrane-kapitoly.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA06E"
+      ]
+    },
+    {
+      "slug": "chov-zvirat",
+      "title": "Chov zvířat",
+      "authors": "Roman Stupka a kolektiv",
+      "isbn": "9788087415665",
+      "published_year": 2013,
+      "edition": "druhé 2013",
+      "pages": 289,
+      "binding": "spiral",
+      "list_price_czk": 280,
+      "description": "Klíčová slova: Úvod Chov skotu Chov skotu v ČR a v EU Užitkové vlastnosti skotu a jejich hodnocení Užitkové typy a hlavní plemena skotu Základy řízení chovu skotu Chov dojeného skotu Chov masného skotu – systém chovu krav bez tržní produkce mléka Chov prasat Význam chovu prasat Typologie a plemena prasat Plemenářské práce a hybridizace v chovu prasat Užitkové vlastnosti prasat Výživa prasat Odpady a kejda v chovu prasat Technika a technologie chovu prasat Ekonomika v chovu prasat Chov drůbeže Význam chovu drůbeže Význam drůbežích produktů pro lidskou výživu Přehled chovaných druhů drůbeže Snáška a produkce vajec Masná produkce Produkce peří Chov nejvýznamnějších druhů drůbeže Ekonomika chovu drůbeže Chov ovcí a koz Význam chovu ovcí Současný stav a perspektivy chovu ovcí Plemena ovcí v ČR a nejvýznamnější světová plemena Plodnost ovcí Mléčná užitkovost ovcí Ovčí produkty – produkce masa Vlnařská užitkovost ovcí Produkce ovčích kožek Technika chovu ovcí Zootechnická opatření při ošetřování ovcí během roku Ekonomika chovu ovcí Význam chovu koz Plemena koz Mléčná produkce Masná produkce Produkce srsti a zpracování kožek Chov koní Význam koní Zevnějšek koně Popisování koní Mechanika pohybu Výkonnostní činitelé Plemena koní Organizace chovu koní v České republice Reprodukce koní Odchov hříbat Požadavky na ustájení koní Pastva hříbat a koní Základy péče, ošetřování a krmení koní Bezpečnost práce při chovu koní Využití koní v současnosti",
+      "cover_path": "chov-zvirat.webp",
+      "department": "chovu-hospodarskych-zvirat",
+      "courses": [
+        "ALI01E"
+      ]
+    },
+    {
+      "slug": "parazitologie",
+      "title": "Parazitologie",
+      "authors": "Langrová, Jankovská, Vadlejch, Titěra",
+      "isbn": "9788021321717",
+      "published_year": 2011,
+      "edition": "první",
+      "pages": 334,
+      "binding": "softcover",
+      "list_price_czk": 280,
+      "description": "Klíčová slova: Parazité přežvýkavců (skot, ovce, kozy, divocí přežvýkavci) Parazité koní Parazité prasat Parazité šelem Parazité člověka Parazité zajícovců Parazité hlodavců Parazité ptáků Parazité ryb Parazité včel (včela medonosná, Apis mellifera) Zařazení parazitů do systému",
+      "cover_path": "parazitologie.webp",
+      "department": "zoologie-a-rybarstvi",
+      "courses": [
+        "AEA03E"
+      ]
+    },
+    {
+      "slug": "uvod-do-pravdepodobnosti",
+      "title": "Úvod do pravděpodobnosti",
+      "authors": "Vladimír Puš, Daniel Zahradník",
+      "isbn": null,
+      "published_year": 2014,
+      "edition": "druhé (rozšířené)",
+      "pages": 108,
+      "binding": "softcover",
+      "list_price_czk": 165,
+      "description": "Klíčová slova: Kombinatorika Náhodné jevy a jejich pravděpodobnost Náhodné veličiny a jejich rozdělení Cvičení",
+      "cover_path": "uvod-do-pravdepodobnosti.webp",
+      "department": "statistiky",
+      "courses": [
+        "ESE14E"
+      ]
+    },
+    {
+      "slug": "obaly-a-obalova-technika",
+      "title": "Obaly a obalová technika",
+      "authors": "Andrea Smejtková, Jaroslav Dobiáš",
+      "isbn": null,
+      "published_year": 2004,
+      "edition": "první",
+      "pages": 126,
+      "binding": "softcover",
+      "list_price_czk": 165,
+      "description": "Klíčová slova: Vývoj, význam a funkce balení Ekonomika balení Obecné nároky na obal Legislativní úprava požadavků na obal Obalové prostředky pro balení potravin Ochrana potravin obalem Ekologické aspekty balení Mechanizace a automatizace balení",
+      "cover_path": "obaly-a-obalova-technika.webp",
+      "department": "technologickych-zarizeni-staveb",
+      "courses": [
+        "TGT14E"
+      ]
+    },
+    {
+      "slug": "zaklady-erodologie",
+      "title": "Základy erodologie",
+      "authors": "Miloslav Janeček",
+      "isbn": "9788021318427",
+      "published_year": 2008,
+      "edition": "první",
+      "pages": 172,
+      "binding": "softcover",
+      "list_price_czk": 155,
+      "description": "Klíčová slova: Eroze půdy Určení ohroženosti pozemků vodní erozí Povrchový odtok Odhad transportu splavenin Simulační modely povrchového odtoku a eroze Protierozní opatření Vliv produktů eroze na znečištění vody Větrná eroze Metody výzkumného sledování eroze a účinnosti protierozních opatření",
+      "cover_path": "zaklady-erodologie.webp",
+      "department": "planovani-krajiny-a-sidel",
+      "courses": [
+        "ZBZ112E"
+      ]
+    },
+    {
+      "slug": "integrovane-dopravni-systemy",
+      "title": "Integrované dopravní systémy",
+      "authors": "Vlastislav Mojžíš, Milan Graja, Pavel Vančura",
+      "isbn": "9788090401105",
+      "published_year": 2008,
+      "edition": "1. vydání 2008",
+      "pages": 120,
+      "binding": "softcover",
+      "list_price_czk": 130,
+      "description": "Klíčová slova: Principy IDS Právní prostředí IDS Kvalita služby v IDS Struktura a tvorba IDS Integrace Technická základna IDS Marketing a plánovaní v IDS Dopravní technologie IDS Informační technologie v IDS Ekonomika v IDS Vzdělávaní, osvěta a komunikace v IDS Příklady stávajícich IDS",
+      "cover_path": "integrovane-dopravni-systemy.webp",
+      "department": "vozidel-a-pozemni-dopravy",
+      "courses": [
+        "TET07E"
+      ]
+    },
+    {
+      "slug": "vybrane-kapitoly-ze-stavebni-mechaniky",
+      "title": "Vybrané kapitoly ze stavební mechaniky",
+      "authors": "Radimír Novotný",
+      "isbn": "9788021313439",
+      "published_year": 2008,
+      "edition": "první",
+      "pages": 281,
+      "binding": "softcover",
+      "list_price_czk": 250,
+      "description": "Klíčová slova: Objekty, jejich vazby a podepření, statická a tvarová určitost, neurčitost a neurčitost Vnitřní síly a napjatost. Deformační okolnosti napjatých těles Princip úměrnosti, součtový princip a princip de Sain Venantův Fyzikální vztahy – souvislost mezi napjatostí a elastickým přetvořením Diferenciální rovnice ohybové čáry a její některé aplikace Spojitý nosník Princip kompatibility deformací ve stavební mechanice Staticky určité rovinné prutové soustavy Některé úvahy, aplikace a komplementy k základním kapitolám ze stavební mechaniky",
+      "cover_path": "vybrane-kapitoly-ze-stavebni-mechaniky.webp",
+      "department": "prostorovych-ved",
+      "courses": [
+        "ZGZ117E"
+      ]
+    },
+    {
+      "slug": "popisna-statistika",
+      "title": "Popisná statistika",
+      "authors": "Vladimír Puš",
+      "isbn": "9788021316621",
+      "published_year": 2010,
+      "edition": "2. vydání",
+      "pages": 44,
+      "binding": "stapled",
+      "list_price_czk": 75,
+      "description": "Klíčová slova: Předmět popisné statistiky Prezentace hromadných dat Statistické ukazatele Míry polohy a rozptýlení Koeficient disperze Průměry",
+      "cover_path": "popisna-statistika.webp",
+      "department": "statistiky",
+      "courses": [
+        "ESE14E"
+      ]
+    },
+    {
+      "slug": "pedologicke-praktikum",
+      "title": "Pedologické praktikum",
+      "authors": "Miloš Valla, Josef Kozák, Jan Němeček, Svatopluk Matula, Luboš Borůvka, Ondřej Drábek",
+      "isbn": "9788021309142",
+      "published_year": 2008,
+      "edition": "2. vydání",
+      "pages": 156,
+      "binding": "softcover",
+      "list_price_czk": 170,
+      "description": "Klíčová slova: Práce v terénu Práce v laboratoři Rozbor neporušeného půdního vzorku Vlhkost půdy Chemické a fyzikálně chemické vlastnosti Vyhodnocování analytických dat Geostatistika a její využití v pedologii Bonitace půdního fondu",
+      "cover_path": "pedologicke-praktikum.webp",
+      "department": "pedologie-a-ochrany-pud",
+      "courses": [
+        "APA06E"
+      ]
+    },
+    {
+      "slug": "pedologie",
+      "title": "Pedologie",
+      "authors": "Josef Kozák, Jan Němeček, Svatopluk Matula, Miloš Valla, Luboš Borůvka",
+      "isbn": "9788021309074",
+      "published_year": 2008,
+      "edition": "1. vydání",
+      "pages": 132,
+      "binding": "softcover",
+      "list_price_czk": 200,
+      "description": "Klíčová slova: Iniciální stati o půdě Zvětrávání hornina minerálů Zrnitostní složení půdy Jílové minerály Prostorové uspořádání půdy Voda v půdě Hydrolimity Vzduch v půdě Půdní organismy Půdní organická hmota Koloidní systém půdy Reakce půdy Redox potenciál půdy Sorpce zákonitost výměny kationtů Vznik a vývoj půdy Klasifikace a systematika půd Bonitace půd Mapování půd a pedoinformatika Základy pedogeografie Heterogenita půdního pokryvu",
+      "cover_path": "pedologie.webp",
+      "department": "pedologie-a-ochrany-pud",
+      "courses": [
+        "APA06E"
+      ]
+    },
+    {
+      "slug": "potravinarska-mikrobiologie",
+      "title": "Potravinářská mikrobiologie",
+      "authors": "Eva Vlková, Vojtěch Rada, Jiří Killer",
+      "isbn": "9788021319882",
+      "published_year": 2009,
+      "edition": "první",
+      "pages": 168,
+      "binding": "softcover",
+      "list_price_czk": 215,
+      "description": "Klíčová slova: Historie mikrobiologie potravin Mikroorganizmy a potraviny Faktory ovlivňující výskyt mikroorganismů v potravinách Mikrobiologická kontrola potravin Mikrobiologie vody Mikrobiologie mléka a mléčných výrobků Mikrobiologie masa a vajec Konzervace a sterilace potravin Onemocnění potravin Mykotoxiny v potravinách Mikrobiologické aspekty HACCP systému Probiotiky, prebiotika, synbiotika",
+      "cover_path": "potravinarska-mikrobiologie.webp",
+      "department": "mikrobiologie-vyzivy-a-dietetiky",
+      "courses": [
+        "AMA22E"
+      ]
+    },
+    {
+      "slug": "pracovni-sesit-ze-zoologie",
+      "title": "Pracovní sešit ze zoologie",
+      "authors": "Jaroslav Vadlejch a kolektiv",
+      "isbn": "9788021320994",
+      "published_year": 2005,
+      "edition": "6. přepracované",
+      "pages": 192,
+      "binding": "softcover",
+      "list_price_czk": 190,
+      "description": "Klíčová slova: Mikroskopická technika Prvoci Kmen parabasalia Kmen nálevníci Říše živočichové Kmen houbovci Kmen žahavci Kmen ploštěnci Kmen měkkýši Kmen kroužkovci Kmen vířníci Kmen vrtejši Kmen hlístice Kmen strunovci Kmen želvušky Kmen členovci Podkmen klepítkatci Podkmen korýši Podkmen stonožkovci Podkmen šestinozí Kmen strunatci Třída mihule Třída paprskoploutví Třída obojživelníci Třída plazi Třída ptáci Třída savci",
+      "cover_path": "pracovni-sesit-ze-zoologie.webp",
+      "department": "zoologie-a-rybarstvi",
+      "courses": [
+        "AEA26E"
+      ]
+    },
+    {
+      "slug": "pracovni-sesit-ze-zoologie-bezobratlych",
+      "title": "Pracovní sešit ze zoologie bezobratlých",
+      "authors": "Štěpán Kubík a kolektiv",
+      "isbn": "9788021319868",
+      "published_year": 2010,
+      "edition": "první",
+      "pages": 148,
+      "binding": "softcover",
+      "list_price_czk": 230,
+      "description": "Klíčová slova: Mikroskopická technika Prvoci Kmen metamonda, parabasalia, eugleny Kmen měňavkovci, výtrusovci, nálevníci Říše houby a živočichové Kmen microsporidie, houbovci, žahavci Kmen ploštěnci, měkkyši, kroužkovci, sumýšovci Kmen vířníci, vrtejši, hlístice, strunovci Kmen želvušky, členovci Podkmen klepítkatci, korýši, stonožkovci, šestinozí",
+      "cover_path": "pracovni-sesit-ze-zoologie-bezobratlych.webp",
+      "department": "zoologie-a-rybarstvi",
+      "courses": [
+        "AEA25E"
+      ]
+    },
+    {
+      "slug": "prakticka-cviceni-z-botaniky",
+      "title": "Praktická cvičení z botaniky",
+      "authors": "Jana Česká, Milan Skalický",
+      "isbn": "9788021323926",
+      "published_year": 2013,
+      "edition": "třetí",
+      "pages": 97,
+      "binding": "softcover",
+      "list_price_czk": 150,
+      "description": "Klíčová slova: Mikroskopie (mikrotechnika) Cytologie – eukaryotní rostlinná buňka a její stavba Histologie – rostlinná pletiva Organologie – stavba rostlinných orgánů Systematická botanika Studentský herbář – základní informace Pravidla psaní vědeckých jmen",
+      "cover_path": "prakticka-cviceni-z-botaniky.webp",
+      "department": "botaniky-a-fyziologie-rostlin",
+      "courses": [
+        "ABA09E"
+      ]
+    },
+    {
+      "slug": "pedologie-pro-ekonomy",
+      "title": "Pedologie pro ekonomy",
+      "authors": "Jaroslava Janků",
+      "isbn": "9788021311152",
+      "published_year": 2007,
+      "edition": "druhé 2007",
+      "pages": 58,
+      "binding": "softcover",
+      "list_price_czk": 100,
+      "description": "Klíčová slova: Pedologie nauka o půdě Pedologie aplikovaná v zemědělské ekonomice Půda v ekonomických souvislostech Přírodní podmínky zemědělských půd Cena půdy Kategorizace zemědělského území Využití BPEJ při ochraně zemědělského půdního fondu Rozvoj trhu s půdou",
+      "cover_path": "pedologie-pro-ekonomy.webp",
+      "department": "pedologie-a-ochrany-pud",
+      "courses": [
+        "APA06E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-vi-voda-v-atmosferevyparvlhkost-vzduchupudy-a-materialu",
+      "title": "Aplikovaná meteorologie VI. - Voda v atmosféře, výpar, vlhkost vzduchu, půdy a materiálu",
+      "authors": "Věra Kožnarová, Jiří Klabzuba",
+      "isbn": "9788021311237",
+      "published_year": 2008,
+      "edition": "první vydání",
+      "pages": 40,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Rovnovážný stav mezi fázemi vody, Hydrologický cyklus, Výpar vody – evaporace, Vlhkost vzduchu, Rovnovážná vlhkost materiálu",
+      "cover_path": "aplikovana-meteorologie-vi-voda-v-atmosferevyparvlhkost-vzduchupudy-a-materialu.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-xi-mikroklima-staji",
+      "title": "Aplikovaná meteorologie XI. - Mikroklima stájí",
+      "authors": "Věra Kožnarová, Jiří Klabzuba",
+      "isbn": "9788021308701",
+      "published_year": 2008,
+      "edition": null,
+      "pages": 32,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Časoprostorové kategorie klimatu, Složení stájového vzduchu, Termický režim interiéru, Teplota vzduchu ve stáji, Vlhkost vzduchu ve stáji, Větrání stájí, Osvětlení stájí a výběhů, Stáj jako pracoviště člověka",
+      "cover_path": "aplikovana-meteorologie-xi-mikroklima-staji.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-xii-mikroklima-pracovniho-a-obytneho-prostredi",
+      "title": "Aplikovaná meteorologie XII. - Mikroklima pracovního a obytného prostředí",
+      "authors": "Věra Kožnarová, Jiří Klabzuba",
+      "isbn": "9788021309289",
+      "published_year": 2008,
+      "edition": null,
+      "pages": 36,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Základní hygienické požadavky na mikroklima pracovního prostředí, Prach v ovzduší bytů a pracovišť, Teplo a chlad, Osvětlení, Hluk v pracovním a životním prostředí",
+      "cover_path": "aplikovana-meteorologie-xii-mikroklima-pracovniho-a-obytneho-prostredi.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "biochemie",
+      "title": "Biochemie",
+      "authors": "Vladimír Horák, Ludmila Staszová",
+      "isbn": "9788021309807",
+      "published_year": 2008,
+      "edition": null,
+      "pages": 180,
+      "binding": "softcover",
+      "list_price_czk": 165,
+      "description": "Klíčová slova: Biochemie Látkové složení organismů Peptidy a proteiny Biochemické reakce Enzymová katalysa Topochemie buňky Metabolismus Fotosynthesa Zápis genetické informace, genetický kód Viry Hormony Integrace metabolismu",
+      "cover_path": "biochemie.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA05E"
+      ]
+    },
+    {
+      "slug": "cviceni-z-fyziologie-rostlin-pracovni-sesit",
+      "title": "Cvičení z fyziologie rostlin - pracovní sešit",
+      "authors": "Václav Hejnák, Brigita Zámečníková, František Hnilička",
+      "isbn": "9788021313019",
+      "published_year": 2010,
+      "edition": null,
+      "pages": 95,
+      "binding": "softcover",
+      "list_price_czk": 130,
+      "description": "Klíčová slova: Fyzikálně-chemické vlastnosti rostlinné buňky, Úloha minerálních látek v metabolizmu rostlin, Vodní provoz rostlin, Fotosyntéza, Dýchání rostlin, Růst a celistvost rostlin, Pohyby rostlin, Rostlinné explantáty",
+      "cover_path": "cviceni-z-fyziologie-rostlin-pracovni-sesit.webp",
+      "department": "botaniky-a-fyziologie-rostlin",
+      "courses": [
+        "ABA79E"
+      ]
+    },
+    {
+      "slug": "cviceni-z-chemie-i",
+      "title": "Cvičení z chemie I.",
+      "authors": "Jana Dolejšová, Alena Hejtmánková, Vladimír Pivec",
+      "isbn": "9788021316850",
+      "published_year": 2010,
+      "edition": null,
+      "pages": 130,
+      "binding": "softcover",
+      "list_price_czk": 170,
+      "description": "Klíčová slova: Názvosloví anorganických sloučenin, Základní chemické pojmy, Chemické rovnice, Stechiometrické výpočty, Roztoky, Elektrolytická disociace, hydrolýza solí, výpočty pH, Výpočty v analytické chemii, Laboratorní práce",
+      "cover_path": "cviceni-z-chemie-i.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA15E"
+      ]
+    },
+    {
+      "slug": "cviceni-z-obecne-genetiky",
+      "title": "Cvičení z obecné genetiky",
+      "authors": "Pavel Vejl, Sylva Skupinová",
+      "isbn": "9788021304406",
+      "published_year": 2008,
+      "edition": null,
+      "pages": 118,
+      "binding": "softcover",
+      "list_price_czk": 150,
+      "description": "Klíčová slova: Základy molekulární genetiky, Cytologie a karyologie, Mendelismus, Genové interakce, Ověření skutečných štěpných poměrů, Genová vazby, Genetika, Heritabilita, Inzucht – inbreeding, Heteróze",
+      "cover_path": "cviceni-z-obecne-genetiky.webp",
+      "department": "genetiky-a-slechteni",
+      "courses": [
+        "AGA01E"
+      ]
+    },
+    {
+      "slug": "ekotoxikologie",
+      "title": "Ekotoxikologie",
+      "authors": "Daniela Pavlíková, Milan Pavlík, Ladislava Matějů, Jiří Balík",
+      "isbn": "9788021318434",
+      "published_year": 2009,
+      "edition": "druhé doplněné a přepracované 2008",
+      "pages": 172,
+      "binding": "softcover",
+      "list_price_czk": 170,
+      "description": "Klíčová slova: Toxikologie, její rozdělení a vymezení pojmů Interakce toxických látek s organismem Osud toxické látky v organismu Toxické látky v životním prostředí Základy analytické toxikologie Predikční toxikologie",
+      "cover_path": "ekotoxikologie.webp",
+      "department": "agroenvironmentalni-chemie-a-vyzivy-rostlin",
+      "courses": [
+        "AHA35E"
+      ]
+    },
+    {
+      "slug": "encyklopedie-picninarstvi",
+      "title": "Encyklopedie pícninářství",
+      "authors": "Jaromír Šantrůček a kolektiv",
+      "isbn": "9788021316058",
+      "published_year": 2016,
+      "edition": "První dotisk prvního vydání z roku 2007",
+      "pages": 158,
+      "binding": "softcover",
+      "list_price_czk": 160,
+      "description": "Klíčová slova: Význam a uplatnění pícních porostů, Vojtěška setá, Jetel luční, Ostatní jeteloviny, Trávy, Jetelovinotravní směsi na orné půdě, Jednoleté pícniny, Travní porosty, louky a pastviny, Konzervace a skladování píce, Trávníky",
+      "cover_path": "encyklopedie-picninarstvi.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "ATA24E"
+      ]
+    },
+    {
+      "slug": "fyziologie-rostlin",
+      "title": "Fyziologie rostlin",
+      "authors": "Václav Hejnák a kolektiv",
+      "isbn": "9788021316676",
+      "published_year": 2008,
+      "edition": "první",
+      "pages": 160,
+      "binding": "softcover",
+      "list_price_czk": 180,
+      "description": "Klíčová slova: Základní struktura a funkce rostlinné buňky Vodní režim rostlin Minerální výživa rostlin Fotosyntéza Dýchání rostlin Růst a vývoj rostlin Pohyby rostlin",
+      "cover_path": "fyziologie-rostlin.webp",
+      "department": "botaniky-a-fyziologie-rostlin",
+      "courses": [
+        "ABA79E"
+      ]
+    },
+    {
+      "slug": "genetika-se-zaklady-biometriky",
+      "title": "Genetika se základy biometriky",
+      "authors": "Barbora Hofmanová, Ivan Majzlík, Karel Mach, Luboš Vostrý",
+      "isbn": "9788021318007",
+      "published_year": 2008,
+      "edition": "první",
+      "pages": 126,
+      "binding": "softcover",
+      "list_price_czk": 85,
+      "description": "Klíčová slova: Molekulární základy genetiky, Cytogenetika, Monohybridní křížení, Pravděpodobnost a genetická prognóza, Genové interakce, Vazba vloh, Dědičnost a pohlaví, Základní statistické charakteristiky",
+      "cover_path": "genetika-se-zaklady-biometriky.webp",
+      "department": "genetiky-a-slechteni",
+      "courses": [
+        "AGA01E"
+      ]
+    },
+    {
+      "slug": "hydrogeology-for-natural-resources-and-the-environment",
+      "title": "Hydrogeology for natural resources and the environment",
+      "authors": "Svatopluk Matula",
+      "isbn": null,
+      "published_year": 2005,
+      "edition": "první",
+      "pages": 139,
+      "binding": "softcover",
+      "list_price_czk": 220,
+      "description": "Klíčová slova: Pores and grand water – Flow in pores Determination of hydraulic conductivity and permeability Unsteady ground water flow Flow to wells and boreholes Fractures and ground water Ground water in cavities, tubes, tunnels Hydrogeological characteristics of rocks Hydrogeological structures and discharge of ground water Environmental aspects of hydrogeology",
+      "cover_path": "hydrogeology-for-natural-resources-and-the-environment.webp",
+      "department": "geoenvironmentalnich-ved",
+      "courses": [
+        "ZOZ108E"
+      ]
+    },
+    {
+      "slug": "chemie-i",
+      "title": "Chemie I.",
+      "authors": "Jana Dolejšková, Zdeněk Marek, Alena Hejtmánková, Pavel Mader",
+      "isbn": "9788021316843",
+      "published_year": 2010,
+      "edition": "3.",
+      "pages": 212,
+      "binding": "softcover",
+      "list_price_czk": 220,
+      "description": "Klíčová slova: Struktura látek, Chemická reakce a zákonitosti jejího průběhu, Rovnováhy v roztocích elektrolytů, Disperzní soustavy, Chemie vybraných prvků – vodík, kyslík, halogeny, síra, dusík, fosfor, uhlík, křemík, kovové prvky, Minerální hnojiva, Chemické a instrumentální metody analytické chemie",
+      "cover_path": "chemie-i.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA15E"
+      ]
+    },
+    {
+      "slug": "chemie-ii",
+      "title": "Chemie II.",
+      "authors": "Jaromír Lachman, Miroslav Jankovský, Matyáš Orsák, Vladimír Pivec",
+      "isbn": "9788021310216",
+      "published_year": 2008,
+      "edition": "1. vydání",
+      "pages": 224,
+      "binding": "softcover",
+      "list_price_czk": 220,
+      "description": "Klíčová slova: Charakteristika organických sloučenin, Základní typy reakcí, Uhlovodíky, Halogenderiváty, Organické sloučeniny síry, Dusíkaté sloučeniny a sloučeniny fosforu, arsenu , boru a křemíku, Sloučeniny s kyslíkem, Di – a oligofukční látky, Přírodní látky, Nepolárně extrahované látky, Sacharidy, Nukleové kyseliny, Bílkoviny, Terpenoidy, Alkaloidy, Polyfenolické sloučeniny, Barviva, Vitaminy, Technické sloučeniny, Plasty, Pesticidy",
+      "cover_path": "chemie-ii.webp",
+      "department": "chemie",
+      "courses": [
+        "ACA03E"
+      ]
+    },
+    {
+      "slug": "modelovani-v-pedologii",
+      "title": "Modelování v pedologii",
+      "authors": "Radka Kodešová",
+      "isbn": null,
+      "published_year": 2019,
+      "edition": "3.",
+      "pages": 150,
+      "binding": "softcover",
+      "list_price_czk": 175,
+      "description": "Klíčová slova: Úvod Pedogenetické modely Modely porézní soustavy (mikroskopické měřítko) Hydraulické vlastnosti a teorie kapilárních modelů pro předpověď hydraulických vodivostí z průběhu retenčních čar půdní vlhkosti Předpověď hydraulických vlastností půd pomocí pedotransferových funkcí Modely popisující transportt vody v půdě Modely popisující transport plynu v půdě Modely popisující transport tepla v půdě, ve vodě rozpuštěných látek, nemísitelných fází Kalibrace modelů a inverzní modelování Variabilita půdních vlastností Modely pro transport vody a rozpuštěných látek zohledňující více – modální rozdělení pórového systému Aplikace programu RETC, využití kapilárního modelu Aplikace programu ROSETTA Aplikace metody nejmenších čtverců Aplikace programu HYDRUS – 1D Aplikace programu BPS",
+      "cover_path": "modelovani-v-pedologii.webp",
+      "department": "pedologie-a-ochrany-pud",
+      "courses": [
+        "APA06E"
+      ]
+    },
+    {
+      "slug": "obecna-genetika",
+      "title": "Obecná genetika",
+      "authors": "Vojtěch Hruban, Ivan Majzlík",
+      "isbn": "9788021306004",
+      "published_year": 2002,
+      "edition": "1. vydání 2002",
+      "pages": 316,
+      "binding": "softcover",
+      "list_price_czk": 0,
+      "description": "Klíčová slova: Základní pojmy, definice a význam genetiky, Molekulární základy dědičnosti, Cytologické základy dědičnosti, Buněčný cyklus a gametogeneze, Dědičnost na úrovni organizmu-mendelizmus, Genové interakce, Vazba genů a mapování genomu, Dědičnost a pohlaví, Mimojaderná dědičnost, Genetická kontrola ontogeneze, Mutace, Genetika v rámci populace, Principy a aplikace molekulární genetiky, Z dějin genetiky, Genetika a člověk",
+      "cover_path": "obecna-genetika.webp",
+      "department": "genetiky-a-slechteni",
+      "courses": [
+        "AGA01E"
+      ]
+    },
+    {
+      "slug": "agrochemie",
+      "title": "Agrochemie",
+      "authors": "Tlustoš, Švehla, Pavlík, Hanč",
+      "isbn": "9788021317130",
+      "published_year": 2008,
+      "edition": null,
+      "pages": 230,
+      "binding": "softcover",
+      "list_price_czk": 260,
+      "description": "Klíčová slova: Chemie, chemické disciplíny, Obecná a anorganická chemie, Atomy, Periodický systém prvků, Molekuly, Chemické reakce, Organická chemie a biochemie, Organické sloučeniny, Základní organické látky a jejich názvosloví, Energetika biochemických procesů, Agronomické využití chemických látek, Pesticidy, Minerální hnojiva",
+      "cover_path": "agrochemie.webp",
+      "department": "agroenvironmentalni-chemie-a-vyzivy-rostlin",
+      "courses": [
+        "AHA09E"
+      ]
+    },
+    {
+      "slug": "agrochemie-cviceni",
+      "title": "Agrochemie - cvičení",
+      "authors": "Jana Jaklová Dytrtová, Michal Jakl, Pavel Tlustoš",
+      "isbn": "9788021318342",
+      "published_year": 2011,
+      "edition": null,
+      "pages": 130,
+      "binding": "softcover",
+      "list_price_czk": 220,
+      "description": "Klíčová slova: Anorganické názvosloví, Chemické rovnice, Organické názvosloví, Chemické výpočty",
+      "cover_path": "agrochemie-cviceni.webp",
+      "department": "agroenvironmentalni-chemie-a-vyzivy-rostlin",
+      "courses": [
+        "AHA09E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-i-historie-a-soucasnost-cas-a-kalendare",
+      "title": "Aplikovaná meteorologie I. - Historie a současnost, čas a kalendáře",
+      "authors": "Věra Kožnarová, Jiří Klabzuba",
+      "isbn": "9788021312807",
+      "published_year": 2008,
+      "edition": "první vydání",
+      "pages": 40,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Historie meteorologie a klimatologie, Současnost, Meteorologie, Klimatologie, Fenologie, Vývoj meteorologických poznání, Informace meteorologické a klimatologické, Zdroje informací, Mezinárodní spolupráce, Čas, Termíny měření a pozorování, Hranice data, Kalendář, Epocha, éra, letopočet, Roční období",
+      "cover_path": "aplikovana-meteorologie-i-historie-a-soucasnost-cas-a-kalendare.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-ii-atmosfera-zeme",
+      "title": "Aplikovaná meteorologie II. - Atmosféra Země",
+      "authors": "Jiří Klabzuba",
+      "isbn": "9788021307056",
+      "published_year": 2007,
+      "edition": "první vydání",
+      "pages": 24,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Atmosféra země, Chemické složení atmosféry, Základní fyzikální vlastnosti atmosféry a její vertikální struktura, Troposféra, Stratosféra, Ozonosféra, Ionosféra, Horizontální členění troposféry – vzduchové hmoty",
+      "cover_path": "aplikovana-meteorologie-ii-atmosfera-zeme.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-iii-tlak-vzduchu-a-tlakove-utvary",
+      "title": "Aplikovaná meteorologie III. - Tlak vzduchu a tlakové útvary",
+      "authors": "Jiří Klabzuba, Věra Kožnarová",
+      "isbn": "9788021307049",
+      "published_year": 2007,
+      "edition": null,
+      "pages": 40,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Tlak vzduchu a tlakové útvary, Tlakové níže – cyklony a tlakové výše- anticyklony",
+      "cover_path": "aplikovana-meteorologie-iii-tlak-vzduchu-a-tlakove-utvary.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-iv-zareni-sluncezeme-a-atmosfery",
+      "title": "Aplikovaná meteorologie IV. - Záření Slunce, Země a atmosféry",
+      "authors": "Jiří Klabzuba",
+      "isbn": "9788021307261",
+      "published_year": 2008,
+      "edition": "první vydání",
+      "pages": 44,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Definice a základní pojmy Slunce jako zdroj zářivé energie Země a atmosféra jako zdroj záření Energetické účinky záření – radiační bilance Skleníkový efekt atmosféry Účinky zářivé energie na živé organismy Osvětlení Biočas a biorytmy",
+      "cover_path": "aplikovana-meteorologie-iv-zareni-sluncezeme-a-atmosfery.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    },
+    {
+      "slug": "aplikovana-meteorologie-v-bilance-tepla-na-aktivnim-povrchu-teplota-pudy-vzduchu-a-vody",
+      "title": "Aplikovaná meteorologie V. - Bilance tepla na aktivním povrchu, teplota půdy, vzduchu a vody",
+      "authors": "Jiří Klabzuba, Věra Kožnarová",
+      "isbn": "9788021307780",
+      "published_year": 2009,
+      "edition": "1. vydání",
+      "pages": 46,
+      "binding": "stapled",
+      "list_price_czk": 60,
+      "description": "Klíčová slova: Aktivní povrch, Teplo a teplota, Teplota půdy, Teplota vzduchu, Teplota vody",
+      "cover_path": "aplikovana-meteorologie-v-bilance-tepla-na-aktivnim-povrchu-teplota-pudy-vzduchu-a-vody.webp",
+      "department": "agroekologie-a-rostlinne-produkce",
+      "courses": [
+        "AAA37E"
+      ]
+    }
+  ]
+}

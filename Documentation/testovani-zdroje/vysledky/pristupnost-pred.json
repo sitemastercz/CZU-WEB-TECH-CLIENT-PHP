@@ -1,0 +1,5415 @@
+{
+ "label": "pred",
+ "date": "2026-11-20",
+ "commit": "d996294",
+ "axeVersion": "4.10.3",
+ "tags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa"
+ ],
+ "states": [
+  {
+   "state": "cookie-lista",
+   "violations": []
+  },
+  {
+   "state": "uvod",
+   "violations": []
+  },
+  {
+   "state": "katalog",
+   "violations": []
+  },
+  {
+   "state": "katalog-prazdny",
+   "violations": []
+  },
+  {
+   "state": "kniha",
+   "violations": []
+  },
+  {
+   "state": "kosik-a",
+   "violations": []
+  },
+  {
+   "state": "pokladna",
+   "violations": []
+  },
+  {
+   "state": "pokladna-chyby",
+   "violations": []
+  },
+  {
+   "state": "platba",
+   "violations": []
+  },
+  {
+   "state": "platba-varovani",
+   "violations": []
+  },
+  {
+   "state": "platba-vyprsela",
+   "violations": []
+  },
+  {
+   "state": "zaplaceno",
+   "violations": []
+  },
+  {
+   "state": "kosik-b",
+   "violations": []
+  },
+  {
+   "state": "kosik-b-kontakt",
+   "violations": []
+  },
+  {
+   "state": "kosik-prazdny",
+   "violations": []
+  },
+  {
+   "state": "kosik-chyba-uloziste",
+   "violations": []
+  },
+  {
+   "state": "kosik-a-mobil",
+   "violations": []
+  },
+  {
+   "state": "kosik-b-mobil",
+   "violations": []
+  },
+  {
+   "state": "prodat-1",
+   "violations": []
+  },
+  {
+   "state": "prodat-nenalezeno",
+   "violations": []
+  },
+  {
+   "state": "prodat-2",
+   "violations": []
+  },
+  {
+   "state": "prodat-chyby",
+   "violations": []
+  },
+  {
+   "state": "prodat-3",
+   "violations": []
+  },
+  {
+   "state": "ucet",
+   "violations": []
+  },
+  {
+   "state": "ucet-smazano",
+   "violations": []
+  },
+  {
+   "state": "404",
+   "violations": []
+  },
+  {
+   "state": "chyba",
+   "violations": []
+  },
+  {
+   "state": "uvod-mobil",
+   "violations": []
+  },
+  {
+   "state": "katalog-mobil",
+   "violations": []
+  }
+ ],
+ "pages": [
+  {
+   "page": "uvod",
+   "width": 1440,
+   "title": "Bazar skript a učebnic ČZU – kup a prodej | inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "calc-price",
+     "cls": "calc-input",
+     "w": 69,
+     "h": 22
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "katalog",
+   "width": 1440,
+   "title": "Použitá skripta a učebnice ČZU – katalog – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "cat-max",
+     "cls": "range",
+     "w": 232,
+     "h": 16
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "detail",
+   "width": 1440,
+   "title": "Biochemie (ACA05E) – skripta ČZU – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Úvod",
+     "cls": "",
+     "w": 36,
+     "h": 19
+    },
+    {
+     "name": "Katalog",
+     "cls": "",
+     "w": 63,
+     "h": 19
+    },
+    {
+     "name": "FAPPZ",
+     "cls": "",
+     "w": 45,
+     "h": 19
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "kosik-a",
+   "width": 1440,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Agrochemie",
+     "cls": "row-title",
+     "w": 120,
+     "h": 23
+    },
+    {
+     "name": "Biochemie",
+     "cls": "row-title",
+     "w": 104,
+     "h": 23
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "kosik-b",
+   "width": 1440,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Agrochemie",
+     "cls": "row-title",
+     "w": 351,
+     "h": 23
+    },
+    {
+     "name": "Biochemie",
+     "cls": "row-title",
+     "w": 351,
+     "h": 23
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "pokladna",
+   "width": 1440,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "prodej",
+   "width": 1440,
+   "title": "Prodat knihu – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-prodeje",
+   "width": 1440,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-nakupy",
+   "width": 1440,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-knihy",
+   "width": 1440,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-nastaveni",
+   "width": 1440,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "kontakt",
+   "width": 1440,
+   "title": "Kontakt – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "podminky",
+   "width": 1440,
+   "title": "Podmínky a ochrana osobních údajů – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "cookies",
+   "width": 1440,
+   "title": "Cookies – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "pristupnost",
+   "width": 1440,
+   "title": "Prohlášení o přístupnosti – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "nenalezeno",
+   "width": 1440,
+   "title": "Stránka nenalezena – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "uvod",
+   "width": 390,
+   "title": "Bazar skript a učebnic ČZU – kup a prodej | inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "calc-price",
+     "cls": "calc-input",
+     "w": 69,
+     "h": 22
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "katalog",
+   "width": 390,
+   "title": "Použitá skripta a učebnice ČZU – katalog – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "cat-max",
+     "cls": "range",
+     "w": 326,
+     "h": 16
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "detail",
+   "width": 390,
+   "title": "Biochemie (ACA05E) – skripta ČZU – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "kosik-a",
+   "width": 390,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Agrochemie",
+     "cls": "row-title",
+     "w": 101,
+     "h": 19
+    },
+    {
+     "name": "Biochemie",
+     "cls": "row-title",
+     "w": 88,
+     "h": 19
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "kosik-b",
+   "width": 390,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Agrochemie",
+     "cls": "row-title",
+     "w": 270,
+     "h": 19
+    },
+    {
+     "name": "Biochemie",
+     "cls": "row-title",
+     "w": 270,
+     "h": 19
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "pokladna",
+   "width": 390,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "prodej",
+   "width": 390,
+   "title": "Prodat knihu – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-prodeje",
+   "width": 390,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-nakupy",
+   "width": 390,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-knihy",
+   "width": 390,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-nastaveni",
+   "width": 390,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "kontakt",
+   "width": 390,
+   "title": "Kontakt – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "podminky",
+   "width": 390,
+   "title": "Podmínky a ochrana osobních údajů – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "cookies",
+   "width": 390,
+   "title": "Cookies – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "pristupnost",
+   "width": 390,
+   "title": "Prohlášení o přístupnosti – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "nenalezeno",
+   "width": 390,
+   "title": "Stránka nenalezena – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "uvod",
+   "width": 320,
+   "title": "Bazar skript a učebnic ČZU – kup a prodej | inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "calc-price",
+     "cls": "calc-input",
+     "w": 69,
+     "h": 22
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "katalog",
+   "width": 320,
+   "title": "Použitá skripta a učebnice ČZU – katalog – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "cat-max",
+     "cls": "range",
+     "w": 256,
+     "h": 16
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "detail",
+   "width": 320,
+   "title": "Biochemie (ACA05E) – skripta ČZU – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "kosik-a",
+   "width": 320,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Agrochemie",
+     "cls": "row-title",
+     "w": 101,
+     "h": 19
+    },
+    {
+     "name": "Biochemie",
+     "cls": "row-title",
+     "w": 88,
+     "h": 19
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "kosik-b",
+   "width": 320,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [
+    {
+     "name": "Agrochemie",
+     "cls": "row-title",
+     "w": 200,
+     "h": 19
+    },
+    {
+     "name": "Biochemie",
+     "cls": "row-title",
+     "w": 200,
+     "h": 19
+    }
+   ],
+   "violations": []
+  },
+  {
+   "page": "pokladna",
+   "width": 320,
+   "title": "Košík – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "prodej",
+   "width": 320,
+   "title": "Prodat knihu – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-prodeje",
+   "width": 320,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-nakupy",
+   "width": 320,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-knihy",
+   "width": 320,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "ucet-nastaveni",
+   "width": 320,
+   "title": "Můj účet – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "kontakt",
+   "width": 320,
+   "title": "Kontakt – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "podminky",
+   "width": 320,
+   "title": "Podmínky a ochrana osobních údajů – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "cookies",
+   "width": 320,
+   "title": "Cookies – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "pristupnost",
+   "width": 320,
+   "title": "Prohlášení o přístupnosti – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  },
+  {
+   "page": "nenalezeno",
+   "width": 320,
+   "title": "Stránka nenalezena – inzertio",
+   "lang": "cs",
+   "h1": 1,
+   "headingSkips": 0,
+   "landmarks": "header nav main footer",
+   "skipLink": true,
+   "overflow": false,
+   "imagesWithoutAlt": 0,
+   "smallTargets": [],
+   "violations": []
+  }
+ ],
+ "focus": [
+  {
+   "page": "uvod",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "INPUT",
+     "tag": "input",
+     "cls": "search-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": true,
+     "covered": false
+    },
+    {
+     "name": "Hledat",
+     "tag": "button",
+     "cls": "btn btn-dark search-btn",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FAPPZ",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FLD",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FTZ",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FŽP",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "PEF",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "TF",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "IVP",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "MIKROEKONOMIE PEF – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-white",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BOTANIKA FAPPZ – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BIOCHEMIE FAPPZ – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-light",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "DENDROLOGIE FLD – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-plain",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "EKOLOGIE FŽP – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-dark spine-tilt",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Celý katalog →",
+     "tag": "a",
+     "cls": "more",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BiochemieACA05EFAPPZ165 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chemie I.ACA15EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "PedologieAPA06EFAPPZ200 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "AgrochemieAHA09EFAPPZ260 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov zvířatALI01EFAPPZ280 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "ParazitologieAEA03EFAPPZ280 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu →",
+     "tag": "a",
+     "cls": "btn btn-accent btn-lg",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "calc-price",
+     "tag": "input",
+     "cls": "calc-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "katalog",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "VŠEVšechny fakulty61",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FAPPZFakulta agrobiologie, potravinových",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FŽPFakulta životního prostředí4",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "PEFProvozně ekonomická fakulta3",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "TFTechnická fakulta2",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "cat-max",
+     "tag": "input",
+     "cls": "range",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "cat-q",
+     "tag": "input",
+     "cls": "search-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": true,
+     "covered": false
+    },
+    {
+     "name": "Hledat",
+     "tag": "button",
+     "cls": "btn btn-dark search-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nejnovější",
+     "tag": "button",
+     "cls": "sort-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nejlevnější",
+     "tag": "button",
+     "cls": "sort-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nejdražší",
+     "tag": "button",
+     "cls": "sort-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "AgrochemieAHA09EFAPPZ260 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Agrochemie - cvičeníAHA09EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie I. - Historie a ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie II. - Atmosféra ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie III. - Tlak vzdu",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie IV. - Záření Slu",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie V. - Bilance tep",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie VI. - Voda v atm",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie XI. - Mikroklima",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie XII. - Mikroklim",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BiochemieACA05EFAPPZ165 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chemie I.ACA15EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chemie II.ACA03EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov drůbeže I.ADA20EFAPPZ140 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov drůbeže II.ADA20EFAPPZ100 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov zvířatALI01EFAPPZ280 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z chemieACA15EFAPPZ170 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z chemie I.ACA15EFAPPZ170 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z chemie II. – organickéACA03EFA",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z fyziologie rostlin - pracovní ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z obecné genetikyAGA01EFAPPZ150 ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z paliv a mazivACT01EFAPPZ160 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení ze zoologieAEA26EFAPPZ70 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "EkotoxikologieAHA35EFAPPZ170 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Zobrazit další",
+     "tag": "button",
+     "cls": "btn btn-outline",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "detail",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FAPPZ",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "V košíku →✓",
+     "tag": "button",
+     "cls": "btn btn-accent btn-lg btn-block",
+     "ring": true,
+     "ringContrast": 4.7,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přejít do košíku→",
+     "tag": "a",
+     "cls": "btn btn-outline btn-block",
+     "ring": true,
+     "ringContrast": 4.7,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Praktická laboratorní cvičení z biochemi",
+     "tag": "a",
+     "cls": "offer-name list-row-main",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "kosik-a",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "←Zpět",
+     "tag": "a",
+     "cls": "step-chip step-chip-back",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Agrochemie",
+     "tag": "a",
+     "cls": "row-title",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odebrat Agrochemie",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Biochemie",
+     "tag": "a",
+     "cls": "row-title",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odebrat Biochemie",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "K pokladně→",
+     "tag": "button",
+     "cls": "btn btn-accent btn-lg btn-block",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "kosik-b",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Agrochemie",
+     "tag": "a",
+     "cls": "row-title",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odebrat Agrochemie",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Biochemie",
+     "tag": "a",
+     "cls": "row-title",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odebrat Biochemie",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "← Zpět do katalogu",
+     "tag": "a",
+     "cls": "ab-back",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Pokračovat k objednávce→",
+     "tag": "button",
+     "cls": "btn btn-accent btn-lg btn-block",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "pokladna",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík",
+     "tag": "button",
+     "cls": "crumb-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "←Zpět",
+     "tag": "button",
+     "cls": "step-chip step-chip-back",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Zpět na krok 1: Košík",
+     "tag": "button",
+     "cls": "step-chip step-chip-done",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Bez registraceJen e-mail a telefon",
+     "tag": "button",
+     "cls": "mode",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přihlásit seŠkolním e-mailem ČZU",
+     "tag": "button",
+     "cls": "mode",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "co-email",
+     "tag": "input",
+     "cls": "input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "co-phone",
+     "tag": "input",
+     "cls": "input input-mono",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "co-agree",
+     "tag": "input",
+     "cls": "check-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "obchodními podmínkami",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Objednat a zaplatit→",
+     "tag": "button",
+     "cls": "btn btn-accent btn-lg btn-block",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "prodej",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "←Zpět",
+     "tag": "a",
+     "cls": "step-chip step-chip-back",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "sell-q",
+     "tag": "input",
+     "cls": "search-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": true,
+     "covered": false
+    },
+    {
+     "name": "Hledat",
+     "tag": "button",
+     "cls": "btn btn-dark search-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "KNIHA TU NENÍ? PŘIDEJ NOVOUVyplníš název",
+     "tag": "button",
+     "cls": "add-new",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "AgrochemieTlustoš, Švehla, Pavlík, HančA",
+     "tag": "button",
+     "cls": "pick list-row",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Agrochemie - cvičeníJana Jaklová Dytrtov",
+     "tag": "button",
+     "cls": "pick list-row",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie I. - Historie a ",
+     "tag": "button",
+     "cls": "pick list-row",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie II. - Atmosféra ",
+     "tag": "button",
+     "cls": "pick list-row",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "ucet-prodeje",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodeje1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nákupy1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Moje knihy",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nastavení",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odhlásit",
+     "tag": "a",
+     "cls": "link-btn link-btn-light acc-logout",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Vloženo ✓",
+     "tag": "button",
+     "cls": "btn btn-accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodloužitze 48 na 72 h",
+     "tag": "button",
+     "cls": "btn btn-outline opt-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nestihnupředat nebo zrušit",
+     "tag": "a",
+     "cls": "btn btn-outline opt-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "ucet-nakupy",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodeje1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nákupy1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Moje knihy",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nastavení",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odhlásit",
+     "tag": "a",
+     "cls": "link-btn link-btn-light acc-logout",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Vyzvednuto ✓",
+     "tag": "button",
+     "cls": "btn btn-accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Detail →",
+     "tag": "a",
+     "cls": "btn btn-outline",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "ucet-knihy",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodeje1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nákupy1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Moje knihy",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nastavení",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odhlásit",
+     "tag": "a",
+     "cls": "link-btn link-btn-light acc-logout",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Upravit Aplikovaná meteorologie III. - T",
+     "tag": "a",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Skrýt Aplikovaná meteorologie III. - Tla",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Smazat Aplikovaná meteorologie III. - Tl",
+     "tag": "button",
+     "cls": "link-btn accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Upravit Aplikovaná meteorologie IV. - Zá",
+     "tag": "a",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Skrýt Aplikovaná meteorologie IV. - Záře",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Smazat Aplikovaná meteorologie IV. - Zář",
+     "tag": "button",
+     "cls": "link-btn accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Upravit Aplikovaná meteorologie V. - Bil",
+     "tag": "a",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Skrýt Aplikovaná meteorologie V. - Bilan",
+     "tag": "button",
+     "cls": "link-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Smazat Aplikovaná meteorologie V. - Bila",
+     "tag": "button",
+     "cls": "link-btn accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přidat další knihu →",
+     "tag": "a",
+     "cls": "btn btn-accent btn-lg acc-add",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "ucet-nastaveni",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodeje1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nákupy1 nové",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Moje knihy",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nastavení",
+     "tag": "a",
+     "cls": "tab",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odhlásit",
+     "tag": "a",
+     "cls": "link-btn link-btn-light acc-logout",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "INPUT",
+     "tag": "input",
+     "cls": "input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "INPUT",
+     "tag": "input",
+     "cls": "input input-mono",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Uložit →✓",
+     "tag": "button",
+     "cls": "btn btn-accent btn-lg",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "kontakt",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "info@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "úvodní stránce",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "gdpr@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "podminky",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvodní ustanovení",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Role na webu",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Informace o online tržišti",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Inzeráty",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Objednávka a platba",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Předání přes EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Provize a výplata",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Vady a reklamace",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Účet",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odpovědnost provozovatele",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Ochrana osobních údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Řešení sporů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Závěrečná ustanovení",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "info@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "info@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "gdpr@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "nastavení cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "gdpr@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "uoou.gov.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "adr.coi.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "cookies",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Změnit nastavení cookies",
+     "tag": "button",
+     "cls": "btn btn-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "zásadách ochrany osobních údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "pristupnost",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "info@lorem-ipsum.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "www.coi.cz",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "nenalezeno",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík2 v košíku",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Zpět do katalogu →",
+     "tag": "a",
+     "cls": "btn btn-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  }
+ ],
+ "focusWithBanner": [
+  {
+   "page": "uvod",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odmítnout vše",
+     "tag": "button",
+     "cls": "btn btn-dark btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přijmout vše",
+     "tag": "button",
+     "cls": "btn btn-dark btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Více o cookies",
+     "tag": "a",
+     "cls": "btn btn-outline btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "INPUT",
+     "tag": "input",
+     "cls": "search-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": true,
+     "covered": false
+    },
+    {
+     "name": "Hledat",
+     "tag": "button",
+     "cls": "btn btn-dark search-btn",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FAPPZ",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FLD",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FTZ",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FŽP",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "PEF",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "TF",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "IVP",
+     "tag": "a",
+     "cls": "chip chip-on-dark",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "MIKROEKONOMIE PEF – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-white",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BOTANIKA FAPPZ – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-accent",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BIOCHEMIE FAPPZ – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-light",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "DENDROLOGIE FLD – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-plain",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "EKOLOGIE FŽP – hledat v katalogu",
+     "tag": "a",
+     "cls": "spine spine-dark spine-tilt",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Celý katalog →",
+     "tag": "a",
+     "cls": "more",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BiochemieACA05EFAPPZ165 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chemie I.ACA15EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "PedologieAPA06EFAPPZ200 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "AgrochemieAHA09EFAPPZ260 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov zvířatALI01EFAPPZ280 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "ParazitologieAEA03EFAPPZ280 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu →",
+     "tag": "a",
+     "cls": "btn btn-accent btn-lg",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "calc-price",
+     "tag": "input",
+     "cls": "calc-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "katalog",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odmítnout vše",
+     "tag": "button",
+     "cls": "btn btn-dark btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přijmout vše",
+     "tag": "button",
+     "cls": "btn btn-dark btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Více o cookies",
+     "tag": "a",
+     "cls": "btn btn-outline btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "VŠEVšechny fakulty61",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FAPPZFakulta agrobiologie, potravinových",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FŽPFakulta životního prostředí4",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "PEFProvozně ekonomická fakulta3",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "TFTechnická fakulta2",
+     "tag": "button",
+     "cls": "fac-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "cat-max",
+     "tag": "input",
+     "cls": "range",
+     "ring": true,
+     "ringContrast": 1,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "cat-q",
+     "tag": "input",
+     "cls": "search-input",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": true,
+     "covered": false
+    },
+    {
+     "name": "Hledat",
+     "tag": "button",
+     "cls": "btn btn-dark search-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nejnovější",
+     "tag": "button",
+     "cls": "sort-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nejlevnější",
+     "tag": "button",
+     "cls": "sort-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Nejdražší",
+     "tag": "button",
+     "cls": "sort-btn",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "AgrochemieAHA09EFAPPZ260 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Agrochemie - cvičeníAHA09EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie I. - Historie a ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie II. - Atmosféra ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie III. - Tlak vzdu",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie IV. - Záření Slu",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie V. - Bilance tep",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie VI. - Voda v atm",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie XI. - Mikroklima",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Aplikovaná meteorologie XII. - Mikroklim",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "BiochemieACA05EFAPPZ165 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chemie I.ACA15EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chemie II.ACA03EFAPPZ220 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov drůbeže I.ADA20EFAPPZ140 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov drůbeže II.ADA20EFAPPZ100 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Chov zvířatALI01EFAPPZ280 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z chemieACA15EFAPPZ170 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z chemie I.ACA15EFAPPZ170 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z chemie II. – organickéACA03EFA",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z fyziologie rostlin - pracovní ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z obecné genetikyAGA01EFAPPZ150 ",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení z paliv a mazivACT01EFAPPZ160 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cvičení ze zoologieAEA26EFAPPZ70 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "EkotoxikologieAHA35EFAPPZ170 Kč",
+     "tag": "a",
+     "cls": "book",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Zobrazit další",
+     "tag": "button",
+     "cls": "btn btn-outline",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  },
+  {
+   "page": "detail",
+   "stops": [
+    {
+     "name": "Přeskočit na obsah",
+     "tag": "a",
+     "cls": "skip-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Odmítnout vše",
+     "tag": "button",
+     "cls": "btn btn-dark btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přijmout vše",
+     "tag": "button",
+     "cls": "btn btn-dark btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Více o cookies",
+     "tag": "a",
+     "cls": "btn btn-outline btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "inzertio, úvod",
+     "tag": "a",
+     "cls": "logo",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Můj účet",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Košík",
+     "tag": "a",
+     "cls": "nav-link",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Prodat knihu",
+     "tag": "a",
+     "cls": "btn btn-accent btn-sm",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Úvod",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Katalog",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "FAPPZ",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Do košíku →✓",
+     "tag": "button",
+     "cls": "btn btn-dark btn-lg btn-block",
+     "ring": true,
+     "ringContrast": 4.7,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Praktická laboratorní cvičení z biochemi",
+     "tag": "a",
+     "cls": "offer-name list-row-main",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Jak to funguje",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Výdejní místo EVROBOX",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Podmínky a ochrana údajů",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Cookies",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Přístupnost",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    },
+    {
+     "name": "Kontakt",
+     "tag": "a",
+     "cls": "",
+     "ring": true,
+     "ringContrast": 5.4,
+     "ringShared": false,
+     "covered": false
+    }
+   ]
+  }
+ ],
+ "keyboard": [
+  {
+   "variant": "a",
+   "ok": true,
+   "tabs": {
+    "doKosiku": 10,
+    "prejitDoKosiku": 1,
+    "kPokladne": 11,
+    "email": 5,
+    "zaplatit": 4
+   },
+   "total": 31
+  },
+  {
+   "variant": "b",
+   "ok": true,
+   "tabs": {
+    "doKosiku": 10,
+    "prejitDoKosiku": 1,
+    "kPokladne": 11,
+    "email": 4,
+    "zaplatit": 3
+   },
+   "total": 29
+  }
+ ],
+ "reducedMotion": [
+  {
+   "page": "katalog",
+   "animation": "none 1e-05s",
+   "buttonTransition": "1e-05s"
+  },
+  {
+   "page": "kosik-a",
+   "animation": "none 1e-05s",
+   "buttonTransition": "1e-05s"
+  },
+  {
+   "page": "uvod",
+   "animation": "none 1e-05s",
+   "buttonTransition": "1e-05s"
+  }
+ ],
+ "tableRoles": "- table:\n  - rowgroup:\n    - row \"Obálka Kniha Stav Prodávající Cena Odebrat\":\n      - columnheader \"Obálka\"\n      - columnheader \"Kniha\"\n      - columnheader \"Stav\"\n      - columnheader \"Prodávající\"\n      - columnheader \"Cena\"\n      - columnheader \"Odebrat\"\n  - rowgroup:\n    - 'row \"Agrochemie AHA09E FAPPZ Stav: Jako nová Prodávající: Tereza N. 260 Kč Odebrat Agrochemie\"':\n      - cell\n      - cell \"Agrochemie AHA09E FAPPZ\":\n        - link \"Agrochemie\":\n          - /url: kniha.html?id=agrochemie\n        - text: AHA09E FAPPZ\n      - 'cell \"Stav: Jako nová\"'\n      - 'cell \"Prodávající: Tereza N.\"'\n      - cell \"260 Kč\"\n      - cell \"Odebrat Agrochemie\":\n        - button \"Odebrat Agrochemie\": Odebrat\n    - 'row \"Biochemie ACA05E FAPPZ Stav: Používaná Prodávající: Tereza N. 165 Kč Odebrat Biochemie\"':\n      - cell\n      - cell \"Biochemie ACA05E FAPPZ\":\n        - link \"Biochemie\":\n          - /url: kniha.html?id=biochemie\n        - text: ACA05E FAPPZ\n      - 'cell \"Stav: Používaná\"'\n      - 'cell \"Prodávající: Tereza N.\"'\n      - cell \"165 Kč\"\n      - cell \"Odebrat Biochemie\":\n        - button \"Odebrat Biochemie\": Odebrat"
+}

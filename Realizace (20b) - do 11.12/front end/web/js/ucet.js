@@ -149,6 +149,7 @@
 
     const update = (changes, focusId) => {
       Object.assign(state, changes);
+      A.setTitle(`${TABS[state.tab].title} – Můj účet`);
       A.morph(main, view());
       if (focusId) A.focus(focusId);
     };
@@ -186,6 +187,6 @@
 
     window.addEventListener("popstate", () => showTab(readTab()));
 
-    A.morph(main, view());
+    update({});
   });
 })();

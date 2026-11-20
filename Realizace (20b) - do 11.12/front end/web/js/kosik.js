@@ -176,10 +176,12 @@
     };
     const variant = VARIANTS[document.documentElement.dataset.abKosik] || VARIANTS.a;
 
+    const stepTitle = () => (state.step === RECEIPT ? "Zaplaceno" : variant.labels[state.step]);
+
     const head = () => {
       const { aside, below } = variant.progress(variant.labels);
       const current = Math.min(state.step, PAYMENT);
-      const title = state.step === RECEIPT ? "Zaplaceno" : variant.labels[state.step];
+      const title = stepTitle();
       return html`${A.pageHead({ crumbs: A.stepCrumbs(variant.labels, current, canGoBack()), title, aside })}${below}`;
     };
 
@@ -265,6 +267,7 @@
     let timer = null;
 
     const render = () => {
+      A.setTitle(stepTitle());
       A.morph(main, view());
       clearTimeout(timer);
       if (state.step === PAYMENT && secondsLeft() > 0) timer = setTimeout(render, (state.deadline - Date.now()) % 1000 || 1000);

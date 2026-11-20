@@ -1,0 +1,216 @@
+{
+ "date": "2026-11-20",
+ "tasks": [
+  {
+   "name": "Najít skripta podle kódu předmětu a otevřít detail",
+   "done": true,
+   "steps": 3,
+   "clicks": 2,
+   "fields": 1,
+   "log": [
+    "vyplnění: kód předmětu do hledání na úvodu",
+    "klik: Hledat",
+    "klik: první nalezená kniha"
+   ],
+   "error": ""
+  },
+  {
+   "name": "Koupit knihu z detailu až po potvrzení platby",
+   "done": true,
+   "steps": 8,
+   "clicks": 6,
+   "fields": 2,
+   "log": [
+    "klik: Do košíku",
+    "klik: Přejít do košíku",
+    "klik: K pokladně",
+    "vyplnění: e-mail",
+    "vyplnění: telefon",
+    "klik: souhlas s podmínkami",
+    "klik: Objednat a zaplatit",
+    "klik: Zaplatit"
+   ],
+   "error": ""
+  },
+  {
+   "name": "Nabídnout k prodeji knihu, která už v katalogu je",
+   "done": true,
+   "steps": 4,
+   "clicks": 3,
+   "fields": 1,
+   "log": [
+    "klik: Prodat knihu v menu",
+    "vyplnění: název knihy do hledání",
+    "klik: nalezená kniha",
+    "klik: Přidat do katalogu"
+   ],
+   "error": ""
+  },
+  {
+   "name": "Nabídnout k prodeji knihu, která v katalogu není",
+   "done": true,
+   "steps": 6,
+   "clicks": 3,
+   "fields": 3,
+   "log": [
+    "klik: Prodat knihu v menu",
+    "klik: Kniha tu není? Přidej novou",
+    "vyplnění: název",
+    "vyplnění: kód předmětu",
+    "vyplnění: cena",
+    "klik: Přidat do katalogu"
+   ],
+   "error": ""
+  },
+  {
+   "name": "Potvrdit v účtu vložení prodané knihy do EVROBOXu",
+   "done": true,
+   "steps": 2,
+   "clicks": 2,
+   "fields": 0,
+   "log": [
+    "klik: Můj účet v menu",
+    "klik: Vloženo"
+   ],
+   "error": ""
+  },
+  {
+   "name": "Zobrazit skripta fakulty PEF od nejlevnějších",
+   "done": true,
+   "steps": 3,
+   "clicks": 3,
+   "fields": 0,
+   "log": [
+    "klik: Katalog v menu",
+    "klik: fakulta PEF",
+    "klik: Nejlevnější"
+   ],
+   "error": ""
+  }
+ ],
+ "cart": [
+  {
+   "device": "počítač 1440 × 900",
+   "books": 1,
+   "variant": "a",
+   "buttonTop": 639,
+   "buttonVisible": true,
+   "totalVisible": true,
+   "buttonHeight": 67,
+   "buttonLines": 1,
+   "pageHeight": 954,
+   "words": 69
+  },
+  {
+   "device": "počítač 1440 × 900",
+   "books": 1,
+   "variant": "b",
+   "buttonTop": 846,
+   "buttonVisible": false,
+   "totalVisible": true,
+   "buttonHeight": 92,
+   "buttonLines": 2,
+   "pageHeight": 1321,
+   "words": 90
+  },
+  {
+   "device": "počítač 1440 × 900",
+   "books": 3,
+   "variant": "a",
+   "buttonTop": 731,
+   "buttonVisible": true,
+   "totalVisible": true,
+   "buttonHeight": 67,
+   "buttonLines": 1,
+   "pageHeight": 1105,
+   "words": 92
+  },
+  {
+   "device": "počítač 1440 × 900",
+   "books": 3,
+   "variant": "b",
+   "buttonTop": 1122,
+   "buttonVisible": false,
+   "totalVisible": false,
+   "buttonHeight": 92,
+   "buttonLines": 2,
+   "pageHeight": 1597,
+   "words": 110
+  },
+  {
+   "device": "mobil 390 × 844",
+   "books": 1,
+   "variant": "a",
+   "buttonTop": 913,
+   "buttonVisible": false,
+   "totalVisible": false,
+   "buttonHeight": 67,
+   "buttonLines": 1,
+   "pageHeight": 1359,
+   "words": 69
+  },
+  {
+   "device": "mobil 390 × 844",
+   "books": 1,
+   "variant": "b",
+   "buttonTop": 706,
+   "buttonVisible": true,
+   "totalVisible": true,
+   "buttonHeight": 92,
+   "buttonLines": 2,
+   "pageHeight": 1583,
+   "words": 90
+  },
+  {
+   "device": "mobil 390 × 844",
+   "books": 3,
+   "variant": "a",
+   "buttonTop": 1309,
+   "buttonVisible": false,
+   "totalVisible": false,
+   "buttonHeight": 67,
+   "buttonLines": 1,
+   "pageHeight": 1755,
+   "words": 92
+  },
+  {
+   "device": "mobil 390 × 844",
+   "books": 3,
+   "variant": "b",
+   "buttonTop": 1054,
+   "buttonVisible": false,
+   "totalVisible": false,
+   "buttonHeight": 92,
+   "buttonLines": 2,
+   "pageHeight": 1931,
+   "words": 110
+  }
+ ],
+ "checks": {
+  "catalogAfterBack": {
+   "faculty": "PEF",
+   "sort": "new",
+   "priceLimit": "bez limitu",
+   "search": "",
+   "url": "?fakulta=PEF"
+  },
+  "sellEnter": "nová kniha",
+  "sellAfterBack": "about:blank",
+  "checkboxAfterBlurClick": false,
+  "errorsAfterBlurClick": [
+   "Chyba: Vyplň e-mail."
+  ],
+  "freeBooks": [
+   "Obecná genetika"
+  ],
+  "faculties": [
+   "FAPPZ: 52",
+   "FLD: 0",
+   "FTZ: 0",
+   "FŽP: 4",
+   "PEF: 3",
+   "TF: 2",
+   "IVP: 0"
+  ]
+ }
+}

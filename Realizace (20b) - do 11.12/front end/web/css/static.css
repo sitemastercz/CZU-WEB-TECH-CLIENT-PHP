@@ -12,3 +12,16 @@
 .cat-main[data-settled] .books > * {
   animation: none;
 }
+
+.filters .fac-btn[aria-pressed="true"]:focus-visible,
+.filters .tab[aria-current="page"]:focus-visible {
+  outline-color: var(--k);
+}
+
+.search .search-btn:focus-visible {
+  outline-color: var(--a);
+}
+
+.filters .range:focus-visible {
+  outline-offset: 4px;
+}

@@ -53,7 +53,7 @@
             </nav>
             <h1 class="h-display page-title" tabindex="-1">Přístupnost</h1>
           </div>
-          <div class="page-head-aside"><span class="meta-text">Platné od 9. 11. 2026</span></div>
+          <div class="page-head-aside"><span class="meta-text">Platné od 20. 11. 2026</span></div>
         </section>
         <article class="prose">
           <p class="lead">Chceme, aby si skripta na inzertiu koupil nebo prodal každý, i s čtečkou obrazovky, jen z klávesnice nebo se zvětšeným písmem.</p>
@@ -78,9 +78,15 @@
           <ul>
             <li>Fotky knih zatím nahrát nejde. Místo nich ukazujeme jen zástupnou obálku s názvem.</li>
             <li>Web jsme zatím netestovali se čtečkami obrazovky (VoiceOver, NVDA). Opravy jsme ověřili kódem a průchodem klávesnicí.</li>
+            <li>Posuvník ceny, pole kalkulačky a některé textové odkazy jsou nižší než 24 px, což doporučuje novější verze pravidel WCAG 2.2.</li>
+            <li>Po návratu z obchodních podmínek do pokladny se ve Firefoxu a Safari vyprázdní vyplněný formulář.</li>
           </ul>
           <h2>Jak jsme přístupnost ověřili</h2>
-          <p>Vlastním auditem podle WCAG 2.2 AA dne 10. 11. 2026: kontrola kódu, výpočet kontrastu, průchod klávesnicí a kontrola na šířkách 320 až 1280 px.</p>
+          <p>
+            Vlastním auditem podle WCAG 2.1 AA dne 20. 11. 2026: automatická kontrola nástrojem axe-core na všech stránkách a krocích nákupu, průchod celým nákupem jen klávesnicí, kontrola viditelnosti
+            fokusu a kontrola na šířkách 320, 390 a 1440 px. Audit našel tři místa, kde nebyl při ovládání klávesnicí vidět fokus (vybraná fakulta, aktivní záložka účtu a posuvník ceny), a jedno, kde
+            nešlo poznat, jestli je fokus v hledacím poli, nebo na tlačítku. Kroky nákupu a záložky účtu navíc měly stejný titulek stránky. Všech pět vad jsme opravili.
+          </p>
           <h2>Nahlásit problém</h2>
           <p>
             Narazil jsi na něco, co nejde ovládat nebo přečíst? Napiš na <a href="mailto:info@lorem-ipsum.cz">info@lorem-ipsum.cz</a> a popiš, na které stránce a s jakou pomůckou. Odpovíme do 24 hodin

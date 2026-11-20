@@ -4,24 +4,24 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
-const WEB = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
-const ENGINES = { chromium, firefox, webkit };
+export const WEB = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12", "front end", "web");
+export const ENGINES = { chromium, firefox, webkit };
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
 const CART = ["biochemie", "agrochemie"];
 
 const url = (file, query = "") => pathToFileURL(path.join(WEB, file)).href + query;
 
-export async function run({ engine = "chromium", outDir, only }) {
+export async function run({ engine = "chromium", outDir, only, onShot }) {
   const browser = await ENGINES[engine].launch();
   try {
-    return await walk({ browser, engine, outDir, only });
+    return await walk({ browser, engine, outDir, only, onShot });
   } finally {
     await browser.close();
   }
 }
 
-async function walk({ browser, engine, outDir, only }) {
+async function walk({ browser, engine, outDir, only, onShot }) {
   const problems = [];
   const shots = new Map();
   const scenarios = [];
@@ -62,6 +62,7 @@ async function walk({ browser, engine, outDir, only }) {
   };
 
   const shot = async (page, name, { full = false } = {}) => {
+    if (onShot) await onShot(page, name);
     if (!outDir) return;
     const file = path.join(outDir, `${name}.png`);
     await page.screenshot({ path: file, fullPage: full, animations: "disabled" });

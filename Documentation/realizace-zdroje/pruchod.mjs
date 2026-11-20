@@ -537,7 +537,10 @@ async function walk({ browser, engine, outDir, only, onShot }) {
   scenario("fokus-ramecky", async () => {
     const ring = async (page, selector) => {
       await page.focus(selector);
-      return page.locator(selector).first().evaluate((el) => ({ color: getComputedStyle(el).outlineColor, offset: getComputedStyle(el).outlineOffset }));
+      return page.locator(selector).first().evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { color: style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0 ? style.outlineColor : "rgb(255, 255, 255)", offset: style.outlineOffset };
+      });
     };
     const WHITE = "rgb(255, 255, 255)";
     let page = await open();

@@ -105,7 +105,7 @@ const inserts = {
     [before, after].map((r, i) => [ROUNDS[i], r.states.length, r.pages.length, hits(r.states) + hits(r.pages), new Set([...r.states, ...r.pages].flatMap((x) => x.incomplete.map((text) => text.split(" ")[0]))).size]),
   ),
   kontrast: table(
-    ["Kolo", "Prvky, u kterých nástroj kontrast nevyhodnotil", "Z nich dopočteno skriptem", "Pod limitem", "Nejnižší naměřený kontrast"],
+    ["Kolo", "Výskyty prvků, u kterých nástroj kontrast nevyhodnotil", "Z nich dopočteno skriptem", "Pod limitem", "Nejnižší naměřený kontrast"],
     [before, after].map((r, i) => {
       const all = [...r.states, ...r.pages];
       const sum = (pick) => all.reduce((n, x) => n + pick(x), 0);
@@ -114,11 +114,17 @@ const inserts = {
     }),
   ),
   fokus: table(
-    ["Kolo", "Zastávek klávesy Tab", "Bez viditelného rámečku nebo s kontrastem pod 3 : 1", "Zcela pod lištou cookies", "Zčásti pod lištou cookies"],
-    [before, after].map((r, i) => {
-      const withBanner = r.focusWithBanner.flatMap((p) => p.stops);
-      return [ROUNDS[i], stops(r), lowContrast(r), withBanner.filter((s) => s.covered === "celý").length, withBanner.filter((s) => s.covered === "zčásti").length];
-    }),
+    ["Kolo", "Zastávek klávesy Tab", "Bez viditelného rámečku nebo s kontrastem pod 3 : 1"],
+    [before, after].map((r, i) => [ROUNDS[i], stops(r), lowContrast(r)]),
+  ),
+  lista: table(
+    ["Kolo", "Okno", "Zastávek klávesy Tab s viditelnou lištou", "Zcela pod lištou", "Zčásti pod lištou"],
+    [before, after].flatMap((r, i) =>
+      [...new Set(r.focusWithBanner.map((p) => p.window))].map((size) => {
+        const seen = r.focusWithBanner.filter((p) => p.window === size).flatMap((p) => p.stops);
+        return [ROUNDS[i], size, seen.length, seen.filter((s) => s.covered === "celý").length, seen.filter((s) => s.covered === "zčásti").length];
+      }),
+    ),
   ),
   klavesnice: table(
     ["Vzhled košíku", "Nákup dokončen jen klávesnicí", "Stisků klávesy Tab celkem", "Z toho k tlačítku do pokladny"],

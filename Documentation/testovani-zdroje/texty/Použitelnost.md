@@ -62,7 +62,7 @@ A/B test na návštěvnících neproběhl (viz dokument Zpracování A/B testov�
 {{kosik-ab}}
 
 - Na počítači v okně 1440 × 900 je ve vzhledu A hlavní tlačítko i celková cena vidět hned po načtení. Ve vzhledu B je tlačítko s jednou knihou vidět jen zčásti a se třemi knihami je pod okrajem i s celkovou cenou.
-- Na mobilu o výšce 844 px je u jedné knihy tlačítko ve vzhledu B vidět a ve vzhledu A ne. Se třemi knihami nebo v nižším okně není vidět ani v jednom.
+- Na mobilu o výšce 844 px je u jedné knihy tlačítko ve vzhledu B vidět a ve vzhledu A ne. V nižším okně 390 × 664 nebo se třemi knihami není vidět ani v jednom.
 - Vzhled B má víc textu (sloupec prodávající, pruh výhod) a delší stránku.
 - Počet kroků k pokladně je stejný, v obou jedno kliknutí.
 

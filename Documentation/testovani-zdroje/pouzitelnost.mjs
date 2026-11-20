@@ -116,6 +116,7 @@ for (const [name, task] of Object.entries(TASKS)) {
 for (const [device, width, height] of [
   ["počítač 1440 × 900", 1440, 900],
   ["mobil 390 × 844", 390, 844],
+  ["mobil 390 × 664", 390, 664],
 ]) {
   for (const books of [1, 3]) {
     for (const variant of ["a", "b"]) {

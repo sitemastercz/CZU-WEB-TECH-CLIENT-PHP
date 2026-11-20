@@ -13,6 +13,11 @@ const EXPECTED_STATES = 29;
 const AXE_TIMEOUT_MS = 30000;
 const CART = ["biochemie", "agrochemie"];
 const WIDTHS = [1440, 390, 320];
+const BANNER_WINDOWS = [
+  [1440, 700],
+  [1366, 768],
+  [390, 664],
+];
 const PAGES = [
   ["uvod", "index.html", ""],
   ["katalog", "katalog.html", ""],
@@ -157,7 +162,7 @@ const focusState = () => {
   const rect = el.getBoundingClientRect();
   const banner = document.querySelector(".cookie-banner");
   const bar = banner && banner.getBoundingClientRect();
-  const hiddenPx = bar && !banner.contains(el) ? Math.max(0, Math.min(rect.bottom, bar.bottom) - Math.max(rect.top, bar.top)) : 0;
+  const hiddenPx = bar && !banner.contains(el) ? Math.max(0, Math.min(rect.bottom, bar.bottom) - Math.max(rect.top, bar.top - 6)) : 0;
   const covered = hiddenPx > 0 ? (hiddenPx >= rect.height ? "celý" : "zčásti") : "";
   return {
     name: (el.getAttribute("aria-label") || el.textContent || el.id || el.tagName).trim().replace(/\s+/g, " ").slice(0, 40),
@@ -277,14 +282,14 @@ for (const width of WIDTHS) {
   await context.close();
 }
 
-{
-  const context = await browser.newContext({ viewport: { width: 1440, height: 700 } });
+for (const [width, height] of BANNER_WINDOWS) {
+  const context = await browser.newContext({ viewport: { width, height } });
   const page = await context.newPage();
   for (const [name, file, query] of PAGES) {
     await page.goto(url(file, query));
     await page.waitForTimeout(300);
     if ((await page.locator(".cookie-banner").count()) !== 1) throw new Error(`Na stránce ${name} chybí lišta cookies, zakrytí fokusu nejde změřit.`);
-    report.focusWithBanner.push({ page: name, stops: await tabThrough(page, name) });
+    report.focusWithBanner.push({ page: name, window: `${width} × ${height}`, stops: await tabThrough(page, name) });
   }
   await context.close();
 }

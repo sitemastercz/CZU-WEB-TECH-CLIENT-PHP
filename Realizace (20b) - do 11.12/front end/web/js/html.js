@@ -84,6 +84,7 @@
       if (key) {
         const candidate = keyed.get(key);
         if (candidate && sameKind(candidate, next)) match = candidate;
+        keyed.delete(key);
       } else {
         let probe = current;
         while (probe && keyOf(probe)) probe = probe.nextSibling;

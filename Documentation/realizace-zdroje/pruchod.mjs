@@ -393,7 +393,9 @@ async function walk({ browser, engine, outDir, only }) {
       const observer = new MutationObserver(() => {});
       observer.observe(root, { childList: true, subtree: true });
       morph(root, rows(["b", "c"]));
-      const moved = observer.takeRecords().reduce((n, r) => n + r.addedNodes.length, 0);
+      morph(root, rows(["b", "x", "c"]));
+      morph(root, rows(["b", "c"]));
+      const moved = observer.takeRecords().reduce((n, r) => n + r.addedNodes.length, 0) - 1;
       observer.disconnect();
       const left = [...root.querySelectorAll("li")];
       if (left.length !== 2 || left[0] !== second || left[1] !== third) problems.push("odebrání prvního prvku změnilo identitu zbylých");
@@ -413,7 +415,7 @@ async function walk({ browser, engine, outDir, only }) {
         refused = true;
       }
       if (!refused) problems.push("morph přijal obyčejný řetězec");
-      if (moved !== 0) problems.push(`odebrání prvního prvku přesunulo ${moved} uzlů`);
+      if (moved !== 0) problems.push(`odebrání prvního nebo prostředního prvku přesunulo ${moved} uzlů`);
       root.remove();
       return problems;
     });
@@ -542,8 +544,12 @@ async function walk({ browser, engine, outDir, only }) {
     await page.locator('[data-act="delete"]').first().click();
     expect((await count(page, ".undo-bar")) === 1 && (await focusedId(page)) === "undo-delete", "účet: chybí lišta Vrátit zpět s fokusem");
     await shot(page, "ucet-smazano");
+    await page.locator('[data-act="delete"]').first().click();
+    expect((await count(page, ".acc-stack > li")) === 1, "účet: druhé smazání nefunguje");
     await page.click("#undo-delete");
-    expect((await count(page, ".acc-stack > li")) === 3, "účet: Vrátit zpět neobnovilo inzerát");
+    expect((await count(page, ".acc-stack > li")) === 2 && (await focusedId(page)) === "undo-delete", "účet: Vrátit zpět po dvou smazáních nevrátilo jen poslední inzerát");
+    await page.click("#undo-delete");
+    expect((await count(page, ".acc-stack > li")) === 3 && (await focusedId(page)) === "books-title" && (await count(page, ".undo-bar")) === 0, "účet: druhé Vrátit zpět neobnovilo první inzerát");
     await page.click('[data-tab="nastaveni"]');
     await page.click("#settings-save");
     expect((await text(page, "#settings-status")) === "Nastavení je uložené.", "účet: uložení nastavení nedalo potvrzení");

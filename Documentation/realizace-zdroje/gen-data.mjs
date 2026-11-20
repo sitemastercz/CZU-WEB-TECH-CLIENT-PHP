@@ -20,6 +20,7 @@ const need = (value, book, what) => {
 const slugs = new Set();
 const books = seed.books
   .map((b) => {
+    for (const field of ["slug", "title", "authors"]) need(b[field], b, field);
     if (slugs.has(b.slug)) throw new Error(`Kniha ${b.slug} je v katalogu dvakrát.`);
     slugs.add(b.slug);
     const department = need(departments.get(b.department), b, `katedra ${b.department}`);

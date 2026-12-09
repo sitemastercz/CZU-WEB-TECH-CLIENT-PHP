@@ -15,7 +15,6 @@ Přístupnost jsme ověřovali proti pravidlům **WCAG 2.1 na úrovni AA**. Audi
 | Strom přístupnosti | Tabulka košíku B zůstává tabulkou i na mobilu, kde ji styly skládají do karet | Košík B na 390 px |
 | Čtečka obrazovky | Netestováno | |
 
-Audit spouští skript `Documentation/testovani-zdroje/audit.mjs`. Surové výsledky obou kol jsou ve složce `vysledky`.
 
 ## Výsledek automatické kontroly
 

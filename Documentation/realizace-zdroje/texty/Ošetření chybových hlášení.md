@@ -113,4 +113,4 @@ Kromě chyb web potvrzuje i úspěšné akce, aby uživatel věděl, že se něc
 
 ## Ověření
 
-Hlášky z tohoto dokumentu kontroluje automatický průchod webem (`Documentation/realizace-zdroje/check.mjs`). Ověřuje přesné texty, atribut `aria-invalid`, přesun fokusu, vypnutí tlačítka po vypršení rezervace i obě chybové stránky. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.
+Hlášky z tohoto dokumentu kontroluje automatický průchod webem. Ověřuje přesné texty, atribut `aria-invalid`, přesun fokusu, vypnutí tlačítka po vypršení rezervace i obě chybové stránky. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.

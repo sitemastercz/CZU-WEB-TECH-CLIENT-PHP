@@ -6,7 +6,7 @@ Použitelnost jsme posuzovali třemi způsoby: změřili jsme nejkratší cestu 
 
 | Zdroj | Co to je | Kdy |
 | --- | --- | --- |
-| Měření | Skript `Documentation/testovani-zdroje/pouzitelnost.mjs` projde úlohy na webu a zapíše počty kroků, polohu tlačítek a chování po návratu zpět. Doplňuje ho automatický průchod webem ve třech prohlížečích | 20. 11. 2026 |
+| Měření | Automatický průchod úlohami na webu, který zapíše počty kroků, polohu tlačítek a chování po návratu zpět. Doplňuje ho automatický průchod webem ve třech prohlížečích | 20. 11. 2026 |
 | Inspekce | Průchod webem podle Nielsenových heuristik, každý nález má postup, jak ho zopakovat | 20. 11. 2026 |
 | Persony | Kognitivní průchod šesti úlohami ze scénáře v roli pěti typických uživatelů, na mobilu 390 × 844 px a na počítači 1366 × 768 px | 8. 12. 2026 |
 

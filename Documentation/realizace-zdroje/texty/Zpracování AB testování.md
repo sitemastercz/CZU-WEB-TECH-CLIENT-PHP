@@ -93,7 +93,7 @@ Podíl košíků, ze kterých student pokračuje do pokladny, jde změřit jen n
 
 ## Ověření funkčnosti
 
-Obě varianty kontroluje automatický průchod webem (`Documentation/realizace-zdroje/check.mjs`). 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.
+Obě varianty kontroluje automatický průchod webem. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.
 
 - Varianta A i B se vykreslí se stejnými knihami a stejnou celkovou cenou.
 - Odebrání knihy a přechod do dalšího kroku fungují v obou variantách.

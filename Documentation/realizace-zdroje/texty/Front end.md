@@ -19,7 +19,7 @@ Web jsme z disku ověřili automaticky v testovacích sestaveních prohlížeč�
 | HTML | 11 stránek, sémantické značky (`header`, `nav`, `main`, `footer`, `section`, `aside`), jeden nadpis `h1` na stránce |
 | CSS | 28 souborů bez frameworku: CSS proměnné, grid a flexbox, společné styly v `css/main.css`, styly stránek zvlášť |
 | JavaScript | 12 souborů bez knihoven a bez sestavovacího kroku; společné jádro, každá stránka má svůj soubor |
-| Data | `js/data.js`: 61 skript a učebnic ČZU a 7 fakult, obálky ve složce `img/obalky`; soubor generuje `gen-data.mjs` ze zdroje `data/catalog.json` |
+| Data | `js/data.js`: 61 skript a učebnic ČZU a 7 fakult, obálky ve složce `img/obalky` |
 | Písma | Sora a IBM Plex Mono, uložená lokálně ve formátu woff2 |
 | Úložiště | `localStorage` prohlížeče: obsah košíku, přidělený vzhled košíku, volba v liště cookies |
 
@@ -96,13 +96,12 @@ Rozložení se mění na šířkách 1100, 900 a 720 px, drobné úpravy jsou na
 | `front end/web/css` | Styly: `main.css` načítá společné soubory, stránky přidávají svůj (`home.css`, `catalog.css`, `detail.css`, `cart.css`, `kosik-b.css`, `sell.css`, `account.css`) |
 | `front end/web/js` | Jádro: `html.js` (šablony a překreslení), `store.js` (košík v úložišti a odznak), `app.js` (sdílené šablony), `cookies.js` (lišta). Data: `data.js`. Stránky: `home.js`, `katalog.js`, `kniha.js`, `kosik.js`, `prodat.js`, `ucet.js`. Vzhled košíku: `ab.js`. |
 | `front end/web/img`, `front end/web/fonts` | Obálky knih, ikona a písma |
-| `Documentation/realizace-zdroje` | Zdroje těchto dokumentů, generátor dat a automatický průchod webem |
 
 HTML stránky jsou ručně udržovaný zdroj. Vznikly převodem z vývojové verze a dál se upravují přímo. Generovaný je jen soubor `js/data.js`.
 
 ## Ověření
 
-Web ověřuje skript `Documentation/realizace-zdroje/check.mjs` (knihovna Playwright). Otevře stránky z disku a projde je jako uživatel. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox i WebKit.
+Web ověřuje automatický průchod, který otevře stránky z disku a projde je jako uživatel. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox i WebKit.
 
 - Úvod: lišta cookies, šest knih v nabídce, kalkulačka výplaty, hledání do katalogu.
 - Katalog: stránkování, filtr fakulty a ceny, řazení, prázdný stav, zrušení filtrů.

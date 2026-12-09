@@ -1,6 +1,6 @@
 # Realizace, zpracování A/B testování: Studentský bazar učebnic ČZU
 
-Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu a doplnili náhodné přidělení varianty návštěvníkovi. **Měření na skutečných návštěvnících neproběhlo.** Web je studentský prototyp, není veřejně nasazený a nemá návštěvnost, ze které by šly spočítat výsledky. Dokument proto popisuje zpracování obou variant a přidělování. Tabulku výsledků neobsahuje.
+Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu a doplnili náhodné přidělení varianty návštěvníkovi. **Měření na skutečných návštěvnících neproběhlo.** Web je studentský prototyp, není veřejně nasazený a nemá návštěvnost, ze které by šly spočítat výsledky. Dokument proto popisuje zpracování obou variant, přidělování a vyhodnocení podle náhradního postupu, se kterým studie pro tento případ počítala: měřením rozložení a poznatky z testování použitelnosti.
 
 ## Co je hotové
 
@@ -10,7 +10,8 @@
 | Varianta B | Hotovo |
 | Rozdělení 50 : 50, návštěvník vidí stále stejnou variantu | Hotovo |
 | Měření přes Google Analytics | Neprovedeno, web žádný měřicí nástroj nenačítá |
-| Vyhodnocení testem významnosti | Neprovedeno, nejsou data |
+| Vyhodnocení testem významnosti | Neprovedeno, nejsou data z provozu |
+| Vyhodnocení měřením a průchodem podle person | Hotovo 8. 12. 2026 |
 
 ## Varianta A (kontrolní)
 
@@ -62,14 +63,33 @@ Návštěvník tak vidí při každé návštěvě stejnou variantu, dokud nesma
 | --- | --- | --- |
 | Varianta podle náhodné cookie | Hodnota v úložišti prohlížeče (`localStorage`) | Web běží bez serveru, cookie by nikdo nečetl. Chování pro návštěvníka je stejné. |
 | Měření přes Google Analytics 4 po souhlasu v liště cookies | Bez měření | Web není veřejně nasazený, nebylo by co měřit |
-| Test poběží 20. 11. až 11. 12. | Neproběhl | Stejný důvod |
+| Test poběží 20. 11. až 11. 12. | Varianty porovnané měřením a průchodem podle person (29. 11. a 8. 12.) | Stejný důvod. Studie pro nedostatek dat počítala s doplněním z testu použitelnosti |
 | Seznam knih s kvalitou a prodávajícím | Stav knihy a jméno prodávajícího jsou ukázkové hodnoty | Katalog obsahuje tituly skript, ne inzeráty jednotlivých prodávajících |
 
 ## Vyhodnocení
 
-Vyhodnocení jsme neprováděli, protože chybí data z provozu. Hypotéza ze studie (známé rozložení e-shopu zvýší podíl košíků, ze kterých student pokračuje do pokladny) proto zůstává neověřená. Kdyby se web nasadil, stačí k měření zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
+Podíl košíků, ze kterých student pokračuje do pokladny, jde změřit jen na skutečných návštěvnících. Hypotéza ze studie (známé rozložení e-shopu zvýší tento podíl) proto zůstává neověřená. Studie pro případ nedostatku dat počítala s vyhodnocením trendu a poznatky z testu použitelnosti. Oba vzhledy jsme proto porovnali měřením rozložení a kognitivním průchodem podle pěti person (podrobně v dokumentu Testování a analýzy, část Použitelnost).
 
-Co jde o obou vzhledech zjistit bez návštěvníků, jsme změřili v rámci testování použitelnosti: polohu hlavního tlačítka a celkové ceny na počítači a na mobilu, délku stránky a ovládání klávesnicí. Výsledky a scénář srovnávací úlohy pro test s lidmi jsou v dokumentu Testování a analýzy, část Použitelnost.
+| Měření, jedna kniha v košíku | A mobil 390 × 844 | B mobil 390 × 844 | A počítač 1366 × 768 | B počítač 1366 × 768 |
+| --- | --- | --- | --- | --- |
+| Hlavní tlačítko bez posunu | ne, 136 px pod okrajem | ano | ano | ne, 162 px pod okrajem |
+| Stav knihy v košíku | ano | ano | ano | ano |
+| Prodávající v košíku | ne | ano | ne | ano |
+| Pruh výhod (platba, EVROBOX, bez registrace) | ne | ano | ne | ano |
+| Kliknutí z košíku do odeslání objednávky | 3 + 2 pole | 3 + 2 pole | 3 + 2 pole | 3 + 2 pole |
+
+| Srovnávací otázka ze scénáře | Mobil | Počítač |
+| --- | --- | --- |
+| Kde je rychleji vidět, jak pokračovat? | B | A |
+| Kde je přehlednější, co kupuji a kolik zaplatím? | B | B |
+| Který působí důvěryhodněji? | B | B |
+
+- **Na mobilu vychází lépe vzhled B.** Tlačítko, celková cena, stav i prodávající jsou vidět bez posunu.
+- **Na počítači je k tlačítku rychlejší vzhled A.** Ve vzhledu B je tlačítko pod okrajem okna.
+- **Důvěru víc podporuje vzhled B**, protože jako jediný ukazuje prodávajícího a pruh výhod.
+- Cesta do pokladny je v obou vzhledech stejně dlouhá.
+
+**Závěr:** Doporučujeme ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Současně doplnit do formuláře prodeje pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Po nasazení webu stačí k měření hlavní metriky zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
 
 ## Ověření funkčnosti
 

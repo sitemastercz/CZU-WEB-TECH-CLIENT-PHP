@@ -10,7 +10,6 @@ const SRC = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(SRC, "../..");
 const ROOT = path.join(REPO, "Testování a analýzy (10b)");
 const TEXTS = path.join(SRC, "texty");
-const AI_DIR = path.join(ROOT, "použitelnost", "snímky pro AI agenta");
 const BEFORE_FIXES = "d996294";
 const FOCUS_TARGETS = [
   ["Vybraná fakulta", "katalog.html", '[data-fac="VŠE"]', ".filters-group"],
@@ -157,12 +156,4 @@ await writeDocs({
   complete: { file: "Testování a analýzy kompletní", title: "Testování a analýzy", note: "Skupinový projekt" },
 });
 
-fs.mkdirSync(AI_DIR, { recursive: true });
-const forAgent = [...shots].filter(([name]) => !name.startsWith("fokus-"));
-forAgent.forEach(([name, shot]) => fs.copyFileSync(shot.file, path.join(AI_DIR, `${name}.png`)));
-
-const scenario = fs.readFileSync(path.join(TEXTS, "Scénář testu použitelnosti.md"), "utf8");
-const prompt = scenario.slice(scenario.indexOf("Jsi tester použitelnosti."));
-fs.writeFileSync(path.join(ROOT, "použitelnost", "Zadání pro AI agenta.md"), `# Zadání pro AI agenta\n\n${prompt}`);
-
-console.log(`Hotovo: ${ROOT} (${forAgent.length} snímků pro AI agenta)`);
+console.log(`Hotovo: ${ROOT}`);

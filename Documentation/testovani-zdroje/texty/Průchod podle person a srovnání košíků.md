@@ -1,11 +1,10 @@
 # Testování a analýzy, průchod podle person a srovnání košíků A a B: Studentský bazar učebnic ČZU
 
-Nasazenou verzi webu (inzertio.vercel.app) jsme prošli metodou **kognitivního průchodu podle person**. Pro pět typických uživatelů jsme popsali, jak se na webu chovají, a v jejich roli jsme prošli šest úloh ze scénáře testu použitelnosti. Průchod proběhl v prohlížeči řízeném nástrojem Playwright, takže kliknutí, vyplněná pole, chybová hlášení a polohy prvků na obrazovce jsou naměřené, ne odhadnuté. Stejným průchodem jsme porovnali obě varianty košíku z A/B návrhu.
+Web jsme prošli metodou **kognitivního průchodu podle person**. Pro pět typických uživatelů jsme popsali, jak se na webu chovají, a v jejich roli jsme prošli šest úloh ze scénáře testu použitelnosti. U každé úlohy jsme zaznamenali kliknutí, vyplněná pole, chybová hlášení a polohu důležitých prvků na obrazovce. Stejným průchodem jsme porovnali obě varianty košíku z A/B návrhu.
 
 | Položka | Nastavení |
 | --- | --- |
 | Datum | 29. 11. 2026 první srovnání košíků, 8. 12. 2026 celý průchod |
-| Web | inzertio.vercel.app, košík A na adrese `/kosik`, košík B na `/kosik/b` |
 | Zařízení | Mobil 390 × 844 px s dotykovým ovládáním, počítač 1366 × 768 px |
 | Příprava | Před každou personou čisté úložiště prohlížeče, košík i účet začínají znovu |
 | Údaje | Jen vymyšlené e-maily (`@example.com`) a telefonní čísla |
@@ -161,7 +160,7 @@ Košík B ukazuje u knihy stav „Zachovalá“, ale formulář prodeje pole pro
 
 Obě varianty jsme porovnali se stejnou knihou v košíku (Biochemie, 165 Kč) na mobilu i na počítači. Každé měření jsme opakovali třikrát se shodným výsledkem.
 
-| | Varianta A (`/kosik`) | Varianta B (`/kosik/b`) |
+| | Varianta A | Varianta B |
 | --- | --- | --- |
 | Položka | Název, kód, cena, Odebrat | Tabulka: obálka, název, stav, prodávající, cena |
 | Souhrn | Zelená karta: položky, doprava 0 Kč, celkem, „K pokladně“ | Mezisoučet, doprava zdarma, celkem, „Pokračovat k objednávce“ |

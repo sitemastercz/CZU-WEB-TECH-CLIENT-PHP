@@ -114,7 +114,7 @@ Co je v košíku vidět hned po načtení, bez posunu stránky:
 | Hlavní tlačítko | po posunu o 136 px | ano | ano | po posunu o 162 px |
 | Pruh výhod | v košíku není | po posunu | v košíku není | po posunu |
 
-Na mobilu má vzhled B na první obrazovce všechno, co student k rozhodnutí potřebuje. Na počítači je to naopak: vzhled A ukazuje celkovou cenu i tlačítko hned, vzhled B až po posunu.
+Na mobilu má vzhled B na první obrazovce celkovou cenu, tlačítko, stav i prodávajícího. Na počítači ukazuje celkovou cenu a tlačítko hned vzhled A, vzhled B až po posunu.
 
 Cesta k objednávce je v obou vzhledech stejná: tlačítko pro pokračování, e-mail, telefon, souhlas s podmínkami a „Objednat a zaplatit“.
 
@@ -152,7 +152,7 @@ Zdůvodnění voleb podle zařízení:
 | Kde je přehlednější, co kupuji a kolik zaplatím? | B: na první obrazovce je název, stav, prodávající, cena, doprava i celková cena 165 Kč | B: víc údajů o knize (stav a prodávající), i když celková cena je až po posunu |
 | Který působí důvěryhodněji? | B: ukazuje, od koho kniha je, a pod souhrnem pruh Bezpečná platba, EVROBOX, Bez registrace | B: ze stejného důvodu |
 
-Persona 5 zvolila B nejtěsněji ze všech. Vzhled A je pro ni na počítači rychlejší, ale B dává víc jistoty, proto doporučuje ponechat B a tlačítko posunout výš.
+Persony 3 a 5 na počítači označily za rychlejší vzhled A, celkově ale zvolily B kvůli stavu knihy a prodávajícímu. Persona 5 navrhla ponechat B a tlačítko posunout výš.
 
 ![Volby vzhledu v obou kolech testu](ab-preference.png)
 

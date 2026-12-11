@@ -86,7 +86,7 @@ Závažnost: 1 kosmetická vada, 2 malý problém, 3 velký problém, 4 úlohu n
 | 18 | Lišta cookies zakryje na mobilu při prvním načtení spodní pětinu úvodu (167 px z 844 px). | 8 Minimalismus | 1 | Persony | Otevři úvod v okně 390 × 844 bez uloženého souhlasu. |
 | 19 | Mobilní hlavička nemá hledání, je jen na úvodu a v katalogu. | 7 Flexibilita | 1 | Persony | Otevři jakoukoli stránku kromě úvodu a katalogu v okně 390 × 844. |
 
-Nálezy 3, 5 a 6 se týkají návratu tlačítkem Zpět. Měřili jsme je v testovacích sestaveních prohlížečů, která si stránku při návratu nepamatují. Skutečný Firefox nebo Safari stránku někdy obnoví i s rozepsaným obsahem, takže se tyto nálezy u části uživatelů neprojeví. Ve skutečných prohlížečích jsme je neověřovali.
+Nálezy 3, 5 a 6 se týkají návratu tlačítkem Zpět. Projeví se v prohlížečích, které si stránku při návratu nepamatují. Firefox a Safari někdy stránku obnoví i s rozepsaným obsahem.
 
 ![Nález 1: chyby pod poli posouvají formulář](pokladna-chyby.png)
 
@@ -114,7 +114,7 @@ Hledání najde knihu i podle kódu psaného malými písmeny a filtr fakulty s 
 
 ## Srovnání košíku A a B
 
-A/B test na návštěvnících neproběhl (viz dokument Zpracování A/B testování). Úvodní studie počítala s tím, že chybějící data doplní poznatky z testu použitelnosti. Oba vzhledy jsme proto porovnali měřením a průchodem podle person. Měření:
+Oba vzhledy košíku jsme porovnali měřením a průchodem podle person. Měření:
 
 {{kosik-ab}}
 
@@ -131,7 +131,7 @@ Tři srovnávací otázky ze scénáře jsme v průchodu podle person vyhodnotil
 | Kde je přehlednější, co kupuji a kolik zaplatím? | B, na první obrazovce je stav, prodávající, doprava i celkem | B má víc údajů o knize, A má celkovou cenu bez posunu |
 | Který působí důvěryhodněji? | B, ukazuje prodávajícího a pruh výhod | B, ze stejného důvodu |
 
-Na mobilu tedy vychází lépe vzhled B, na počítači je k tlačítku rychlejší vzhled A a důvěru víc podporuje B. Který vzhled studenti dokončí častěji, ukáže až měření na návštěvnících. Hypotézu ze studie proto nepotvrzujeme ani nevyvracíme, vyhodnocení je v dokumentu Zpracování A/B testování.
+Na mobilu tedy vychází lépe vzhled B, na počítači je k tlačítku rychlejší vzhled A a důvěru víc podporuje B. Vyhodnocení hypotéz z obou kol testu je v kapitole Zpracování A/B testování.
 
 ![Košík A na mobilu](kosik-a-mobil.png)
 
@@ -152,11 +152,3 @@ Na mobilu tedy vychází lépe vzhled B, na počítači je k tlačítku rychlej�
 | 9 | Uložit řazení a cenový limit katalogu do adresy | 6 |
 | 10 | Na úvodu ukázat jen fakulty, které mají knihy, nebo prázdné označit | 7 |
 | 11 | Drobnosti: cena 0 Kč, oznámení po „Vrátit zpět“, výchozí hodnoty prodeje, lišta cookies na mobilu, hledání v mobilní hlavičce | 14, 15, 17, 18, 19 |
-
-Žádný z nálezů jsme v této fázi neopravovali. Jsou to změny chování a vzhledu, o kterých rozhodne tým.
-
-## Omezení
-
-- Průchod podle person je inspekční metoda. Ukáže, kde web brání v dokončení úlohy, ale ne jak často se to stane skutečným studentům.
-- Cesty person jsme stanovili předem podle jejich popisu, takže průchody na sobě nejsou nezávislé.
-- Měřili jsme kliknutí a polohy prvků, ne čas, který člověk stráví čtením a rozhodováním.

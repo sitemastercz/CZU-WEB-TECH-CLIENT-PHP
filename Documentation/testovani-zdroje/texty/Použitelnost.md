@@ -131,7 +131,7 @@ Po šesti úlohách odpověděla každá persona na čtyři otázky ze scénář
 | 4 Netechnický | Přehlédnuté políčko souhlasu v pokladně a hledání, kde potvrdit vložení do boxu | Rozdíl mezi „Bez registrace“ a „Přihlásit se“ | Ano, pokud to půjde stejně jednoduše. Pomohlo mu, že košík B ukazuje stav i prodávajícího | Hledání nahoře na každé stránce i na mobilu |
 | 5 Prodejce | Že inzeráty po přidání nejsou v Moje knihy, chybějící pole pro stav | Jestli se inzerát opravdu uložil a co přesně udělá tlačítko Vloženo | Jako kupující ano, košík B mu dává dost informací. Jako prodejce chce vidět inzerát hned po přidání | Pole pro stav a fotky při vkládání knihy, inzerát v Moje knihy |
 
-Ve všech pěti odpovědích se opakují tři věci: stav a prodávající u knihy (persony 1, 3, 4 a 5), inzerát, který po prodeji není vidět v Moje knihy (persony 1, 3 a 5), a hledání v hlavičce na každé stránce (persony 1 a 4). Všechny tři jsou mezi nálezy níže.
+V odpovědích se opakují tři věci: stav a prodávající u knihy (persony 1, 3, 4 a 5), inzerát, který po prodeji není vidět v Moje knihy (persony 1, 3 a 5), a hledání v hlavičce na každé stránce (persony 1 a 4). Všechny tři jsou mezi nálezy níže.
 
 ## Nálezy
 

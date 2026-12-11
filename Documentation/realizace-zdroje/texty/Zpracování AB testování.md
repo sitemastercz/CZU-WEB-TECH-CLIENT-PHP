@@ -80,6 +80,17 @@ Pro vyhodnocení jsme si stanovili dvě hypotézy:
 - **H1:** Vzhled B zlepší srozumitelnost a důvěru, protože ukazuje stav knihy, prodávajícího a pruh výhod, a nepřidá přitom žádný krok.
 - **H2:** Na počítači najde student tlačítko pro pokračování rychleji ve vzhledu A, protože je kompaktnější.
 
+### Co jsme měřili
+
+| Metrika | Jak jsme ji získali |
+| --- | --- |
+| Viditelnost prvků košíku bez posunu | Měření polohy každého prvku v prohlížeči, 3 opakování pro každé zařízení a vzhled |
+| Posun k hlavnímu tlačítku a výška stránky | Stejné měření, v pixelech |
+| Doba načtení košíku | Průměr ze 3 načtení |
+| Počet kliknutí a polí z košíku do odeslání objednávky | Záznam kroků všech person 8. 12. |
+| Volba vzhledu a odpovědi na 3 srovnávací otázky | Obě kola, 13 voleb celkem |
+| Hodnocení 1 až 5 v pěti oblastech | Předtest 29. 11., 8 sezení |
+
 ### Naměřené hodnoty
 
 Košík s jednou knihou (Biochemie, 165 Kč), mobil 390 × 844 px a počítač 1366 × 768 px. Každé měření jsme třikrát zopakovali se shodným výsledkem.
@@ -89,10 +100,21 @@ Košík s jednou knihou (Biochemie, 165 Kč), mobil 390 × 844 px a počítač 1
 | Posun k hlavnímu tlačítku | 136 px | 0 px, vidět hned | 0 px, vidět hned | 162 px |
 | Výška stránky | 1359 px | 1583 px | 948 px | 1313 px |
 | Načtení košíku, průměr ze 3 | 2,0 s | 2,1 s | 2,2 s | 1,9 s |
-| Stav knihy v košíku | ano | ano | ano | ano |
-| Prodávající v košíku | ne | ano | ne | ano |
-| Pruh výhod (platba, EVROBOX, bez registrace) | ne | ano | ne | ano |
 | Z košíku do odeslání objednávky | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole |
+
+Co je v košíku vidět hned po načtení, bez posunu stránky:
+
+| Prvek | A mobil | B mobil | A počítač | B počítač |
+| --- | --- | --- | --- | --- |
+| Název a cena knihy | ano | ano | ano | ano |
+| Stav knihy | ano | ano | ano | ano |
+| Prodávající | v košíku není | ano | v košíku není | ano |
+| Doprava | ano | ano | ano | ano |
+| Celková cena | po posunu | ano | ano | po posunu |
+| Hlavní tlačítko | po posunu o 136 px | ano | ano | po posunu o 162 px |
+| Pruh výhod | v košíku není | po posunu | v košíku není | po posunu |
+
+Na mobilu má vzhled B na první obrazovce všechno, co student k rozhodnutí potřebuje. Na počítači je to naopak: vzhled A ukazuje celkovou cenu i tlačítko hned, vzhled B až po posunu.
 
 Cesta k objednávce je v obou vzhledech stejná: tlačítko pro pokračování, e-mail, telefon, souhlas s podmínkami a „Objednat a zaplatit“.
 
@@ -121,6 +143,16 @@ V testu 8. 12. jsme odpovědi na srovnávací otázky odvodili pevným pravidlem
 | 3 Opatrný | Počítač | A | B | B | B |
 | 4 Netechnický | Mobil | B | B | B | B |
 | 5 Prodejce | Počítač | A | B | B | B |
+
+Zdůvodnění voleb podle zařízení:
+
+| Otázka | Mobil 390 × 844 (persony 1, 2, 4) | Počítač 1366 × 768 (persony 3, 5) |
+| --- | --- | --- |
+| Kde je rychleji vidět, jak pokračovat? | B: tlačítko „Pokračovat k objednávce“ je vidět hned, jeho dolní okraj je na 798 px z 844 px. V A je „K pokladně“ 136 px pod okrajem | A: „K pokladně“ je vidět hned, dolní okraj na 702 px z 768 px. V B je tlačítko 162 px pod okrajem |
+| Kde je přehlednější, co kupuji a kolik zaplatím? | B: na první obrazovce je název, stav, prodávající, cena, doprava i celková cena 165 Kč | B: víc údajů o knize (stav a prodávající), i když celková cena je až po posunu |
+| Který působí důvěryhodněji? | B: ukazuje, od koho kniha je, a pod souhrnem pruh Bezpečná platba, EVROBOX, Bez registrace | B: ze stejného důvodu |
+
+Persona 5 zvolila B nejtěsněji ze všech. Vzhled A je pro ni na počítači rychlejší, ale B dává víc jistoty, proto doporučuje ponechat B a tlačítko posunout výš.
 
 ![Volby vzhledu v obou kolech testu](ab-preference.png)
 

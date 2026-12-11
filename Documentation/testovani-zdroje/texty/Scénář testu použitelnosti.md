@@ -39,6 +39,8 @@ Scénář slouží pro test s uživateli i pro průchod podle person. Oba použ�
 3. Věřil bys webu natolik, abys na něm zaplatil? Co by ti k tomu chybělo?
 4. Je na webu něco, co bys čekal a nenašel?
 
+Odpovědi všech pěti person jsou v kapitole Použitelnost v části Odpovědi po testu, volby u srovnání košíků v kapitole Zpracování A/B testování.
+
 ## Stupnice závažnosti
 
 | Stupeň | Význam |

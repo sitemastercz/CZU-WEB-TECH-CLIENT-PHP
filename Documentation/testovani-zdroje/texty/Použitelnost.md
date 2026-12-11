@@ -34,14 +34,14 @@ Persony doplňují měření nejkratší cesty o to, kudy by šli různí studen
 
 Všech 30 průchodů (5 person × 6 úloh) skončilo potvrzením na obrazovce. Ověřeně splněných bylo 20: u úloh 3 a 4 web ohlásil „Kniha je v katalogu“, ale inzerát se neobjevil v Moje knihy ani v katalogu (nález 2).
 
-| Úloha | Potvrzeno webem | Ověřeně splněno | Kliknutí, medián (rozpětí) | Slepé uličky |
-| --- | --- | --- | --- | --- |
-| Ú1 Skripta k ESE14E | 5 z 5 | 5 z 5 | 3 (2–3) | 0 |
-| Ú2 Nákup Biochemie | 5 z 5 | 5 z 5 | 8 (8–11) | 1 |
-| Ú3 Prodej Agrochemie za 200 Kč | 5 z 5 | 0 z 5 | 4 (3–5) | 0 |
-| Ú4 Nová kniha | 5 z 5 | 0 z 5 | 4 (4–5) | 3 |
-| Ú5 Potvrzení vložení do boxu | 5 z 5 | 5 z 5 | 2 (2–4) | 2 |
-| Ú6 PEF od nejlevnějších | 5 z 5 | 5 z 5 | 3 (3–3) | 0 |
+| Úloha | Potvrzeno webem | Ověřeně splněno | Kliknutí, medián (rozpětí) | Čas, medián (rozpětí) | Slepé uličky |
+| --- | --- | --- | --- | --- | --- |
+| Ú1 Skripta k ESE14E | 5 z 5 | 5 z 5 | 3 (2–3) | 6,6 s (5,8–6,8) | 0 |
+| Ú2 Nákup Biochemie | 5 z 5 | 5 z 5 | 8 (8–11) | 10,0 s (8,2–11,3) | 1 |
+| Ú3 Prodej Agrochemie za 200 Kč | 5 z 5 | 0 z 5 | 4 (3–5) | 4,4 s (3,1–5,3) | 0 |
+| Ú4 Nová kniha | 5 z 5 | 0 z 5 | 4 (4–5) | 5,4 s (5,2–5,4) | 3 |
+| Ú5 Potvrzení vložení do boxu | 5 z 5 | 5 z 5 | 2 (2–4) | 2,4 s (2,2–4,3) | 2 |
+| Ú6 PEF od nejlevnějších | 5 z 5 | 5 z 5 | 3 (3–3) | 3,8 s (3,2–4,0) | 0 |
 
 Úloha 1 obsahuje i zavření lišty cookies (1 kliknutí). Kliknutí a vyplněná pole podle person (S = splněno, Č = web potvrdil, ale výsledek nejde ověřit):
 
@@ -59,6 +59,79 @@ Kde se cesty lišily:
 - **Ú2:** Persona 3 otevřela před souhlasem obchodní podmínky (2 kliknutí navíc). Persona 4 přehlédla zaškrtávací políčko souhlasu a pokladna ji zastavila hláškou „Potvrď souhlas s obchodními podmínkami“.
 - **Ú4:** Persony 1, 2 a 4 vyplnily jen název a cenu a dostaly chybu u kódu předmětu.
 - **Ú5:** Persona 1 hledala návod v odkazu „Jak to funguje“, persona 4 ve „Výdejní místo EVROBOX“ v patičce. Obě části úvodu popisují box obecně, tlačítko Vloženo je až v účtu.
+
+## Záznamové archy
+
+Čas je doba provedení úlohy v prohlížeči od prvního kliknutí po výsledek, včetně načtení stránek. Kliknutí a pole jsou zapsané jako kliknutí + vyplněná pole. S = splněno a ověřeno, Č = web úspěch potvrdil, ale inzerát se v Moje knihy neobjevil.
+
+### Persona 1: prvák, mobil, košík A
+
+| Úloha | Výsledek | Čas | Kliknutí + pole | Kde zaváhal |
+| --- | --- | --- | --- | --- |
+| Ú1 | S | 6,6 s | 2 + 1 | Nejdřív zavřel lištu cookies, která zabírá spodek úvodu |
+| Ú2 | S | 8,2 s | 8 + 2 | V košíku A hledal prodávajícího. U platby čekal pole pro kartu |
+| Ú3 | Č | 4,4 s | 4 + 1 | Inzerát nenašel v Moje knihy |
+| Ú4 | Č | 5,4 s | 4 + 3 | Že je kód předmětu povinný, zjistil až z chybové hlášky |
+| Ú5 | S | 4,0 s | 4 + 0 | Nejdřív hledal v „Jak to funguje“, tlačítko Vloženo našel v účtu |
+| Ú6 | S | 3,2 s | 3 + 0 | Bez zaváhání, šel přes štítek PEF na úvodu |
+
+### Persona 2: student ve spěchu, mobil, košík B
+
+| Úloha | Výsledek | Čas | Kliknutí + pole | Kde zaváhal |
+| --- | --- | --- | --- | --- |
+| Ú1 | S | 6,7 s | 2 + 1 | Bez zaváhání |
+| Ú2 | S | 10,3 s | 8 + 3 | Bez zaváhání, v košíku B měl vše na první obrazovce |
+| Ú3 | Č | 3,9 s | 4 + 2 | Bez zaváhání |
+| Ú4 | Č | 5,4 s | 4 + 3 | Že je kód předmětu povinný, zjistil až z chybové hlášky |
+| Ú5 | S | 2,4 s | 2 + 0 | Bez zaváhání, šel rovnou do účtu |
+| Ú6 | S | 3,9 s | 3 + 0 | Seznam se po kliknutí na filtr přepnul se zpožděním |
+
+### Persona 3: opatrný student, počítač, košík A
+
+| Úloha | Výsledek | Čas | Kliknutí + pole | Kde zaváhal |
+| --- | --- | --- | --- | --- |
+| Ú1 | S | 6,8 s | 3 + 1 | Otevřel detail knihy kvůli stavu a prodávajícímu |
+| Ú2 | S | 11,3 s | 11 + 3 | Před souhlasem si otevřel obchodní podmínky. V košíku A hledal prodávajícího, u platby pole pro kartu |
+| Ú3 | Č | 5,3 s | 5 + 2 | Narazil na dva tituly se stejným kódem AHA09E. Inzerát nenašel v Moje knihy |
+| Ú4 | Č | 5,3 s | 5 + 6 | Ve formuláři hledal pole pro stav knihy. Inzerát nenašel v Moje knihy |
+| Ú5 | S | 2,2 s | 2 + 0 | Bez zaváhání |
+| Ú6 | S | 3,8 s | 3 + 0 | Seznam se po kliknutí na filtr přepnul se zpožděním |
+
+### Persona 4: netechnický student, mobil, košík B
+
+| Úloha | Výsledek | Čas | Kliknutí + pole | Kde zaváhal |
+| --- | --- | --- | --- | --- |
+| Ú1 | S | 5,8 s | 3 + 1 | V mobilní hlavičce nenašel hledání, šel přes Katalog |
+| Ú2 | S | 10,0 s | 8 + 2 | Přehlédl políčko souhlasu, hláška ho vrátila a nákup dokončil |
+| Ú3 | Č | 3,1 s | 3 + 1 | Bez zaváhání |
+| Ú4 | Č | 5,4 s | 4 + 3 | Že je kód předmětu povinný, zjistil až z chybové hlášky |
+| Ú5 | S | 4,3 s | 4 + 0 | Nejdřív hledal v odkazu „Výdejní místo EVROBOX“ v patičce |
+| Ú6 | S | 4,0 s | 3 + 0 | Seznam se po kliknutí na filtr přepnul se zpožděním |
+
+### Persona 5: zkušený prodejce z PEF, počítač, košík A
+
+| Úloha | Výsledek | Čas | Kliknutí + pole | Kde zaváhal |
+| --- | --- | --- | --- | --- |
+| Ú1 | S | 5,8 s | 3 + 1 | Bez zaváhání, šel přes Katalog |
+| Ú2 | S | 8,8 s | 9 + 3 | V košíku A hledal prodávajícího |
+| Ú3 | Č | 4,6 s | 4 + 1 | Inzerát nenašel v Moje knihy |
+| Ú4 | Č | 5,2 s | 5 + 4 | Ve formuláři hledal pole pro stav knihy. Inzerát nenašel v Moje knihy |
+| Ú5 | S | 2,4 s | 2 + 0 | Bez zaváhání |
+| Ú6 | S | 3,2 s | 3 + 0 | Seznam se po kliknutí na filtr přepnul se zpožděním |
+
+## Odpovědi po testu
+
+Po šesti úlohách odpověděla každá persona na čtyři otázky ze scénáře. Odpovědi vycházejí z toho, co persona během úloh na obrazovce viděla.
+
+| Persona | Co tě nejvíc zdrželo nebo zmátlo? | Bylo někde nejasné, co se stane po kliknutí? | Zaplatil bys na webu? Co by ti chybělo? | Co jsi čekal a nenašel? |
+| --- | --- | --- | --- | --- |
+| 1 Prvák | Jak potvrdit vložení knihy do boxu: nejdřív zkusil „Jak to funguje“, až potom účet | Co udělá „Zaplatit 165 Kč“ bez zadání karty a kde po prodeji najde svůj inzerát | Ano. Oceňuje „Prodávající dostane peníze až po vyzvednutí“ a nákup bez registrace, v košíku by chtěl stav a prodávajícího | Hledání v hlavičce na každé stránce, stav knihy u nabídky |
+| 2 Ve spěchu | Chybová hláška o kódu předmětu u nové knihy | Ne, vše odpovídalo očekávání | Ano, v košíku B měl vše na první obrazovce a platba šla rychle. Chtěl by vědět, kdy přesně knihu vyzvedne | Tlačítko „Koupit“ přímo ve výpisu knih |
+| 3 Opatrný | Chybějící stav a prodávající v detailu knihy a v košíku A, platba bez zadání karty | Co se stane po „Zaplatit“ a proč inzerát po „Kniha je v katalogu“ není v Moje knihy | Až uvidí stav a prodávajícího před vložením do košíku a bude mít jistotu, že platba jde přes platební bránu. Podmínky považuje za jasné | Stav a prodávajícího v detailu knihy, pole pro stav v prodeji, inzerát v Moje knihy |
+| 4 Netechnický | Přehlédnuté políčko souhlasu v pokladně a hledání, kde potvrdit vložení do boxu | Rozdíl mezi „Bez registrace“ a „Přihlásit se“ | Ano, pokud to půjde stejně jednoduše. Pomohlo mu, že košík B ukazuje stav i prodávajícího | Hledání nahoře na každé stránce i na mobilu |
+| 5 Prodejce | Že inzeráty po přidání nejsou v Moje knihy, chybějící pole pro stav | Jestli se inzerát opravdu uložil a co přesně udělá tlačítko Vloženo | Jako kupující ano, košík B mu dává dost informací. Jako prodejce chce vidět inzerát hned po přidání | Pole pro stav a fotky při vkládání knihy, inzerát v Moje knihy |
+
+Ve všech pěti odpovědích se opakují tři věci: stav a prodávající u knihy (persony 1, 3, 4 a 5), inzerát, který po prodeji není vidět v Moje knihy (persony 1, 3 a 5), a hledání v hlavičce na každé stránce (persony 1 a 4). Všechny tři jsou mezi nálezy níže.
 
 ## Nálezy
 

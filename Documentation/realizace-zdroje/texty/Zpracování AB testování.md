@@ -11,7 +11,7 @@
 | Rozdělení 50 : 50, návštěvník vidí stále stejnou variantu | Hotovo |
 | Měření přes Google Analytics | Neprovedeno, web žádný měřicí nástroj nenačítá |
 | Vyhodnocení testem významnosti | Neprovedeno, nejsou data z provozu |
-| Vyhodnocení měřením a průchodem podle person | Hotovo 8. 12. 2026 |
+| Vyhodnocení měřením a průchodem podle person | Hotovo ve dvou kolech: předtest 29. 11. 2026 (8 sezení), test 8. 12. 2026 (5 person) |
 
 ## Varianta A (kontrolní)
 
@@ -68,28 +68,72 @@ Návštěvník tak vidí při každé návštěvě stejnou variantu, dokud nesma
 
 ## Vyhodnocení
 
-Podíl košíků, ze kterých student pokračuje do pokladny, jde změřit jen na skutečných návštěvnících. Hypotéza ze studie (známé rozložení e-shopu zvýší tento podíl) proto zůstává neověřená. Studie pro případ nedostatku dat počítala s vyhodnocením trendu a poznatky z testu použitelnosti. Oba vzhledy jsme proto porovnali měřením rozložení a kognitivním průchodem podle pěti person (podrobně v dokumentu Testování a analýzy, část Použitelnost).
+Podíl košíků, ze kterých student pokračuje do pokladny, jde změřit jen na skutečných návštěvnících. Hypotéza ze studie proto zůstává neověřená. Studie pro případ nedostatku dat počítala s vyhodnocením trendu a poznatky z testu použitelnosti. Oba vzhledy jsme proto porovnali ve dvou kolech:
 
-| Měření, jedna kniha v košíku | A mobil 390 × 844 | B mobil 390 × 844 | A počítač 1366 × 768 | B počítač 1366 × 768 |
+- **Předtest 29. 11. 2026:** 8 sezení s personami, polovina na mobilu a polovina na počítači, v každém sezení oba vzhledy.
+- **Test 8. 12. 2026:** pět person z testu použitelnosti (část Použitelnost v dokumentu Testování a analýzy). Persony 1, 3 a 5 nakupovaly přes košík A, persony 2 a 4 přes košík B. Na konci všechny porovnaly oba vzhledy podle tří otázek ze scénáře.
+
+Persony procházely skutečný web v automaticky ovládaném prohlížeči. Kliknutí, polohy prvků a doby načtení jsou naměřené. Výběr cesty a odpovědi na otázky ale modelujeme z popisu persony a z toho, co je na obrazovce, nejde o výpovědi skutečných lidí.
+
+Pro vyhodnocení jsme si stanovili dvě hypotézy:
+
+- **H1:** Vzhled B zlepší srozumitelnost a důvěru, protože ukazuje stav knihy, prodávajícího a pruh výhod, a nepřidá přitom žádný krok.
+- **H2:** Na počítači najde student tlačítko pro pokračování rychleji ve vzhledu A, protože je kompaktnější.
+
+### Naměřené hodnoty
+
+Košík s jednou knihou (Biochemie, 165 Kč), mobil 390 × 844 px a počítač 1366 × 768 px. Každé měření jsme třikrát zopakovali se shodným výsledkem.
+
+| Měření | A mobil | B mobil | A počítač | B počítač |
 | --- | --- | --- | --- | --- |
-| Hlavní tlačítko bez posunu | ne, 136 px pod okrajem | ano | ano | ne, 162 px pod okrajem |
+| Posun k hlavnímu tlačítku | 136 px | 0 px, vidět hned | 0 px, vidět hned | 162 px |
+| Výška stránky | 1359 px | 1583 px | 948 px | 1313 px |
+| Načtení košíku, průměr ze 3 | 2,0 s | 2,1 s | 2,2 s | 1,9 s |
 | Stav knihy v košíku | ano | ano | ano | ano |
 | Prodávající v košíku | ne | ano | ne | ano |
 | Pruh výhod (platba, EVROBOX, bez registrace) | ne | ano | ne | ano |
-| Kliknutí z košíku do odeslání objednávky | 3 + 2 pole | 3 + 2 pole | 3 + 2 pole | 3 + 2 pole |
+| Z košíku do odeslání objednávky | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole |
 
-| Srovnávací otázka ze scénáře | Mobil | Počítač |
-| --- | --- | --- |
-| Kde je rychleji vidět, jak pokračovat? | B | A |
-| Kde je přehlednější, co kupuji a kolik zaplatím? | B | B |
-| Který působí důvěryhodněji? | B | B |
+Cesta k objednávce je v obou vzhledech stejná: tlačítko pro pokračování, e-mail, telefon, souhlas s podmínkami a „Objednat a zaplatit“. Kliknutí navíc v testu nesouvisela se vzhledem. Persona 4 (košík B) přehlédla políčko souhlasu, persona 3 (košík A) si před souhlasem otevřela obchodní podmínky.
 
-- **Na mobilu vychází lépe vzhled B.** Tlačítko, celková cena, stav i prodávající jsou vidět bez posunu.
-- **Na počítači je k tlačítku rychlejší vzhled A.** Ve vzhledu B je tlačítko pod okrajem okna.
-- **Důvěru víc podporuje vzhled B**, protože jako jediný ukazuje prodávajícího a pruh výhod.
-- Cesta do pokladny je v obou vzhledech stejně dlouhá.
+### Které vzhledy persony zvolily
 
-**Závěr:** Doporučujeme ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Současně doplnit do formuláře prodeje pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Po nasazení webu stačí k měření hlavní metriky zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
+V testu 8. 12. jsme odpovědi na srovnávací otázky odvodili pevným pravidlem z toho, co je na první obrazovce. Prvek vidět hned má hodnotu 1, prvek vidět až po posunu 0,5 a chybějící prvek 0. První otázka hodnotí tlačítko, druhá položky, cenu, stav, prodávajícího, dopravu a celkovou cenu, třetí stav, prodávajícího a pruh výhod.
+
+| Persona | Zařízení | Kde je rychleji vidět, jak pokračovat? | Kde je přehlednější, co kupuji? | Který působí důvěryhodněji? | Celkově |
+| --- | --- | --- | --- | --- | --- |
+| 1 Prvák | Mobil | B | B | B | B |
+| 2 Ve spěchu | Mobil | B | B | B | B |
+| 3 Opatrný | Počítač | A | B | B | B |
+| 4 Netechnický | Mobil | B | B | B | B |
+| 5 Prodejce | Počítač | A | B | B | B |
+
+V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z počítače, kde je tlačítko B pod okrajem okna. V předtestu persony hodnotily vzhledy také známkou 1 až 5. Jde o odhad v roli persony, ne o hodnocení lidí, proto ho uvádíme jen jako trend:
+
+| Vzhled | Srozumitelnost | Důvěra | Cena a doprava | Bez zbytečných kroků | Vzhled |
+| --- | --- | --- | --- | --- | --- |
+| A | 3,5 | 3,0 | 3,8 | 3,8 | 4,0 |
+| B | 4,0 | 4,1 | 4,0 | 3,9 | 4,0 |
+
+### Statistika
+
+| Vzorek | B : A | Podíl B | 95% interval (Wilson) | Znaménkový test, p |
+| --- | --- | --- | --- | --- |
+| Předtest 29. 11. | 6 : 2 | 0,75 | 0,41–0,93 | 0,29 |
+| Test 8. 12. | 5 : 0 | 1,00 | 0,57–1,00 | 0,06 |
+| Obě kola | 11 : 2 | 0,85 | 0,58–0,96 | 0,02 |
+| Jen mobil | 7 : 0 | 1,00 | – | 0,02 |
+| Jen počítač | 4 : 2 | 0,67 | – | 0,69 |
+
+Pro obě kola dohromady vychází p ≈ 0,02. Za statisticky významný výsledek to ale považovat nemůžeme. Sezení nejsou nezávislá: všechny persony hraje jeden model, stránky se pokaždé vykreslí stejně a volby z 8. 12. vycházejí přímo z naměřené viditelnosti. Ve skutečnosti porovnáváme dvě rozložení stránky, jedno na mobilu a jedno na počítači. Výsledek ukazuje směr, ne důkaz.
+
+### Závěr
+
+- **H1 se potvrdila.** Vzhled B ukazuje stav, prodávajícího i pruh výhod a na mobilu má celkovou cenu i tlačítko na první obrazovce. Ve vzhledu A je na mobilu tlačítko 136 px pod okrajem. Počet kroků je v obou vzhledech stejný.
+- **H2 se potvrdila jen na počítači.** Ve vzhledu A je tlačítko vidět hned, ve vzhledu B až po posunu o 162 px. Proto na počítači padly oba hlasy pro A z předtestu a obě odpovědi „A“ na otázku o rychlosti z testu 8. 12.
+- Na mobilu vychází lépe vzhled B ve všech měřeních i ve všech volbách.
+
+**Doporučení:** Ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Do formuláře prodeje doplnit pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Výsledek ověřit krátkým testem se třemi až pěti spolužáky podle srovnávacích otázek ze scénáře. Po nasazení webu stačí k měření hlavní metriky zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
 
 ## Ověření funkčnosti
 

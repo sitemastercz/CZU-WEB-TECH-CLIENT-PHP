@@ -94,7 +94,21 @@ Košík s jednou knihou (Biochemie, 165 Kč), mobil 390 × 844 px a počítač 1
 | Pruh výhod (platba, EVROBOX, bez registrace) | ne | ano | ne | ano |
 | Z košíku do odeslání objednávky | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole | 3 kliknutí + 2 pole |
 
-Cesta k objednávce je v obou vzhledech stejná: tlačítko pro pokračování, e-mail, telefon, souhlas s podmínkami a „Objednat a zaplatit“. Kliknutí navíc v testu nesouvisela se vzhledem. Persona 4 (košík B) přehlédla políčko souhlasu, persona 3 (košík A) si před souhlasem otevřela obchodní podmínky.
+Cesta k objednávce je v obou vzhledech stejná: tlačítko pro pokračování, e-mail, telefon, souhlas s podmínkami a „Objednat a zaplatit“.
+
+### Průběh nákupu v košíku
+
+V testu 8. 12. prošla každá persona nákupem knihy Biochemie od detailu knihy po zaplacení ve vzhledu, který jí scénář přidělil.
+
+| Persona | Zařízení | Košík | Kliknutí do zaplacení | Co se v košíku a pokladně stalo |
+| --- | --- | --- | --- | --- |
+| 1 Prvák | Mobil | A | 8 | K tlačítku „K pokladně“ musel posunout stránku. Hledal, kdo knihu prodává, v košíku A to nenašel |
+| 2 Ve spěchu | Mobil | B | 8 | Tlačítko, celkovou cenu i prodávajícího viděl hned, nákup dokončil bez zaváhání |
+| 3 Opatrný | Počítač | A | 11 | Tlačítko viděl hned. Před souhlasem si otevřel obchodní podmínky, protože chtěl vědět, co odsouhlasí. Chyběl mu údaj o prodávajícím |
+| 4 Netechnický | Mobil | B | 8 | Tlačítko viděl hned. V pokladně přehlédl políčko souhlasu, hláška „Potvrď souhlas s obchodními podmínkami“ ho vrátila a nákup dokončil jedním kliknutím |
+| 5 Prodejce | Počítač | A | 9 | Nákup dokončil bez potíží, v košíku postrádal prodávajícího |
+
+Všech pět person nákup dokončilo. Rozdíly v počtu kliknutí vznikly cestou ke knize (persona 5 šla přes katalog) a v pokladně (persona 3 otevřela podmínky), v samotném košíku jich bylo ve všech případech stejně.
 
 ### Které vzhledy persony zvolily
 
@@ -108,12 +122,18 @@ V testu 8. 12. jsme odpovědi na srovnávací otázky odvodili pevným pravidlem
 | 4 Netechnický | Mobil | B | B | B | B |
 | 5 Prodejce | Počítač | A | B | B | B |
 
+![Volby vzhledu v obou kolech testu](ab-preference.png)
+
 V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z počítače, kde je tlačítko B pod okrajem okna. V předtestu persony hodnotily vzhledy také známkou 1 až 5 (průměr):
 
 | Vzhled | Srozumitelnost | Důvěra | Cena a doprava | Bez zbytečných kroků | Vzhled |
 | --- | --- | --- | --- | --- | --- |
 | A | 3,5 | 3,0 | 3,8 | 3,8 | 4,0 |
 | B | 4,0 | 4,1 | 4,0 | 3,9 | 4,0 |
+
+![Průměrné hodnocení vzhledů v předtestu](ab-hodnoceni.png)
+
+Největší rozdíl je v důvěře (3,0 proti 4,1): vzhled B jako jediný ukazuje prodávajícího a pruh výhod. Vzhled obou variant hodnotily persony stejně.
 
 ### Statistika
 

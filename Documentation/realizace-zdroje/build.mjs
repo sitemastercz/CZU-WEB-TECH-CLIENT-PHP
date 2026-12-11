@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeDocs } from "./docx-kit.mjs";
 import { checkLinks, run } from "./pruchod.mjs";
+import { renderCharts } from "./grafy.mjs";
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SRC, "../..", "Realizace (20b) - do 11.12");
@@ -15,6 +16,7 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
+await renderCharts(tmp, shots);
 
 await writeDocs({
   root: ROOT,

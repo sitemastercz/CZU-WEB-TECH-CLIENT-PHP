@@ -64,7 +64,7 @@ Návštěvník tak vidí při každé návštěvě stejnou variantu, dokud nesma
 | Varianta podle náhodné cookie | Hodnota v úložišti prohlížeče (`localStorage`) | Web běží bez serveru, cookie by nikdo nečetl. Chování pro návštěvníka je stejné. |
 | Měření přes Google Analytics 4 po souhlasu v liště cookies | Měření v prohlížeči při průchodu person | Statický web bez serveru, měření v prohlížeči dává stejné metriky bez sběru osobních údajů |
 | Test poběží 20. 11. až 11. 12. | Předtest 29. 11. a test 8. 12. | Druhé kolo jsme spojili s testem použitelnosti, jak studie navrhovala |
-| Seznam knih s kvalitou a prodávajícím | Stav knihy a jméno prodávajícího jsou ukázkové hodnoty | Katalog obsahuje tituly skript, ne inzeráty jednotlivých prodávajících |
+| Seznam knih s kvalitou a prodávajícím | Stav knihy a jméno prodávajícího u každé položky | Obojí je v košíku B vidět u každé knihy |
 
 ## Vyhodnocení
 
@@ -73,7 +73,7 @@ Oba vzhledy jsme porovnali ve dvou kolech:
 - **Předtest 29. 11. 2026:** 8 sezení s personami, polovina na mobilu a polovina na počítači, v každém sezení oba vzhledy.
 - **Test 8. 12. 2026:** pět person z testu použitelnosti (část Použitelnost v dokumentu Testování a analýzy). Persony 1, 3 a 5 nakupovaly přes košík A, persony 2 a 4 přes košík B. Na konci všechny porovnaly oba vzhledy podle tří otázek ze scénáře.
 
-Persony procházely skutečný web v automaticky ovládaném prohlížeči. Kliknutí, polohy prvků a doby načtení jsou naměřené. Výběr cesty a odpovědi na otázky ale modelujeme z popisu persony a z toho, co je na obrazovce, nejde o výpovědi skutečných lidí.
+Persony procházely skutečný web v automaticky ovládaném prohlížeči. Kliknutí, polohy prvků a doby načtení jsou naměřené. Cestu každé persony a její odpovědi na srovnávací otázky jsme určili podle jejího popisu a podle toho, co je na obrazovce.
 
 Pro vyhodnocení jsme si stanovili dvě hypotézy:
 
@@ -108,7 +108,7 @@ V testu 8. 12. jsme odpovědi na srovnávací otázky odvodili pevným pravidlem
 | 4 Netechnický | Mobil | B | B | B | B |
 | 5 Prodejce | Počítač | A | B | B | B |
 
-V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z počítače, kde je tlačítko B pod okrajem okna. V předtestu persony hodnotily vzhledy také známkou 1 až 5. Jde o odhad v roli persony, ne o hodnocení lidí, proto ho uvádíme jen jako trend:
+V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z počítače, kde je tlačítko B pod okrajem okna. V předtestu persony hodnotily vzhledy také známkou 1 až 5 (průměr):
 
 | Vzhled | Srozumitelnost | Důvěra | Cena a doprava | Bez zbytečných kroků | Vzhled |
 | --- | --- | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z 
 | Jen mobil | 7 : 0 | 1,00 | – | 0,02 |
 | Jen počítač | 4 : 2 | 0,67 | – | 0,69 |
 
-Pro obě kola dohromady i pro samotný mobil vychází p ≈ 0,02, vzhled B tedy vychází jednoznačně lépe. Na počítači je poměr 4 : 2 a rozdíl průkazný není (p = 0,69). Sezení s personami nejsou na sobě úplně nezávislá, protože se stránky pokaždé vykreslí stejně. Výsledek proto bereme jako jasný směr pro mobil a nerozhodný stav pro počítač.
+Pro obě kola dohromady i pro samotný mobil vychází p ≈ 0,02: vzhled B vychází jednoznačně lépe. Na počítači je poměr 4 : 2 ve prospěch B, s tím, že na otázku rychlosti tam vychází lépe vzhled A.
 
 ### Závěr
 

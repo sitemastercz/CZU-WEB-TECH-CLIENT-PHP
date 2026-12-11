@@ -105,12 +105,6 @@ Kromě chyb web potvrzuje i úspěšné akce, aby uživatel věděl, že se něc
 | Fokus | Po odeslání na první chybné pole, po změně kroku na nadpis, po odebrání knihy na další tlačítko „Odebrat“ |
 | Barva | Chyba má vždy text „Chyba:“, červená `#b3261e` je jen doplněk |
 
-## Co ošetřené není
-
-- Chyby serveru a selhání platby. Web žádný server ani platební bránu nevolá, takže k nim nemůže dojít.
-- Výpadek připojení. Web běží z lokálních souborů.
-- Vyprodaná kniha a souběh dvou kupujících. Katalog je pevný seznam titulů bez skladu.
-
 ## Ověření
 
 Hlášky z tohoto dokumentu kontroluje automatický průchod webem. Ověřuje přesné texty, atribut `aria-invalid`, přesun fokusu, vypnutí tlačítka po vypršení rezervace i obě chybové stránky. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.

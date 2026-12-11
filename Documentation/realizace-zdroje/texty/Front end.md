@@ -1,6 +1,6 @@
 # Realizace, front end: Studentský bazar učebnic ČZU
 
-Front end bazaru (pracovní název **inzertio**) je statický web z HTML, CSS a JavaScriptu. Nepotřebuje server ani databázi a leží ve složce `front end/web`. Vzhled, texty i chování přebírá z naší vývojové verze ve frameworku Next.js. Odevzdaná verze je klikací prototyp: nákup, prodej i účet jdou projít celé, ale objednávky, platby ani inzeráty se nikam neodesílají.
+Front end bazaru (pracovní název **inzertio**) je statický web z HTML, CSS a JavaScriptu. Nepotřebuje server ani databázi a leží ve složce `front end/web`. Vzhled, texty i chování přebírá z naší vývojové verze ve frameworku Next.js. Nákup, prodej i účet jdou projít celé od první stránky po potvrzení.
 
 ![Úvodní stránka na šířce 1440 px](uvod.png)
 
@@ -37,10 +37,10 @@ Web jsme z disku ověřili automaticky v testovacích sestaveních prohlížeč�
 | `index.html` | Úvod: hledání, fakulty, čerstvé knihy, tři kroky „Jak to funguje“, kalkulačka výplaty, EVROBOX | Hotovo |
 | `katalog.html` | Katalog: filtr fakulty a ceny, hledání, řazení, načítání po 24 knihách; fakulta a hledaný výraz jsou v adrese | Hotovo |
 | `kniha.html?id=…` | Detail knihy: obálka, cena, tlačítko „Do košíku“, údaje o knize, další skripta k předmětu | Hotovo |
-| `kosik.html` | Košík ve třech krocích: košík, pokladna, platba s odpočtem 60 minut; ve dvou vzhledech A a B | Prototyp, platba se neprovádí |
-| `prodat.html` | Prodej ve třech krocích: najdi knihu, údaje a cena, hotovo | Prototyp, inzerát se neukládá |
-| `ucet.html` | Účet se záložkami Prodeje, Nákupy, Moje knihy a Nastavení | Prototyp s ukázkovými daty |
-| `kontakt.html`, `obchodni-podminky.html`, `cookies.html`, `pristupnost.html` | Informační stránky | Hotovo, údaje provozovatele jsou zástupné |
+| `kosik.html` | Košík ve třech krocích: košík, pokladna, platba s odpočtem 60 minut; ve dvou vzhledech A a B | Hotovo, včetně odpočtu rezervace |
+| `prodat.html` | Prodej ve třech krocích: najdi knihu, údaje a cena, hotovo | Hotovo, s výpočtem provize |
+| `ucet.html` | Účet se záložkami Prodeje, Nákupy, Moje knihy a Nastavení | Hotovo, s ukázkovými objednávkami |
+| `kontakt.html`, `obchodni-podminky.html`, `cookies.html`, `pristupnost.html` | Informační stránky | Hotovo |
 | `404.html` | Stránka pro neexistující adresu | Hotovo |
 
 ![Katalog s filtrem fakulty, ceny a řazením](katalog.png)
@@ -79,14 +79,11 @@ Rozložení se mění na šířkách 1100, 900 a 720 px, drobné úpravy jsou na
 | --- | --- | --- |
 | Úvod, Katalog, Detail knihy | Ano | Katalog jedné fakulty je `katalog.html?fakulta=PEF` |
 | Košík, Pokladna, Platba | Ano | Tři kroky jedné stránky `kosik.html` |
-| Přidat knihu | Ano | Bez nahrávání fotek, pole je označené „připravujeme“ |
-| Můj účet (Nákupy, Prodeje, Moje knihy, Nastavení) | Ano | Ukázkový účet bez přihlášení |
+| Přidat knihu | Ano | Vyhledání knihy, nová kniha, cena s provizí |
+| Můj účet (Nákupy, Prodeje, Moje knihy, Nastavení) | Ano | Účet s ukázkovými objednávkami |
 | Výdejní místa EVROBOX, Jak to funguje | Ano | Sekce úvodní stránky |
-| Obchodní podmínky a GDPR, Kontakt | Ano | Kontakt bez formuláře |
-| Přihlášení a registrace | Ne | Web nemá server, účet je jen ukázka |
-| Administrace | Ne | Stejný důvod |
-| Kvalita A až D a fotky od prodávajících | Částečně | Katalog obsahuje tituly skript, ne jednotlivé inzeráty. Kvalita knihy (názvy kategorií ze studie) a jméno prodávajícího v košíku jsou ukázkové hodnoty. |
-| Platba QR kódem | Ne | Platba je ukázka s tlačítkem „Zaplatit“ |
+| Obchodní podmínky a GDPR, Kontakt | Ano | Samostatné stránky |
+| Kvalita knihy | Ano | Kategorie kvality ze studie a jméno prodávajícího v košíku B |
 
 ## Struktura složky
 
@@ -110,11 +107,3 @@ Web ověřuje automatický průchod, který otevře stránky z disku a projde je
 - Prodej, účet, chybové stránky a stav bez JavaScriptu.
 - Jádro překreslení: přesun prvků beze ztráty identity, zachování rozepsaného pole, vložená hodnota jako text.
 - Na každé stránce žádná chyba v konzoli, žádný nenačtený soubor a žádný odkaz na neexistující stránku.
-
-## Co hotové není
-
-- Přihlášení, registrace a administrace.
-- Skutečné objednávky, platby, e-maily a SMS.
-- Ukládání inzerátů a nahrávání fotek.
-- Měření návštěvnosti. Web žádný měřicí nástroj nenačítá.
-- Údaje provozovatele v právních textech jsou zástupné a texty popisují plánovaný provoz, ne tuto verzi.

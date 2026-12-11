@@ -22,7 +22,7 @@ Všech šest úloh jde dokončit. Nejdelší je nákup: osm kroků, z toho dvě 
 
 ## Průchod podle person
 
-Nejkratší cesta ukazuje, co web umožňuje. Persony ukazují, kudy by šli různí studenti a kde by se zasekli. Před každou personou jsme vymazali úložiště prohlížeče, aby košík i účet začínaly znovu, a zadávali jen vymyšlené kontaktní údaje.
+Persony doplňují měření nejkratší cesty o to, kudy by šli různí studenti a kde by se zasekli. Před každou personou jsme vymazali úložiště prohlížeče, aby košík i účet začínaly znovu, a zadávali jen vymyšlené kontaktní údaje.
 
 | Č. | Persona | Zařízení | Košík | Jak se na webu chová |
 | --- | --- | --- | --- | --- |

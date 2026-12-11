@@ -1,6 +1,6 @@
 # Realizace, zpracování A/B testování: Studentský bazar učebnic ČZU
 
-Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu, doplnili náhodné přidělení varianty návštěvníkovi a test provedli ve dvou kolech: předtest s osmi sezeními 29. 11. a test s pěti personami 8. 12.
+Úvodní studie navrhla A/B test stránky Košík. V realizaci jsme obě varianty postavili ve front endu, doplnili náhodné přidělení varianty návštěvníkovi a test provedli ve dvou kolech: předtest s osmi sezeními 29. 11. a test s pěti personami 8. 12.
 
 ## Co je hotové
 
@@ -132,7 +132,7 @@ Pro obě kola dohromady i pro samotný mobil vychází p ≈ 0,02 ve prospěch v
 - **H1 se potvrdila.** Vzhled B ukazuje stav, prodávajícího i pruh výhod a na mobilu má celkovou cenu i tlačítko na první obrazovce. Ve vzhledu A je na mobilu tlačítko 136 px pod okrajem. Počet kroků je v obou vzhledech stejný.
 - **H2 se potvrdila jen na počítači.** Ve vzhledu A je tlačítko vidět hned, ve vzhledu B až po posunu o 162 px. Proto na počítači padly oba hlasy pro A z předtestu a obě odpovědi „A“ na otázku o rychlosti z testu 8. 12.
 
-**Doporučení:** Ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Do formuláře prodeje doplnit pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Pro další měření na návštěvnících stačí zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
+Doporučujeme ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Do formuláře prodeje doplníme pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Pro další měření na návštěvnících stačí zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
 
 ## Ověření funkčnosti
 

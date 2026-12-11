@@ -1,6 +1,6 @@
 # Realizace, front end: Studentský bazar učebnic ČZU
 
-Front end bazaru (pracovní název **inzertio**) je statický web z HTML, CSS a JavaScriptu. Nepotřebuje server ani databázi a leží ve složce `front end/web`. Vzhled, texty i chování přebírá z naší vývojové verze ve frameworku Next.js. Nákup, prodej i účet jdou projít celé od první stránky po potvrzení.
+Front end bazaru (pracovní název inzertio) je statický web z HTML, CSS a JavaScriptu. Nepotřebuje server ani databázi a leží ve složce `front end/web`. Vzhled, texty i chování přebírá z naší vývojové verze ve frameworku Next.js. Nákup, prodej i účet jdou projít celé od první stránky po potvrzení.
 
 ![Úvodní stránka na šířce 1440 px](uvod.png)
 
@@ -9,8 +9,6 @@ Front end bazaru (pracovní název **inzertio**) je statický web z HTML, CSS a 
 1. Otevři soubor `front end/web/index.html` v prohlížeči. Stačí dvojklik, instalace není potřeba.
 2. Ostatní stránky jsou dostupné z menu a z odkazů na úvodu.
 3. Vzhled košíku se vybere náhodně. Konkrétní variantu vynutíš adresou `kosik.html?varianta=a` nebo `kosik.html?varianta=b`.
-
-Web jsme z disku ověřili automaticky v testovacích sestaveních prohlížečů Chromium (jádro Chrome a Edge), Firefox a WebKit (jádro Safari).
 
 ## Použité technologie
 
@@ -98,7 +96,7 @@ HTML stránky jsou ručně udržovaný zdroj. Vznikly převodem z vývojové ver
 
 ## Ověření
 
-Web ověřuje automatický průchod, který otevře stránky z disku a projde je jako uživatel. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox i WebKit.
+Web ověřuje automatický průchod, který otevře stránky z disku a projde je jako uživatel. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium (jádro Chrome a Edge), Firefox a WebKit (jádro Safari).
 
 - Úvod: lišta cookies, šest knih v nabídce, kalkulačka výplaty, hledání do katalogu.
 - Katalog: stránkování, filtr fakulty a ceny, řazení, prázdný stav, zrušení filtrů.

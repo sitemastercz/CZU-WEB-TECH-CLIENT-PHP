@@ -25,10 +25,10 @@ Web jsme z disku ověřili automaticky v testovacích sestaveních prohlížeč�
 
 ## Jak skripty pracují
 
-- **Stav, šablona, překreslení.** Každá stránka drží stav v jednom objektu. Z něj funkce `view()` složí HTML a `morph()` ho porovná s tím, co je na stránce, a změní jen rozdíly. Rozepsané pole, fokus ani běžící animace se tak při překreslení neztratí.
-- **Bezpečné šablony.** Značka `html` před šablonou každou vloženou hodnotu automaticky převede na text. Název knihy nebo hledaný výraz proto nemůže do stránky vložit vlastní značky.
-- **Hodnoty formulářů patří polím.** Šablona dodá jen výchozí hodnotu, aktuální hodnotu skript čte přímo z pole. Díky tomu funguje i obnovení formuláře prohlížečem po návratu tlačítkem Zpět.
-- **Jedna obsluha kliknutí.** Každá stránka má tabulku „prvek → akce“ místo řetězce podmínek.
+- Každá stránka drží stav v jednom objektu. Z něj funkce `view()` složí HTML a `morph()` ho porovná s tím, co je na stránce, a změní jen rozdíly. Rozepsané pole, fokus ani běžící animace se tak při překreslení neztratí.
+- Značka `html` před šablonou každou vloženou hodnotu automaticky převede na text. Název knihy nebo hledaný výraz proto nemůže do stránky vložit vlastní značky.
+- Šablona formuláře dodá jen výchozí hodnotu, aktuální hodnotu skript čte přímo z pole. Díky tomu funguje i obnovení formuláře prohlížečem po návratu tlačítkem Zpět.
+- Kliknutí obsluhuje na každé stránce jedna funkce podle tabulky, která ke každému prvku přiřadí akci.
 
 ## Stránky
 

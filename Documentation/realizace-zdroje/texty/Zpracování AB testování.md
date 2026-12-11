@@ -1,6 +1,6 @@
 # Realizace, zpracování A/B testování: Studentský bazar učebnic ČZU
 
-Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu, doplnili náhodné přidělení varianty návštěvníkovi a test provedli ve dvou kolech s pěti personami. Dokument popisuje obě varianty, přidělování, průběh testu a jeho výsledky.
+Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu, doplnili náhodné přidělení varianty návštěvníkovi a test provedli ve dvou kolech: předtest s osmi sezeními 29. 11. a test s pěti personami 8. 12.
 
 ## Co je hotové
 
@@ -125,13 +125,12 @@ V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z 
 | Jen mobil | 7 : 0 | 1,00 | – | 0,02 |
 | Jen počítač | 4 : 2 | 0,67 | – | 0,69 |
 
-Pro obě kola dohromady i pro samotný mobil vychází p ≈ 0,02: vzhled B vychází jednoznačně lépe. Na počítači je poměr 4 : 2 ve prospěch B, s tím, že na otázku rychlosti tam vychází lépe vzhled A.
+Pro obě kola dohromady i pro samotný mobil vychází p ≈ 0,02 ve prospěch vzhledu B. Na mobilu zvolily B všechny persony (7 : 0). Na počítači vychází B celkově 4 : 2, ale v otázce rychlosti tam vyhrává vzhled A.
 
 ### Závěr
 
 - **H1 se potvrdila.** Vzhled B ukazuje stav, prodávajícího i pruh výhod a na mobilu má celkovou cenu i tlačítko na první obrazovce. Ve vzhledu A je na mobilu tlačítko 136 px pod okrajem. Počet kroků je v obou vzhledech stejný.
 - **H2 se potvrdila jen na počítači.** Ve vzhledu A je tlačítko vidět hned, ve vzhledu B až po posunu o 162 px. Proto na počítači padly oba hlasy pro A z předtestu a obě odpovědi „A“ na otázku o rychlosti z testu 8. 12.
-- Na mobilu vychází lépe vzhled B ve všech měřeních i ve všech volbách.
 
 **Doporučení:** Ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Do formuláře prodeje doplnit pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Pro další měření na návštěvnících stačí zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
 

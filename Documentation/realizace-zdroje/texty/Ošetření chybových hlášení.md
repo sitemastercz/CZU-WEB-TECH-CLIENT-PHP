@@ -1,11 +1,11 @@
 # Realizace, ošetření chybových hlášení: Studentský bazar učebnic ČZU
 
-Dokument popisuje, co uživatel uvidí, když se něco nepovede: špatně vyplněný formulář, neexistující stránka, prázdný výsledek nebo chyba v prohlížeči. Všechny texty jsou česky a tykají, stejně jako zbytek webu.
+Web ošetřuje špatně vyplněné formuláře, neexistující stránky, prázdné výsledky a chyby v prohlížeči. Hlášky jsou česky a tykají, stejně jako zbytek webu.
 
 ## Zásady
 
 - Hláška říká, co je špatně a co má uživatel udělat. Nepoužíváme kódy chyb ani technické výrazy.
-- Chyba ve formuláři stojí přímo pod polem, kterého se týká, a začíná slovem „Chyba:“. Není tedy sdělená jen červenou barvou.
+- Chyba ve formuláři stojí přímo pod polem, kterého se týká, a začíná slovem „Chyba:“, takže ji pozná i člověk, který nerozliší červenou barvu.
 - Po odeslání formuláře s chybami skočí kurzor na první chybné pole.
 - Chyby se ohlašují i čtečkám obrazovky (viz oddíl Přístupnost chyb).
 - Každý chybový a prázdný stav nabízí další krok: tlačítko zpět do katalogu, zrušení filtrů nebo nový pokus.

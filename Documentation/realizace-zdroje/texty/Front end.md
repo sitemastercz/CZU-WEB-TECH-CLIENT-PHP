@@ -6,9 +6,7 @@ Front end bazaru (pracovní název inzertio) je statický web z HTML, CSS a Java
 
 ## Jak web spustit
 
-1. Otevři soubor `front end/web/index.html` v prohlížeči. Stačí dvojklik, instalace není potřeba.
-2. Ostatní stránky jsou dostupné z menu a z odkazů na úvodu.
-3. Vzhled košíku se vybere náhodně. Variantu A otevře soubor `kosik-a.html`, variantu B soubor `kosik-b.html` (stejně fungují adresy `kosik.html?varianta=a` a `kosik.html?varianta=b`).
+Web se spouští otevřením souboru `front end/web/index.html` v prohlížeči, nepotřebuje instalaci ani server. Na ostatní stránky se dá dostat z menu a z odkazů na úvodní stránce. Variantu košíku web přiděluje náhodně. Pro předvedení A/B testu jsme přidali soubory `kosik-a.html` a `kosik-b.html`, které otevřou košík přímo ve variantě A nebo B.
 
 ## Použité technologie
 
@@ -23,10 +21,9 @@ Front end bazaru (pracovní název inzertio) je statický web z HTML, CSS a Java
 
 ## Jak skripty pracují
 
-- Každá stránka drží stav v jednom objektu. Z něj funkce `view()` složí HTML a `morph()` ho porovná s tím, co je na stránce, a změní jen rozdíly. Rozepsané pole, fokus ani běžící animace se tak při překreslení neztratí.
-- Značka `html` před šablonou každou vloženou hodnotu automaticky převede na text. Název knihy nebo hledaný výraz proto nemůže do stránky vložit vlastní značky.
-- Šablona formuláře dodá jen výchozí hodnotu, aktuální hodnotu skript čte přímo z pole. Díky tomu funguje i obnovení formuláře prohlížečem po návratu tlačítkem Zpět.
-- Kliknutí obsluhuje na každé stránce jedna funkce podle tabulky, která ke každému prvku přiřadí akci.
+Každá stránka drží svůj stav v jednom objektu. Funkce `view()` z něj sestaví HTML a funkce `morph()` ho porovná s tím, co už na stránce je, a změní jen rozdíly. Při překreslení se proto neztratí rozepsaný text v poli, fokus ani běžící animace.
+
+Šablony vkládají hodnoty vždy jako text, takže název knihy ani hledaný výraz nemůže do stránky přidat vlastní HTML značky. Hodnotu formulářového pole čte skript přímo z pole, šablona dodává jen výchozí hodnotu. Díky tomu prohlížeč po návratu tlačítkem Zpět obnoví i rozepsaný formulář. Kliknutí obsluhuje na každé stránce jedna funkce, která podle tabulky přiřadí prvku akci.
 
 ## Stránky
 

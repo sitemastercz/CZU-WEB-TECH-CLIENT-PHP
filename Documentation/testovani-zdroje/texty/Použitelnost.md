@@ -55,10 +55,10 @@ Všech 30 průchodů (5 person × 6 úloh) skončilo potvrzením na obrazovce. O
 
 Kde se cesty lišily:
 
-- **Ú1:** Persony 1 až 3 hledaly z úvodu, persona 5 přes Katalog. Persona 4 na mobilu nenašla hledání v hlavičce a šla přes Katalog. Kód psaný malými písmeny (`ese14e`) web našel.
-- **Ú2:** Persona 3 otevřela před souhlasem obchodní podmínky (2 kliknutí navíc). Persona 4 přehlédla zaškrtávací políčko souhlasu a pokladna ji zastavila hláškou „Potvrď souhlas s obchodními podmínkami“.
-- **Ú4:** Persony 1, 2 a 4 vyplnily jen název a cenu a dostaly chybu u kódu předmětu.
-- **Ú5:** Persona 1 hledala návod v odkazu „Jak to funguje“, persona 4 ve „Výdejní místo EVROBOX“ v patičce. Obě části úvodu popisují box obecně, tlačítko Vloženo je až v účtu.
+- Ú1: Persony 1 až 3 hledaly z úvodu, persona 5 přes Katalog. Persona 4 na mobilu nenašla hledání v hlavičce a šla přes Katalog. Kód psaný malými písmeny (`ese14e`) web našel.
+- Ú2: Persona 3 otevřela před souhlasem obchodní podmínky (2 kliknutí navíc). Persona 4 přehlédla zaškrtávací políčko souhlasu a pokladna ji zastavila hláškou „Potvrď souhlas s obchodními podmínkami“.
+- Ú4: Persony 1, 2 a 4 vyplnily jen název a cenu a dostaly chybu u kódu předmětu.
+- Ú5: Persona 1 hledala návod v odkazu „Jak to funguje“, persona 4 ve „Výdejní místo EVROBOX“ v patičce. Obě části úvodu popisují box obecně, tlačítko Vloženo je až v účtu.
 
 ## Záznamové archy
 

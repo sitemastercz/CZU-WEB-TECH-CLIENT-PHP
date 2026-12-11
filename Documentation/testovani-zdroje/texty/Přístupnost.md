@@ -21,7 +21,7 @@ Přístupnost jsme ověřovali proti pravidlům WCAG 2.1 na úrovni AA. Audit b�
 
 První běh hlásil chyby kontrastu, které byly chybou měření: kontrola proběhla během nájezdové animace, kdy jsou prvky ještě poloprůhledné. Po počkání na konec animace je výsledek nula.
 
-U části prvků nástroj kontrast sám nevyhodnotil a označil je k ruční kontrole. Jde o prvky, jejichž podklad kreslí pomocný prvek (hlavička, karty knih, kroky nákupu), o znaky šipek a zaškrtnutí a o text na přechodu barev. Čísla v tabulce jsou výskyty sečtené přes všechny kontroly, stejný prvek se tedy počítá vícekrát. Skript je proto dopočítal z barvy písma a podkladu. Limit je 4,5 : 1 pro běžný text a 3 : 1 pro velké nadpisy.
+U části prvků nástroj kontrast sám nevyhodnotil a označil je k ruční kontrole. Jde o prvky, jejichž podklad kreslí pomocný prvek (hlavička, karty knih, kroky nákupu), o znaky šipek a zaškrtnutí a o text na přechodu barev. Kontrast těchto prvků dopočítal náš skript z barvy písma a podkladu, s limitem 4,5 : 1 pro běžný text a 3 : 1 pro velké nadpisy. Čísla v tabulce jsou výskyty sečtené přes všechny kontroly, stejný prvek se tedy počítá vícekrát.
 
 {{kontrast}}
 
@@ -96,4 +96,4 @@ Novější verze WCAG 2.2 přidává požadavek na velikost cíle aspoň 24 × 2
 
 ## Prohlášení o přístupnosti na webu
 
-Stránku `pristupnost.html` jsme po auditu upravili. Uvádí stav „částečně v souladu“ s WCAG 2.1 AA, datum auditu 20. 11. 2026 a co audit našel a opravil.
+Stránku `pristupnost.html` jsme po auditu upravili. Uvádí datum auditu 20. 11. 2026, cílovou úroveň WCAG 2.2 AA, prvky menší než 24 px a kontakt pro nahlášení problému.

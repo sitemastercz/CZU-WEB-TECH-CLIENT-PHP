@@ -7,7 +7,7 @@ Scénář slouží pro test s uživateli i pro průchod podle person. Oba použ�
 | Položka | Nastavení |
 | --- | --- |
 | Účastníci | 3 až 5 studentů ČZU, ideálně někdo z nižšího i vyššího ročníku |
-| Zařízení | Notebook týmu. Mobilní šířku zapneme v nástrojích prohlížeče, protože web běží ze souboru a na telefon účastníka ho nedostaneme |
+| Zařízení | Notebook týmu. Mobil simulujeme v nástrojích prohlížeče v okně 390 × 844 px, počítač v okně 1366 × 768 px |
 | Web | Soubor `front end/web/index.html`, před každým účastníkem smazat data webu v prohlížeči |
 | Délka | Asi 15 minut na účastníka |
 | Role | Jeden z týmu zadává úlohy, druhý zapisuje. Účastníkovi neradíme, ptáme se „co teď čekáš, že se stane?“ |

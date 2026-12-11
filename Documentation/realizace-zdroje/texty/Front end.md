@@ -27,17 +27,17 @@ Každá stránka drží svůj stav v jednom objektu. Funkce `view()` z něj sest
 
 ## Stránky
 
-| Soubor | Co stránka dělá | Stav |
-| --- | --- | --- |
-| `index.html` | Úvod: hledání, fakulty, čerstvé knihy, tři kroky „Jak to funguje“, kalkulačka výplaty, EVROBOX | Hotovo |
-| `katalog.html` | Katalog: filtr fakulty a ceny, hledání, řazení, načítání po 24 knihách; fakulta a hledaný výraz jsou v adrese | Hotovo |
-| `kniha.html?id=…` | Detail knihy: obálka, cena, tlačítko „Do košíku“, údaje o knize, další skripta k předmětu | Hotovo |
-| `kosik.html` | Košík ve třech krocích: košík, pokladna, platba s odpočtem 60 minut; ve dvou vzhledech A a B | Hotovo, včetně odpočtu rezervace |
-| `prodat.html` | Prodej ve třech krocích: najdi knihu, údaje a cena, hotovo | Hotovo, s výpočtem provize |
-| `ucet.html` | Účet se záložkami Prodeje, Nákupy, Moje knihy a Nastavení | Hotovo, s ukázkovými objednávkami |
-| `kontakt.html`, `obchodni-podminky.html`, `cookies.html`, `pristupnost.html` | Informační stránky | Hotovo |
-| `404.html` | Stránka pro neexistující adresu | Hotovo |
-| `kosik-a.html`, `kosik-b.html` | Přímý vstup do košíku ve variantě A nebo B pro předvedení A/B testu | Hotovo |
+| Soubor | Co stránka dělá |
+| --- | --- |
+| `index.html` | Úvod: hledání, fakulty, čerstvé knihy, tři kroky „Jak to funguje“, kalkulačka výplaty, EVROBOX |
+| `katalog.html` | Katalog: filtr fakulty a ceny, hledání, řazení, načítání po 24 knihách; fakulta a hledaný výraz jsou v adrese |
+| `kniha.html?id=…` | Detail knihy: obálka, cena, tlačítko „Do košíku“, údaje o knize, další skripta k předmětu |
+| `kosik.html` | Košík ve třech krocích: košík, pokladna, platba s odpočtem rezervace 60 minut; ve dvou vzhledech A a B |
+| `prodat.html` | Prodej ve třech krocích: vyhledání knihy, údaje a cena s výpočtem provize, potvrzení |
+| `ucet.html` | Účet se záložkami Prodeje, Nákupy, Moje knihy a Nastavení, s ukázkovými objednávkami |
+| `kontakt.html`, `obchodni-podminky.html`, `cookies.html`, `pristupnost.html` | Informační stránky |
+| `404.html` | Stránka pro neexistující adresu |
+| `kosik-a.html`, `kosik-b.html` | Přímý vstup do košíku ve variantě A nebo B pro předvedení A/B testu |
 
 ![Katalog s filtrem fakulty, ceny a řazením](katalog.png)
 

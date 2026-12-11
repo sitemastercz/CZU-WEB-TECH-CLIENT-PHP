@@ -8,13 +8,13 @@ Front end bazaru (pracovní název inzertio) je statický web z HTML, CSS a Java
 
 1. Otevři soubor `front end/web/index.html` v prohlížeči. Stačí dvojklik, instalace není potřeba.
 2. Ostatní stránky jsou dostupné z menu a z odkazů na úvodu.
-3. Vzhled košíku se vybere náhodně. Konkrétní variantu vynutíš adresou `kosik.html?varianta=a` nebo `kosik.html?varianta=b`.
+3. Vzhled košíku se vybere náhodně. Variantu A otevře soubor `kosik-a.html`, variantu B soubor `kosik-b.html` (stejně fungují adresy `kosik.html?varianta=a` a `kosik.html?varianta=b`).
 
 ## Použité technologie
 
 | Vrstva | Řešení |
 | --- | --- |
-| HTML | 11 stránek, sémantické značky (`header`, `nav`, `main`, `footer`, `section`, `aside`), jeden nadpis `h1` na stránce |
+| HTML | 11 stránek a 2 vstupy do variant košíku, sémantické značky (`header`, `nav`, `main`, `footer`, `section`, `aside`), jeden nadpis `h1` na stránce |
 | CSS | 28 souborů bez frameworku: CSS proměnné, grid a flexbox, společné styly v `css/main.css`, styly stránek zvlášť |
 | JavaScript | 12 souborů bez knihoven a bez sestavovacího kroku; společné jádro, každá stránka má svůj soubor |
 | Data | `js/data.js`: 61 skript a učebnic ČZU a 7 fakult, obálky ve složce `img/obalky` |
@@ -40,6 +40,7 @@ Front end bazaru (pracovní název inzertio) je statický web z HTML, CSS a Java
 | `ucet.html` | Účet se záložkami Prodeje, Nákupy, Moje knihy a Nastavení | Hotovo, s ukázkovými objednávkami |
 | `kontakt.html`, `obchodni-podminky.html`, `cookies.html`, `pristupnost.html` | Informační stránky | Hotovo |
 | `404.html` | Stránka pro neexistující adresu | Hotovo |
+| `kosik-a.html`, `kosik-b.html` | Přímý vstup do košíku ve variantě A nebo B pro předvedení A/B testu | Hotovo |
 
 ![Katalog s filtrem fakulty, ceny a řazením](katalog.png)
 

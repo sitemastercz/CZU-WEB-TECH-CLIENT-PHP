@@ -50,7 +50,7 @@ Na šířce 390 px se varianta A skládá pod sebe a karta se shrnutím přijde 
 
 O variantě rozhoduje krátký skript `js/ab.js`. Je načtený v hlavičce stránky, takže se varianta nastaví dřív, než se košík vykreslí, a stránka neproblikne.
 
-1. Skript se podívá do adresy. Parametr `?varianta=a` nebo `?varianta=b` má přednost a slouží k předvedení a testování.
+1. Skript se podívá do adresy. Parametr `?varianta=a` nebo `?varianta=b` má přednost a slouží k předvedení a testování. Pro předvedení jsou ve složce webu i soubory `kosik-a.html` a `kosik-b.html`, které otevřou košík v dané variantě.
 2. Když parametr chybí, přečte variantu uloženou v prohlížeči pod klíčem `inzertio-ab-kosik`.
 3. Když uložená není, vylosuje ji s pravděpodobností 50 : 50 a uloží.
 4. Variantu zapíše do atributu `data-ab-kosik` na značce `html`. Podle něj skript košíku `js/kosik.js` vybere jednu položku z tabulky `VARIANTS`. Ta pro každou variantu určuje názvy kroků, podobu ukazatele postupu a rozložení košíku, takže rozdíly mezi A a B jsou v kódu na jednom místě.

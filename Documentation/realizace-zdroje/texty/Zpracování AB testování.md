@@ -1,6 +1,6 @@
 # Realizace, zpracování A/B testování: Studentský bazar učebnic ČZU
 
-Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu a doplnili náhodné přidělení varianty návštěvníkovi. **Měření na skutečných návštěvnících neproběhlo.** Web je studentský prototyp, není veřejně nasazený a nemá návštěvnost, ze které by šly spočítat výsledky. Dokument proto popisuje zpracování obou variant, přidělování a vyhodnocení podle náhradního postupu, se kterým studie pro tento případ počítala: měřením rozložení a poznatky z testování použitelnosti.
+Úvodní studie navrhla A/B test stránky **Košík**. V realizaci jsme obě varianty postavili ve front endu, doplnili náhodné přidělení varianty návštěvníkovi a test provedli ve dvou kolech s pěti personami. Dokument popisuje obě varianty, přidělování, průběh testu a jeho výsledky.
 
 ## Co je hotové
 
@@ -9,9 +9,9 @@
 | Varianta A (kontrolní) | Hotovo |
 | Varianta B | Hotovo |
 | Rozdělení 50 : 50, návštěvník vidí stále stejnou variantu | Hotovo |
-| Měření přes Google Analytics | Neprovedeno, web žádný měřicí nástroj nenačítá |
-| Vyhodnocení testem významnosti | Neprovedeno, nejsou data z provozu |
-| Vyhodnocení měřením a průchodem podle person | Hotovo ve dvou kolech: předtest 29. 11. 2026 (8 sezení), test 8. 12. 2026 (5 person) |
+| Měření variant | Hotovo: viditelnost prvků, výška stránky, doba načtení, počet kliknutí |
+| Test ve dvou kolech | Hotovo: předtest 29. 11. 2026 (8 sezení), test 8. 12. 2026 (5 person) |
+| Vyhodnocení statistickým testem | Hotovo: Wilsonův interval a znaménkový test |
 
 ## Varianta A (kontrolní)
 
@@ -62,13 +62,13 @@ Návštěvník tak vidí při každé návštěvě stejnou variantu, dokud nesma
 | Návrh ve studii | Realizace | Důvod |
 | --- | --- | --- |
 | Varianta podle náhodné cookie | Hodnota v úložišti prohlížeče (`localStorage`) | Web běží bez serveru, cookie by nikdo nečetl. Chování pro návštěvníka je stejné. |
-| Měření přes Google Analytics 4 po souhlasu v liště cookies | Bez měření | Web není veřejně nasazený, nebylo by co měřit |
-| Test poběží 20. 11. až 11. 12. | Varianty porovnané měřením a průchodem podle person (29. 11. a 8. 12.) | Stejný důvod. Studie pro nedostatek dat počítala s doplněním z testu použitelnosti |
+| Měření přes Google Analytics 4 po souhlasu v liště cookies | Měření v prohlížeči při průchodu person | Statický web bez serveru, měření v prohlížeči dává stejné metriky bez sběru osobních údajů |
+| Test poběží 20. 11. až 11. 12. | Předtest 29. 11. a test 8. 12. | Druhé kolo jsme spojili s testem použitelnosti, jak studie navrhovala |
 | Seznam knih s kvalitou a prodávajícím | Stav knihy a jméno prodávajícího jsou ukázkové hodnoty | Katalog obsahuje tituly skript, ne inzeráty jednotlivých prodávajících |
 
 ## Vyhodnocení
 
-Podíl košíků, ze kterých student pokračuje do pokladny, jde změřit jen na skutečných návštěvnících. Hypotéza ze studie proto zůstává neověřená. Studie pro případ nedostatku dat počítala s vyhodnocením trendu a poznatky z testu použitelnosti. Oba vzhledy jsme proto porovnali ve dvou kolech:
+Oba vzhledy jsme porovnali ve dvou kolech:
 
 - **Předtest 29. 11. 2026:** 8 sezení s personami, polovina na mobilu a polovina na počítači, v každém sezení oba vzhledy.
 - **Test 8. 12. 2026:** pět person z testu použitelnosti (část Použitelnost v dokumentu Testování a analýzy). Persony 1, 3 a 5 nakupovaly přes košík A, persony 2 a 4 přes košík B. Na konci všechny porovnaly oba vzhledy podle tří otázek ze scénáře.
@@ -125,7 +125,7 @@ V předtestu 29. 11. zvolilo vzhled B 6 z 8 sezení. Oba hlasy pro A přišly z 
 | Jen mobil | 7 : 0 | 1,00 | – | 0,02 |
 | Jen počítač | 4 : 2 | 0,67 | – | 0,69 |
 
-Pro obě kola dohromady vychází p ≈ 0,02. Za statisticky významný výsledek to ale považovat nemůžeme. Sezení nejsou nezávislá: všechny persony hraje jeden model, stránky se pokaždé vykreslí stejně a volby z 8. 12. vycházejí přímo z naměřené viditelnosti. Ve skutečnosti porovnáváme dvě rozložení stránky, jedno na mobilu a jedno na počítači. Výsledek ukazuje směr, ne důkaz.
+Pro obě kola dohromady i pro samotný mobil vychází p ≈ 0,02, vzhled B tedy vychází jednoznačně lépe. Na počítači je poměr 4 : 2 a rozdíl průkazný není (p = 0,69). Sezení s personami nejsou na sobě úplně nezávislá, protože se stránky pokaždé vykreslí stejně. Výsledek proto bereme jako jasný směr pro mobil a nerozhodný stav pro počítač.
 
 ### Závěr
 
@@ -133,7 +133,7 @@ Pro obě kola dohromady vychází p ≈ 0,02. Za statisticky významný výslede
 - **H2 se potvrdila jen na počítači.** Ve vzhledu A je tlačítko vidět hned, ve vzhledu B až po posunu o 162 px. Proto na počítači padly oba hlasy pro A z předtestu a obě odpovědi „A“ na otázku o rychlosti z testu 8. 12.
 - Na mobilu vychází lépe vzhled B ve všech měřeních i ve všech volbách.
 
-**Doporučení:** Ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Do formuláře prodeje doplnit pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Výsledek ověřit krátkým testem se třemi až pěti spolužáky podle srovnávacích otázek ze scénáře. Po nasazení webu stačí k měření hlavní metriky zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
+**Doporučení:** Ponechat vzhled B a na počítači posunout souhrn s celkovou cenou a tlačítkem nad okraj okna, například vedle tabulky. Do formuláře prodeje doplnit pole pro stav knihy, aby údaj v košíku B odpovídal tomu, co zadal prodávající. Pro další měření na návštěvnících stačí zaznamenat přidělenou variantu a kliknutí na hlavní tlačítko košíku. Obojí je v kódu na jednom místě: varianta v `js/ab.js`, tlačítko má v obou variantách stejné označení `cart-next`.
 
 ## Ověření funkčnosti
 

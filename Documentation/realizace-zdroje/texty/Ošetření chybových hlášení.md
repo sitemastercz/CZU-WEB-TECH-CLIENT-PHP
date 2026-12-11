@@ -4,11 +4,7 @@ Web ošetřuje špatně vyplněné formuláře, neexistující stránky, prázdn
 
 ## Zásady
 
-- Hláška říká, co je špatně a co má uživatel udělat. Nepoužíváme kódy chyb ani technické výrazy.
-- Chyba ve formuláři stojí přímo pod polem, kterého se týká, a začíná slovem „Chyba:“, takže ji pozná i člověk, který nerozliší červenou barvu.
-- Po odeslání formuláře s chybami skočí kurzor na první chybné pole.
-- Chyby se ohlašují i čtečkám obrazovky (viz oddíl Přístupnost chyb).
-- Každý chybový a prázdný stav nabízí další krok: tlačítko zpět do katalogu, zrušení filtrů nebo nový pokus.
+Každá hláška říká, co je špatně a co má uživatel udělat, bez kódů chyb a technických výrazů. Chyba ve formuláři stojí přímo pod polem, kterého se týká, a začíná slovem „Chyba:“, takže ji pozná i člověk, který nerozliší červenou barvu. Po odeslání formuláře s chybami přejde kurzor na první chybné pole a chyby se ohlašují i čtečkám obrazovky (oddíl Přístupnost chyb). Každý chybový a prázdný stav nabízí další krok: návrat do katalogu, zrušení filtrů nebo nový pokus.
 
 ## Chybové stránky
 

@@ -96,10 +96,4 @@ HTML stránky jsou ručně udržovaný zdroj. Vznikly převodem z vývojové ver
 
 Web ověřuje automatický průchod, který otevře stránky z disku a projde je jako uživatel. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium (jádro Chrome a Edge), Firefox a WebKit (jádro Safari).
 
-- Úvod: lišta cookies, šest knih v nabídce, kalkulačka výplaty, hledání do katalogu.
-- Katalog: stránkování, filtr fakulty a ceny, řazení, prázdný stav, zrušení filtrů.
-- Nákup: přidání knih v detailu, odebrání z košíku, chyby formuláře, platba s odpočtem až po potvrzení.
-- Košík ve vzhledu A i B na šířce 1440 i 390 px a náhodné přidělení vzhledu.
-- Prodej, účet, chybové stránky a stav bez JavaScriptu.
-- Jádro překreslení: přesun prvků beze ztráty identity, zachování rozepsaného pole, vložená hodnota jako text.
-- Na každé stránce žádná chyba v konzoli, žádný nenačtený soubor a žádný odkaz na neexistující stránku.
+Průchod kontroluje na úvodní stránce lištu cookies, nabídku šesti knih, kalkulačku výplaty a hledání. V katalogu ověřuje stránkování, filtr fakulty a ceny, řazení, prázdný stav a zrušení filtrů. Nákup prochází od přidání knihy v detailu přes odebrání z košíku a chyby formuláře až po platbu s odpočtem, a to v obou vzhledech košíku na šířce 1440 i 390 px. Dál ověřuje prodej, účet, chybové stránky, zobrazení bez JavaScriptu a jádro překreslení: přesun prvků, zachování rozepsaného pole a vkládání hodnot jako textu. Na žádné stránce nenašel chybu v konzoli, nenačtený soubor ani odkaz na neexistující stránku.

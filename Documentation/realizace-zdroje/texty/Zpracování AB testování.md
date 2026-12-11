@@ -190,9 +190,4 @@ Doporučujeme ponechat vzhled B a na počítači posunout souhrn s celkovou ceno
 
 Obě varianty kontroluje automatický průchod webem. 20. 11. 2026 proběhl bez chyb v prohlížečích Chromium, Firefox a WebKit.
 
-- Varianta A i B se vykreslí se stejnými knihami a stejnou celkovou cenou.
-- Odebrání knihy a přechod do dalšího kroku fungují v obou variantách.
-- Vynucená varianta z adresy se uloží a platí i pro další načtení.
-- Přidělená varianta se po obnovení stránky nemění.
-- Náhodné přidělení vrací obě varianty.
-- Na šířce 390 px žádná z variant nepřetéká do stran.
+Obě varianty se vykreslí se stejnými knihami a stejnou celkovou cenou a v obou funguje odebrání knihy i přechod do dalšího kroku. Varianta zadaná v adrese se uloží a platí i při dalším načtení, přidělená varianta se po obnovení stránky nemění a náhodné přidělování vrací obě varianty. Na šířce 390 px žádná z variant nepřetéká do stran.

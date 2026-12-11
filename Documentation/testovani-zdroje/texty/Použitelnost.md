@@ -139,25 +139,25 @@ Závažnost: 1 kosmetická vada, 2 malý problém, 3 velký problém, 4 úlohu n
 
 | Č. | Nález | Heuristika | Závažnost | Zdroj | Jak zopakovat |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Chybová hláška, která se objeví po opuštění pole, posune obsah pod sebou. Kliknutí, kterým uživatel pole opustil, pak mine cíl. | 5 Prevence chyb | 3 | Měření | V pokladně klikni do e-mailu, nic nevyplň a klikni na zaškrtávátko souhlasu. Nezaškrtne se. Stejně v prodeji u názvu a štítku fakulty. |
-| 2 | Po prodeji web ohlásí „Kniha je v katalogu“, ale inzerát není v Moje knihy ani v katalogu. Uživatel nepozná, jestli se prodej povedl. | 1 Viditelnost stavu | 3 | Persony | Prodej Agrochemii za 200 Kč a otevři účet, záložku Moje knihy. |
-| 3 | Prodej nemá kroky v historii prohlížeče. Tlačítko Zpět odejde ze stránky a rozepsaný inzerát zmizí. | 3 Kontrola a svoboda | 2 | Měření | V prodeji zvol „Přidej novou“, vyplň název a stiskni Zpět v prohlížeči. |
-| 4 | Pokladnu jde odeslat klávesou Enter, prodej ne. | 4 Konzistence | 2 | Měření | V prodeji vyplň název a stiskni Enter. Nic se nestane. |
-| 5 | Odkaz na obchodní podmínky v pokladně otevře podmínky ve stejném panelu. Po návratu je formulář v testovacích sestaveních Firefoxu a WebKitu prázdný, v Chromiu zůstane vyplněný. | 3 Kontrola a svoboda | 2 | Měření | Vyplň pokladnu, klikni na „obchodními podmínkami“ a vrať se zpět. |
-| 6 | Katalog si po návratu z detailu pamatuje fakultu, ale řazení, cenový limit a rozepsané hledání vrátí na výchozí. | 7 Flexibilita | 2 | Měření | V katalogu zvol PEF, „Nejlevnější“ a cenu do 200 Kč, otevři knihu a vrať se zpět. |
-| 7 | Na úvodu jsou štítky všech sedmi fakult, ale tři z nich (FLD, FTZ, IVP) nemají žádnou knihu a vedou na prázdný katalog. Ve filtru katalogu jsou stejné fakulty vypnuté. | 4 Konzistence | 2 | Měření | Na úvodu klikni na štítek FLD. |
-| 8 | Košík ve vzhledu B má na počítači hlavní tlačítko u spodního okraje okna: v okně 1440 × 900 je s jednou knihou vidět jen zčásti, v okně 1366 × 768 je celé pod okrajem. Text tlačítka se láme na dva řádky. | 8 Minimalismus | 2 | Měření, persony | S knihou v košíku otevři `kosik.html?varianta=b` v okně 1440 × 900. |
-| 9 | Formulář nové knihy neoznačuje povinná pole. Že je kód předmětu povinný, se uživatel dozví až z chyby po odeslání. | 5 Prevence chyb | 2 | Persony | V prodeji zvol „Přidej novou“, vyplň jen název a cenu a odešli. |
-| 10 | Detail knihy neukazuje stav ani prodávajícího, košík A ukazuje stav, ale ne prodávajícího. Stupnice stavu (například „Používaná“) není nikde vysvětlená. | 10 Nápověda | 2 | Inspekce, persony | Porovnej detail knihy, košík A a košík B. |
-| 11 | Platba nemá pole pro kartu a po kliknutí na „Zaplatit“ rovnou ukáže „Zaplaceno“. Pokladna ani platba neříkají, že jde o ukázku, účet přitom označený „Ukázkový účet, fiktivní data“ je. | 1 Viditelnost stavu | 2 | Inspekce, persony | Projdi nákup až po „Zaplaceno“. |
-| 12 | Návod, co udělat s prodanou knihou, je jen v účtu. Tlačítko Vloženo je pod první obrazovkou na mobilu (1038 px při výšce okna 844 px) i na počítači (885 px při 768 px). | 6 Rozpoznání místo vzpomínání | 2 | Persony | Otevři účet, záložku Prodeje, v okně 390 × 844. |
-| 13 | Formulář prodeje nemá pole pro stav knihy, i když košík B stav u knihy ukazuje. | 4 Konzistence | 2 | Persony | Porovnej formulář nové knihy a košík B. |
-| 14 | Kniha „Obecná genetika“ má cenu 0 Kč a jde „koupit“ zadarmo. | 5 Prevence chyb | 1 | Měření | Vyhledej knihu v katalogu. |
-| 15 | Po smazání dvou inzerátů a jednom „Vrátit zpět“ lišta oznámí starší smazaný inzerát a neřekne, co se právě obnovilo. | 1 Viditelnost stavu | 1 | Inspekce | V účtu na záložce Moje knihy smaž dva inzeráty a klikni na „Vrátit zpět“. |
-| 16 | Stránka „Zaplaceno“ ukazuje v souhrnu „0 knih“ a vedle toho celkovou cenu 165 Kč. | 4 Konzistence | 1 | Persony | Dokonči nákup jedné knihy. |
-| 17 | Formulář prodeje má předvyplněnou doporučenou cenu (u Agrochemie 260 Kč) a u nové knihy předvybranou fakultu PEF. Uživatel je musí vědomě přepsat. | 5 Prevence chyb | 1 | Persony | V prodeji vyber Agrochemii, pak zvol „Přidej novou“. |
-| 18 | Lišta cookies zakryje na mobilu při prvním načtení spodní pětinu úvodu (167 px z 844 px). | 8 Minimalismus | 1 | Persony | Otevři úvod v okně 390 × 844 bez uloženého souhlasu. |
-| 19 | Mobilní hlavička nemá hledání, je jen na úvodu a v katalogu. | 7 Flexibilita | 1 | Persony | Otevři jakoukoli stránku kromě úvodu a katalogu v okně 390 × 844. |
+| 1 | Chybová hláška, která se objeví po opuštění pole, posune obsah pod sebou. Kliknutí, kterým uživatel pole opustil, pak mine cíl. | 5 Prevence chyb | 3 | Měření | V pokladně kliknout do pole e-mailu, nic nevyplnit a kliknout na políčko souhlasu, které se nezaškrtne. Stejně se chová prodej u názvu a štítku fakulty. |
+| 2 | Po prodeji web ohlásí „Kniha je v katalogu“, ale inzerát není v Moje knihy ani v katalogu. Uživatel nepozná, jestli se prodej povedl. | 1 Viditelnost stavu | 3 | Persony | Prodat Agrochemii za 200 Kč a otevřít v účtu záložku Moje knihy. |
+| 3 | Prodej nemá kroky v historii prohlížeče. Tlačítko Zpět odejde ze stránky a rozepsaný inzerát zmizí. | 3 Kontrola a svoboda | 2 | Měření | V prodeji zvolit „Přidej novou“, vyplnit název a stisknout Zpět v prohlížeči. |
+| 4 | Pokladnu jde odeslat klávesou Enter, prodej ne. | 4 Konzistence | 2 | Měření | V prodeji vyplnit název a stisknout Enter, formulář se neodešle. |
+| 5 | Odkaz na obchodní podmínky v pokladně otevře podmínky ve stejném panelu. Po návratu je formulář v testovacích sestaveních Firefoxu a WebKitu prázdný, v Chromiu zůstane vyplněný. | 3 Kontrola a svoboda | 2 | Měření | Vyplnit pokladnu, kliknout na odkaz na obchodní podmínky a vrátit se zpět. |
+| 6 | Katalog si po návratu z detailu pamatuje fakultu, ale řazení, cenový limit a rozepsané hledání vrátí na výchozí. | 7 Flexibilita | 2 | Měření | V katalogu zvolit PEF, řazení „Nejlevnější“ a cenu do 200 Kč, otevřít knihu a vrátit se zpět. |
+| 7 | Na úvodu jsou štítky všech sedmi fakult, ale tři z nich (FLD, FTZ, IVP) nemají žádnou knihu a vedou na prázdný katalog. Ve filtru katalogu jsou stejné fakulty vypnuté. | 4 Konzistence | 2 | Měření | Na úvodní stránce kliknout na štítek FLD. |
+| 8 | Košík ve vzhledu B má na počítači hlavní tlačítko u spodního okraje okna: v okně 1440 × 900 je s jednou knihou vidět jen zčásti, v okně 1366 × 768 je celé pod okrajem. Text tlačítka se láme na dva řádky. | 8 Minimalismus | 2 | Měření, persony | S knihou v košíku otevřít `kosik-b.html` v okně 1440 × 900. |
+| 9 | Formulář nové knihy neoznačuje povinná pole. Že je kód předmětu povinný, se uživatel dozví až z chyby po odeslání. | 5 Prevence chyb | 2 | Persony | V prodeji zvolit „Přidej novou“, vyplnit jen název a cenu a odeslat. |
+| 10 | Detail knihy neukazuje stav ani prodávajícího, košík A ukazuje stav, ale ne prodávajícího. Stupnice stavu (například „Používaná“) není nikde vysvětlená. | 10 Nápověda | 2 | Inspekce, persony | Porovnat detail knihy, košík A a košík B. |
+| 11 | Platba nemá pole pro kartu a po kliknutí na „Zaplatit“ rovnou ukáže „Zaplaceno“. Pokladna ani platba neříkají, že jde o ukázku, účet přitom označený „Ukázkový účet, fiktivní data“ je. | 1 Viditelnost stavu | 2 | Inspekce, persony | Projít nákup až po „Zaplaceno“. |
+| 12 | Návod, co udělat s prodanou knihou, je jen v účtu. Tlačítko Vloženo je pod první obrazovkou na mobilu (1038 px při výšce okna 844 px) i na počítači (885 px při 768 px). | 6 Rozpoznání místo vzpomínání | 2 | Persony | Otevřít v účtu záložku Prodeje v okně 390 × 844. |
+| 13 | Formulář prodeje nemá pole pro stav knihy, i když košík B stav u knihy ukazuje. | 4 Konzistence | 2 | Persony | Porovnat formulář nové knihy a košík B. |
+| 14 | Kniha „Obecná genetika“ má cenu 0 Kč a jde „koupit“ zadarmo. | 5 Prevence chyb | 1 | Měření | Vyhledat knihu v katalogu. |
+| 15 | Po smazání dvou inzerátů a jednom „Vrátit zpět“ lišta oznámí starší smazaný inzerát a neřekne, co se právě obnovilo. | 1 Viditelnost stavu | 1 | Inspekce | V účtu na záložce Moje knihy smazat dva inzeráty a kliknout na „Vrátit zpět“. |
+| 16 | Stránka „Zaplaceno“ ukazuje v souhrnu „0 knih“ a vedle toho celkovou cenu 165 Kč. | 4 Konzistence | 1 | Persony | Dokončit nákup jedné knihy. |
+| 17 | Formulář prodeje má předvyplněnou doporučenou cenu (u Agrochemie 260 Kč) a u nové knihy předvybranou fakultu PEF. Uživatel je musí vědomě přepsat. | 5 Prevence chyb | 1 | Persony | V prodeji vybrat Agrochemii, potom zvolit „Přidej novou“. |
+| 18 | Lišta cookies zakryje na mobilu při prvním načtení spodní pětinu úvodu (167 px z 844 px). | 8 Minimalismus | 1 | Persony | Otevřít úvodní stránku v okně 390 × 844 bez uloženého souhlasu s cookies. |
+| 19 | Mobilní hlavička nemá hledání, je jen na úvodu a v katalogu. | 7 Flexibilita | 1 | Persony | Otevřít libovolnou stránku kromě úvodu a katalogu v okně 390 × 844. |
 
 Nálezy 3, 5 a 6 se týkají návratu tlačítkem Zpět. Projeví se v prohlížečích, které si stránku při návratu nepamatují. Firefox a Safari někdy stránku obnoví i s rozepsaným obsahem.
 
@@ -191,10 +191,9 @@ Oba vzhledy košíku jsme porovnali měřením a průchodem podle person. Měře
 
 {{kosik-ab}}
 
-- Na počítači v okně 1440 × 900 je ve vzhledu A hlavní tlačítko i celková cena vidět hned po načtení. Ve vzhledu B je tlačítko s jednou knihou vidět jen zčásti a se třemi knihami je pod okrajem i s celkovou cenou. V nižším okně 1366 × 768 je tlačítko B celé pod okrajem a k jeho zobrazení je potřeba posunout stránku o 162 px.
-- Na mobilu o výšce 844 px je u jedné knihy tlačítko ve vzhledu B vidět a ve vzhledu A ne (136 px pod okrajem). V nižším okně 390 × 664 nebo se třemi knihami není vidět ani v jednom.
-- Vzhled B má víc textu (sloupec prodávající, pruh výhod) a delší stránku.
-- Počet kroků k pokladně je stejný, v obou jedno kliknutí. Z košíku do odeslání objednávky vedou v obou vzhledech 3 kliknutí a 2 pole.
+Na počítači v okně 1440 × 900 je ve vzhledu A hlavní tlačítko i celková cena vidět hned po načtení. Ve vzhledu B je tlačítko s jednou knihou vidět jen zčásti a se třemi knihami je pod okrajem i s celkovou cenou. V nižším okně 1366 × 768 je tlačítko B celé pod okrajem a k jeho zobrazení je potřeba posunout stránku o 162 px.
+
+Na mobilu o výšce 844 px je při jedné knize tlačítko vidět ve vzhledu B, ve vzhledu A je 136 px pod okrajem. V nižším okně 390 × 664 nebo se třemi knihami je pod okrajem v obou vzhledech. Vzhled B má víc textu (sloupec prodávající, pruh výhod), a proto delší stránku. Do pokladny vede v obou vzhledech jedno kliknutí, z košíku do odeslání objednávky 3 kliknutí a 2 pole.
 
 Tři srovnávací otázky ze scénáře jsme v průchodu podle person vyhodnotili podle toho, co je na první obrazovce vidět:
 
